@@ -1,0 +1,405 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+
+import 'models.dart';
+
+/// All reads and writes to Firestore live here.
+///
+/// Writes are fired without waiting for the server: Firestore applies them to
+/// the local cache straight away and syncs when the phone is back online, so
+/// adding an expense on a trip with no signal just works. Errors (a rules
+/// rejection, say) are logged rather than blocking the screen.
+class Repository {
+  Repository(this.db);
+  final FirebaseFirestore db;
+
+  int get _now => DateTime.now().millisecondsSinceEpoch;
+
+  CollectionReference<Map<String, dynamic>> get _groups =>
+      db.collection('groups');
+  CollectionReference<Map<String, dynamic>> _members(String g) =>
+      _groups.doc(g).collection('members');
+  CollectionReference<Map<String, dynamic>> _expenses(String g) =>
+      _groups.doc(g).collection('expenses');
+  CollectionReference<Map<String, dynamic>> _settlements(String g) =>
+      _groups.doc(g).collection('settlements');
+  CollectionReference<Map<String, dynamic>> _activity(String g) =>
+      _groups.doc(g).collection('activity');
+  CollectionReference<Map<String, dynamic>> get _invites =>
+      db.collection('invites');
+
+  void _fire(Future<void> f, String what) {
+    unawaited(f.catchError((Object e) {
+      debugPrint('SplitYaar write failed ($what): $e');
+    }));
+  }
+
+  void _log(WriteBatch b, String groupId, String kind, String uid,
+      String byName, String text,
+      {String? ref}) {
+    b.set(_activity(groupId).doc(), {
+      'kind': kind,
+      'byUid': uid,
+      'byName': byName,
+      'at': _now,
+      'text': text,
+      'ref': ref,
+    });
+  }
+
+  // ---------- reads ----------
+
+  Stream<List<Group>> watchMyGroups(String uid) => _groups
+      .where('memberUids', arrayContains: uid)
+      .snapshots()
+      .map((s) => s.docs.map((d) => Group.fromMap(d.id, d.data())).toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
+
+  Stream<Group?> watchGroup(String id) => _groups.doc(id).snapshots().map(
+      (d) => d.exists ? Group.fromMap(d.id, d.data()!) : null);
+
+  Stream<List<Member>> watchMembers(String groupId) =>
+      _members(groupId).snapshots().map((s) =>
+          s.docs.map((d) => Member.fromMap(d.id, d.data())).toList()
+            ..sort((a, b) => a.joinedAt.compareTo(b.joinedAt)));
+
+  Stream<List<Expense>> watchExpenses(String groupId) => _expenses(groupId)
+      .orderBy('date', descending: true)
+      .snapshots()
+      .map((s) => s.docs.map((d) => Expense.fromMap(d.id, d.data())).toList());
+
+  Stream<List<Settlement>> watchSettlements(String groupId) =>
+      _settlements(groupId)
+          .orderBy('createdAt', descending: true)
+          .snapshots()
+          .map((s) =>
+              s.docs.map((d) => Settlement.fromMap(d.id, d.data())).toList());
+
+  Stream<List<Activity>> watchActivity(String groupId) => _activity(groupId)
+      .orderBy('at', descending: true)
+      .limit(200)
+      .snapshots()
+      .map((s) => s.docs.map((d) => Activity.fromMap(d.id, d.data())).toList());
+
+  // ---------- groups ----------
+
+  static const _codeAlphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+
+  /// A 10-character invite code, about 49 bits of randomness. Anyone with the
+  /// link can join, so it must not be guessable.
+  static String newInviteCode() {
+    final r = Random.secure();
+    return List.generate(
+        10, (_) => _codeAlphabet[r.nextInt(_codeAlphabet.length)]).join();
+  }
+
+  /// Creates a group with the creator as its first member. Returns the id.
+  String createGroup({
+    required String uid,
+    required String myName,
+    String? myUpiId,
+    required String name,
+    required GroupType type,
+    required String colorKey,
+    List<String> ghostNames = const [],
+  }) {
+    final groupRef = _groups.doc();
+    final code = newInviteCode();
+    final b = db.batch();
+    b.set(groupRef, {
+      'name': name,
+      'type': type.name,
+      'colorKey': colorKey,
+      'memberUids': [uid],
+      'createdBy': uid,
+      'createdAt': _now,
+      'inviteCode': code,
+      'simplifyDebts': true,
+    });
+    b.set(_invites.doc(code), {
+      'groupId': groupRef.id,
+      'groupName': name,
+      'invitedBy': myName,
+      'createdBy': uid,
+    });
+    b.set(_members(groupRef.id).doc(), {
+      'name': myName,
+      'uid': uid,
+      'upiId': myUpiId,
+      'joinedAt': _now,
+      'left': false,
+    });
+    var i = 1;
+    for (final ghost in ghostNames.where((n) => n.trim().isNotEmpty)) {
+      b.set(_members(groupRef.id).doc(), {
+        'name': ghost.trim(),
+        'uid': null,
+        'upiId': null,
+        'joinedAt': _now + i++,
+        'left': false,
+      });
+    }
+    _log(b, groupRef.id, 'group_created', uid, myName, 'created the group');
+    _fire(b.commit(), 'createGroup');
+    return groupRef.id;
+  }
+
+  void updateGroup(Group g, String uid, String byName,
+      {String? name, String? colorKey, bool? simplifyDebts}) {
+    final b = db.batch();
+    b.update(_groups.doc(g.id), {
+      'name': ?name,
+      'colorKey': ?colorKey,
+      'simplifyDebts': ?simplifyDebts,
+    });
+    if (name != null && name != g.name) {
+      b.update(_invites.doc(g.inviteCode), {'groupName': name});
+    }
+    _log(b, g.id, 'group_edited', uid, byName, 'changed group settings');
+    _fire(b.commit(), 'updateGroup');
+  }
+
+  /// Makes a fresh invite link and retires the old one.
+  void resetInvite(Group g, String uid, String byName) {
+    final code = newInviteCode();
+    final b = db.batch();
+    b.set(_invites.doc(code), {
+      'groupId': g.id,
+      'groupName': g.name,
+      'invitedBy': byName,
+      'createdBy': uid,
+    });
+    b.update(_groups.doc(g.id), {'inviteCode': code});
+    b.delete(_invites.doc(g.inviteCode));
+    _log(b, g.id, 'group_edited', uid, byName, 'made a new invite link');
+    _fire(b.commit(), 'resetInvite');
+  }
+
+  // ---------- joining ----------
+
+  /// Looks up an invite. Needs the network the first time.
+  Future<Invite?> lookupInvite(String code) async {
+    final d = await _invites.doc(code.trim().toLowerCase()).get();
+    return d.exists ? Invite.fromMap(d.id, d.data()!) : null;
+  }
+
+  /// Adds the signed-in user to the group's member list. The rules check
+  /// that [code] is a live invite for this group.
+  Future<void> joinGroup(Invite invite, String uid) async {
+    final ref = _groups.doc(invite.groupId);
+    try {
+      // Already in? Then there's nothing to do (and the rules would refuse
+      // a second join).
+      final g = await ref.get(const GetOptions(source: Source.server));
+      final uids = (g.data()?['memberUids'] as List?) ?? const [];
+      if (uids.contains(uid)) return;
+    } on FirebaseException catch (e) {
+      if (e.code != 'permission-denied') rethrow;
+    }
+    await ref.update({
+      'memberUids': FieldValue.arrayUnion([uid]),
+      'lastJoinCode': invite.code,
+    });
+  }
+
+  /// Takes over a spot someone added before this person joined.
+  void claimMember(String groupId, Member m, String uid, String? upiId) {
+    final b = db.batch();
+    b.update(_members(groupId).doc(m.id), {
+      'uid': uid,
+      if (upiId != null && upiId.isNotEmpty) 'upiId': upiId,
+    });
+    _log(b, groupId, 'member_joined', uid, m.name, 'joined the group');
+    _fire(b.commit(), 'claimMember');
+  }
+
+  void addSelfAsMember(String groupId, String uid, String name, String? upiId) {
+    final b = db.batch();
+    b.set(_members(groupId).doc(), {
+      'name': name,
+      'uid': uid,
+      'upiId': upiId,
+      'joinedAt': _now,
+      'left': false,
+    });
+    _log(b, groupId, 'member_joined', uid, name, 'joined the group');
+    _fire(b.commit(), 'addSelfAsMember');
+  }
+
+  /// Adds someone who hasn't joined yet (a "ghost" member).
+  void addGhostMember(String groupId, String name, String uid, String byName) {
+    final b = db.batch();
+    b.set(_members(groupId).doc(), {
+      'name': name,
+      'uid': null,
+      'upiId': null,
+      'joinedAt': _now,
+      'left': false,
+    });
+    _log(b, groupId, 'member_added', uid, byName, 'added $name');
+    _fire(b.commit(), 'addGhostMember');
+  }
+
+  void updateMyMember(String groupId, Member me, {String? name, String? upiId}) {
+    _fire(
+      _members(groupId).doc(me.id).update({
+        'name': ?name,
+        if (upiId != null) 'upiId': upiId.trim().isEmpty ? null : upiId.trim(),
+      }),
+      'updateMyMember',
+    );
+  }
+
+  /// Leaving keeps the member's history (their expenses still count) but
+  /// removes the group from their list.
+  Future<void> leaveGroup(Group g, Member me, String uid) async {
+    final b = db.batch();
+    b.update(_members(g.id).doc(me.id), {'left': true});
+    _log(b, g.id, 'member_left', uid, me.name, 'left the group');
+    await b.commit();
+    await _groups.doc(g.id).update({
+      'memberUids': FieldValue.arrayRemove([uid]),
+    });
+  }
+
+  // ---------- expenses ----------
+
+  String addExpense(String groupId, Expense e, String uid, String byName) {
+    final ref = e.id.isEmpty ? _expenses(groupId).doc() : _expenses(groupId).doc(e.id);
+    final b = db.batch();
+    b.set(ref, e.copyWith(createdBy: uid, createdAt: _now).toMap());
+    _log(b, groupId, 'expense_added', uid, byName, 'added ${e.title}',
+        ref: ref.id);
+    _fire(b.commit(), 'addExpense');
+    return ref.id;
+  }
+
+  void updateExpense(String groupId, Expense e, String uid, String byName) {
+    final b = db.batch();
+    b.set(_expenses(groupId).doc(e.id),
+        e.copyWith(updatedBy: uid, updatedAt: _now).toMap());
+    _log(b, groupId, 'expense_edited', uid, byName, 'edited ${e.title}',
+        ref: e.id);
+    _fire(b.commit(), 'updateExpense');
+  }
+
+  /// Soft delete, so the activity log can offer undo.
+  void setExpenseDeleted(
+      String groupId, Expense e, bool deleted, String uid, String byName) {
+    final b = db.batch();
+    b.update(_expenses(groupId).doc(e.id), {
+      'deleted': deleted,
+      'updatedBy': uid,
+      'updatedAt': _now,
+    });
+    _log(
+      b,
+      groupId,
+      deleted ? 'expense_deleted' : 'expense_restored',
+      uid,
+      byName,
+      deleted ? 'deleted ${e.title}' : 'restored ${e.title}',
+      ref: e.id,
+    );
+    _fire(b.commit(), 'setExpenseDeleted');
+  }
+
+  /// Adds this month's copy of every monthly expense that doesn't have one
+  /// yet. Copies get a fixed id per month, so two phones doing this at once
+  /// can't create duplicates.
+  void addDueRecurring(
+      String groupId, List<Expense> all, String uid, String byName) {
+    final now = DateTime.now();
+    final monthKey = '${now.year}${now.month.toString().padLeft(2, '0')}';
+    final ids = all.map((e) => e.id).toSet();
+    for (final t in all.where((e) => e.repeatMonthly && !e.deleted)) {
+      final start = DateTime.fromMillisecondsSinceEpoch(t.date);
+      final startMonth = start.year * 12 + start.month;
+      if (startMonth >= now.year * 12 + now.month) continue;
+      final templateId = t.recurringOf ?? t.id;
+      final copyId = '${templateId}_$monthKey';
+      if (ids.contains(copyId)) continue;
+      final day = min(start.day, _daysInMonth(now.year, now.month));
+      final copy = t.copyWith(
+        id: copyId,
+        date: DateTime(now.year, now.month, day).millisecondsSinceEpoch,
+        recurringOf: templateId,
+        repeatMonthly: true,
+      );
+      final b = db.batch();
+      b.set(_expenses(groupId).doc(copyId),
+          copy.copyWith(createdBy: uid, createdAt: _now).toMap());
+      // The older copy stops repeating; the new one carries it on.
+      b.update(_expenses(groupId).doc(t.id), {
+        'repeatMonthly': false,
+        'updatedBy': uid,
+        'updatedAt': _now,
+      });
+      _log(b, groupId, 'expense_added', uid, byName,
+          'added this month\'s ${t.title}',
+          ref: copyId);
+      _fire(b.commit(), 'addDueRecurring');
+    }
+  }
+
+  // ---------- settle up ----------
+
+  String claimPayment({
+    required String groupId,
+    required String fromMember,
+    required String toMember,
+    required int amountPaise,
+    required SettlementMethod method,
+    required String uid,
+    required String byName,
+    required String toName,
+  }) {
+    final ref = _settlements(groupId).doc();
+    final b = db.batch();
+    b.set(ref, {
+      'fromMember': fromMember,
+      'toMember': toMember,
+      'amountPaise': amountPaise,
+      'method': method.name,
+      'status': SettlementStatus.claimed.name,
+      'claimedBy': uid,
+      'createdAt': _now,
+      'resolvedBy': null,
+      'resolvedAt': null,
+    });
+    _log(b, groupId, 'payment_claimed', uid, byName,
+        'says they paid $toName (${method == SettlementMethod.cash ? 'cash' : 'UPI'})',
+        ref: ref.id);
+    _fire(b.commit(), 'claimPayment');
+    return ref.id;
+  }
+
+  void resolvePayment(String groupId, Settlement s, SettlementStatus status,
+      String uid, String byName) {
+    final b = db.batch();
+    b.update(_settlements(groupId).doc(s.id), {
+      'status': status.name,
+      'resolvedBy': uid,
+      'resolvedAt': _now,
+    });
+    final kind = switch (status) {
+      SettlementStatus.confirmed => 'payment_confirmed',
+      SettlementStatus.disputed => 'payment_disputed',
+      SettlementStatus.cancelled => 'payment_cancelled',
+      SettlementStatus.claimed => 'payment_claimed',
+    };
+    final text = switch (status) {
+      SettlementStatus.confirmed => 'confirmed a payment',
+      SettlementStatus.disputed => 'said a payment didn\'t arrive',
+      SettlementStatus.cancelled => 'took back a payment',
+      SettlementStatus.claimed => 'reopened a payment',
+    };
+    _log(b, groupId, kind, uid, byName, text, ref: s.id);
+    _fire(b.commit(), 'resolvePayment');
+  }
+}
+
+int _daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;

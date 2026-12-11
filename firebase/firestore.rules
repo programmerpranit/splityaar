@@ -1,0 +1,169 @@
+rules_version = '2';
+
+// SplitYaar security rules. The app has no server (free Spark plan), so
+// these rules are what keeps groups private and payments honest.
+//
+// Deploy: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function groupDoc(gid) { return get(/databases/$(database)/documents/groups/$(gid)); }
+    function isMember(gid) { return signedIn() && uid() in groupDoc(gid).data.memberUids; }
+    // For writes: also true when the same batch creates the group with you
+    // in it (creating a group writes its first members and activity too).
+    function writer(gid) {
+      return isMember(gid)
+        || (signedIn() && uid() in getAfter(/databases/$(database)/documents/groups/$(gid)).data.memberUids);
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function now() { return request.time.toMillis(); }
+    function nearNow(t) { return t is int && t > now() - 86400000 && t < now() + 86400000; }
+
+    // ---------- groups ----------
+    match /groups/{gid} {
+      allow get: if isMember(gid);
+      // The home screen asks for "groups that contain my uid".
+      allow list: if signedIn() && uid() in resource.data.memberUids;
+
+      allow create: if signedIn()
+        && request.resource.data.memberUids == [uid()]
+        && request.resource.data.createdBy == uid()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.inviteCode is string
+        // The invite is written in the same batch and must point here.
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.groupId == gid;
+
+      // Members edit name, colour, type, simplify setting and the invite code.
+      allow update: if isMember(gid)
+        && changed().hasOnly(['name', 'type', 'colorKey', 'simplifyDebts', 'inviteCode'])
+        && (!('inviteCode' in changed())
+            || getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.groupId == gid);
+
+      // Joining: someone with a valid invite code adds only themselves.
+      allow update: if signedIn()
+        && !(uid() in resource.data.memberUids)
+        && changed().hasOnly(['memberUids', 'lastJoinCode'])
+        && request.resource.data.memberUids.toSet()
+             .difference(resource.data.memberUids.toSet()) == [uid()].toSet()
+        && resource.data.memberUids.toSet()
+             .difference(request.resource.data.memberUids.toSet()).size() == 0
+        && exists(/databases/$(database)/documents/invites/$(request.resource.data.lastJoinCode))
+        && get(/databases/$(database)/documents/invites/$(request.resource.data.lastJoinCode)).data.groupId == gid;
+
+      // Leaving: a member removes only themselves.
+      allow update: if isMember(gid)
+        && changed().hasOnly(['memberUids'])
+        && resource.data.memberUids.toSet()
+             .difference(request.resource.data.memberUids.toSet()) == [uid()].toSet()
+        && request.resource.data.memberUids.toSet()
+             .difference(resource.data.memberUids.toSet()).size() == 0;
+
+      allow delete: if false;
+
+      // ---------- members ----------
+      match /members/{mid} {
+        allow read: if isMember(gid);
+        allow create: if writer(gid)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 40
+          // Either yourself, or a person who hasn't joined yet.
+          && (request.resource.data.uid == uid() || request.resource.data.uid == null);
+        allow update: if writer(gid) && (
+          // Your own row: name, UPI ID, leaving.
+          (resource.data.uid == uid() && changed().hasOnly(['name', 'upiId', 'left']))
+          // Claiming a not-yet-joined row as yourself.
+          || (resource.data.uid == null && request.resource.data.uid == uid()
+              && changed().hasOnly(['uid', 'upiId', 'joinedAt']))
+          // Fixing the name or UPI ID of someone who hasn't joined.
+          || (resource.data.uid == null && changed().hasOnly(['name', 'upiId']))
+        );
+        allow delete: if false;
+      }
+
+      // ---------- expenses ----------
+      match /expenses/{eid} {
+        allow read: if isMember(gid);
+        allow create: if writer(gid)
+          && request.resource.data.createdBy == uid()
+          && request.resource.data.amountPaise is int
+          && request.resource.data.amountPaise > 0
+          && request.resource.data.amountPaise < 10000000000
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 80
+          && request.resource.data.paidBy is map
+          && request.resource.data.owedBy is map;
+        // Any member can edit; who added it never changes. Deleting is a
+        // soft delete (deleted: true) so it can be undone.
+        allow update: if writer(gid)
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedBy == uid()
+          && request.resource.data.amountPaise is int
+          && request.resource.data.amountPaise > 0;
+        allow delete: if false;
+      }
+
+      // ---------- settlements ----------
+      match /settlements/{sid} {
+        function payeeUid(d) {
+          return get(/databases/$(database)/documents/groups/$(gid)/members/$(d.toMember)).data.uid;
+        }
+        function payerUid(d) {
+          return get(/databases/$(database)/documents/groups/$(gid)/members/$(d.fromMember)).data.uid;
+        }
+        allow read: if isMember(gid);
+        // You claim a payment you made (or one made by someone who
+        // hasn't joined yet, on their behalf).
+        allow create: if writer(gid)
+          && request.resource.data.status == 'claimed'
+          && request.resource.data.claimedBy == uid()
+          && request.resource.data.amountPaise is int
+          && request.resource.data.amountPaise > 0
+          && request.resource.data.fromMember != request.resource.data.toMember
+          && (payerUid(request.resource.data) == uid() || payerUid(request.resource.data) == null);
+        allow update: if writer(gid)
+          && resource.data.status == 'claimed'
+          && changed().hasOnly(['status', 'resolvedBy', 'resolvedAt'])
+          && request.resource.data.resolvedBy == uid()
+          && (
+            // Only the person who got the money confirms or disputes it.
+            // If they haven't joined, another member can confirm for them.
+            (request.resource.data.status in ['confirmed', 'disputed']
+              && (payeeUid(resource.data) == uid()
+                  || (payeeUid(resource.data) == null && resource.data.claimedBy != uid())))
+            // The person who claimed it can take it back.
+            || (request.resource.data.status == 'cancelled' && resource.data.claimedBy == uid())
+          );
+        allow delete: if false;
+      }
+
+      // ---------- activity ----------
+      match /activity/{aid} {
+        allow read: if isMember(gid);
+        allow create: if writer(gid)
+          && request.resource.data.byUid == uid()
+          && nearNow(request.resource.data.at);
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- invites ----------
+    // Looked up by code only. Listing is blocked so codes can't be scraped.
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.createdBy == uid()
+        && (getAfter(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.createdBy == uid()
+            || isMember(request.resource.data.groupId));
+      allow update: if isMember(resource.data.groupId)
+        && changed().hasOnly(['groupName']);
+      allow delete: if isMember(resource.data.groupId);
+    }
+  }
+}

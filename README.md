@@ -1,0 +1,123 @@
+# SplitYaar
+
+**Split with anyone. Settle with any UPI app.**
+
+SplitYaar is a free, open-source group expense splitter for friends, flatmates and trips in India. Add who paid, and SplitYaar works out who pays whom in as few payments as possible. People settle in their own UPI app (GPay, PhonePe, Paytm, BHIM), and the person who got the money confirms it.
+
+No daily limits. No paywall. No ads in groups.
+
+## What's in the MVP
+
+- Groups for a flat, a trip or anything else, with a colour from the rupee notes
+- Invite link (`https://splityaar.pranitpatil.com/j/<code>`) that friends can open in the app or straight in the browser, no sign-up
+- Add people who haven't joined yet; they claim their spot when they join ("Which one is you?")
+- Expenses split equally, by exact amounts, by shares or by percent, with one or several payers
+- Trip expenses in another currency, with the rate filled from [Frankfurter](https://frankfurter.dev) and editable
+- Monthly repeating expenses (rent, Wi-Fi)
+- Simplified "who pays whom", or plain pairwise debts if a group prefers
+- Settle up: copy the UPI ID and amount, open your UPI app, tap "I've paid"; the balance moves only when the payee confirms
+- Edit and delete with undo, and an activity log of who changed what
+- Works offline; changes sync when you're back online
+- English, Hindi and Marathi
+- Export a group's expenses as CSV
+
+Bill photos and push reminders come after launch (they need paid Firebase features).
+
+### Why no "Pay" button that sends money?
+
+Since April 2024 NPCI doesn't let apps open UPI apps with a person-to-person payment already filled in, and "collect" requests ended in October 2025. So SplitYaar copies the UPI ID and amount, opens your UPI app, and asks the other person to confirm. SplitYaar never touches money.
+
+## How it's built
+
+| Part | Tech | Folder |
+| --- | --- | --- |
+| Android and iOS app | Flutter 3.50+, Riverpod | `app/` |
+| Data and sign-in | Firebase Firestore (offline persistence) and Firebase Auth: Google, Apple, guest | `app/lib/data/` |
+| Security | Firestore rules, tested against the emulator | `firebase/` |
+| Invite and join page | Static page + small JS bundle on Vercel | `web/` |
+
+It runs on Firebase's free **Spark** plan. There are no Cloud Functions, so balances are worked out on the phone (`app/lib/core/balances.dart`) and on the join page (`web/src/balances.js`, the same algorithm). Every amount is stored as whole paise, so totals never drift.
+
+Firestore layout:
+
+```
+groups/{groupId}                 name, type, colorKey, memberUids[], inviteCode, simplifyDebts
+  members/{memberId}             name, uid (null until they join), upiId, left
+  expenses/{expenseId}           title, amountPaise, paidBy{member: paise}, owedBy{member: paise}, ...
+  settlements/{settlementId}     fromMember, toMember, amountPaise, method, status (claimed/confirmed/disputed/cancelled)
+  activity/{activityId}          who did what, append-only
+invites/{code}                   groupId, groupName, invitedBy (lookup by code only)
+```
+
+## Set it up
+
+You need your own Firebase project and (for the invite page) a Vercel project. None of the keys live in this repo.
+
+### 1. Firebase
+
+1. Create a project at [console.firebase.google.com](https://console.firebase.google.com) (the free Spark plan is enough).
+2. **Firestore**: create a database (production mode, region `asia-south1` for India).
+3. **Authentication > Sign-in method**: turn on **Google**, **Apple** and **Anonymous** (anonymous is used for guests and the web join page).
+4. Deploy the rules:
+   ```sh
+   cd firebase
+   npm install
+   npx firebase login
+   npx firebase use --add          # pick your project
+   npx firebase deploy --only firestore:rules,firestore:indexes
+   ```
+5. Run the rules tests any time with `npm test` (needs Java 11+).
+
+### 2. The app
+
+```sh
+cd app
+dart pub global activate flutterfire_cli
+flutterfire configure --project=<your-project-id> --platforms=android,ios
+flutter pub get
+flutter run
+```
+
+`flutterfire configure` replaces `lib/firebase_options.dart` and adds `google-services.json` / `GoogleService-Info.plist` (both git-ignored).
+
+**Google sign-in on Android** needs your SHA-1 and SHA-256 fingerprints in Firebase (Project settings > Your apps > Android). Get debug ones with `cd android && ./gradlew signingReport`, and add your release and Play App Signing keys before release.
+
+**iOS**: in Xcode, set your team, add the `Runner/Runner.entitlements` file to the Runner target (Signing & Capabilities), and turn on **Sign in with Apple** and **Associated Domains**. For Google sign-in on iOS, add the `REVERSED_CLIENT_ID` from `GoogleService-Info.plist` as a URL scheme.
+
+### 3. Invite page on Vercel
+
+1. Import this repo in Vercel and set the **Root Directory** to `web`. The build settings come from `web/vercel.json`.
+2. Fill `web/public/config.js` with your Firebase **web app** config (Firebase console > Project settings > Add app > Web). These values are public by design.
+3. Add the domain `splityaar.pranitpatil.com` to the Vercel project and add the CNAME record it shows at your DNS provider.
+4. In Firebase **Authentication > Settings > Authorized domains**, add `splityaar.pranitpatil.com`.
+5. So invite links open the app instead of the browser, fill in:
+   - `web/public/.well-known/assetlinks.json`: your release SHA-256 fingerprint
+   - `web/public/.well-known/apple-app-site-association`: your Apple Team ID
+
+Local preview: `cd web && npm install && npm run dev`, then serve `public/` with any static server.
+
+### Using your own domain
+
+Change `inviteBaseUrl` in `app/lib/data/providers.dart`, the host in `app/android/app/src/main/AndroidManifest.xml` and `app/ios/Runner/Runner.entitlements`.
+
+## Tests
+
+```sh
+cd app && flutter test         # money maths and balances
+cd web && npm test             # same balances in JS
+cd firebase && npm test        # security rules on the emulator
+```
+
+CI runs all three on every push (`.github/workflows/ci.yml`).
+
+## Translations
+
+All text is in `app/lib/l10n/strings.dart`, one map per language. The Hindi and Marathi lines are a first pass and need a native speaker's read before launch. Adding a language means adding a map and its code to `S.supported`.
+
+## Contributing
+
+Issues and pull requests are welcome. Please keep amounts in paise, keep the app working offline, and add a test for any change to the balance maths or the rules.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

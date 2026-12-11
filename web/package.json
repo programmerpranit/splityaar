@@ -1,0 +1,18 @@
+{
+  "name": "splityaar-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SplitYaar invite and join page, hosted on Vercel.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/join.js --bundle --minify --format=esm --target=es2020 --outfile=public/assets/join.js",
+    "dev": "esbuild src/join.js --bundle --format=esm --outfile=public/assets/join.js --watch",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "firebase": "^13.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
