@@ -169,5 +169,18 @@ service cloud.firestore {
         && changed().hasOnly(['groupName']);
       allow delete: if isMember(resource.data.groupId);
     }
+
+    // ---------- push notification devices ----------
+    // Each phone's FCM token, so the Vercel function can reach it. Only the
+    // owner reads or writes; the function uses the Admin SDK.
+    match /users/{owner}/devices/{token} {
+      allow read, delete: if signedIn() && uid() == owner;
+      allow create, update: if signedIn() && uid() == owner
+        && token.size() < 400
+        && request.resource.data.keys().hasOnly(['lang', 'platform', 'updatedAt'])
+        && request.resource.data.lang in ['en', 'hi', 'mr'];
+    }
+    // pushLimits/ (rate limits for the function) has no rule, so the app
+    // can't touch it.
   }
 }

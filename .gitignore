@@ -7,3 +7,11 @@ ui-debug.log
 .env.*
 .vercel
 .DS_Store
+
+# Service account keys and env files (Vercel env vars hold them, never the repo)
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+*.p8

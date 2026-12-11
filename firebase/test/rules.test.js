@@ -192,3 +192,13 @@ test('deleting an account: rename your own row and entries, then leave', async (
   await assertSucceeds(updateDoc(doc(bala, 'groups/g1'), { memberUids: arrayRemove('bala') }));
   await assertFails(getDoc(doc(bala, 'groups/g1')));
 });
+
+test('push devices: only you can register or read your own phones', async () => {
+  const asha = db('asha');
+  await assertSucceeds(setDoc(doc(asha, 'users/asha/devices/tok1'), { lang: 'en', platform: 'android', updatedAt: now() }));
+  await assertFails(setDoc(doc(asha, 'users/bala/devices/tok2'), { lang: 'en', platform: 'android', updatedAt: now() }));
+  await assertFails(getDoc(doc(db('bala'), 'users/asha/devices/tok1')));
+  await assertFails(setDoc(doc(asha, 'users/asha/devices/tok3'), { lang: 'en', extra: 1 }));
+  await assertFails(getDoc(doc(asha, 'pushLimits/caller_asha')));
+  await assertSucceeds(deleteDoc(doc(asha, 'users/asha/devices/tok1')));
+});

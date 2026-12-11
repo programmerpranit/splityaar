@@ -8,6 +8,7 @@ import '../core/money.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../data/providers.dart';
+import '../data/push.dart';
 import '../l10n/strings.dart';
 import '../widgets/common.dart';
 import 'activity_screen.dart';
@@ -32,6 +33,10 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
     if (_recurringChecked || v.me == null) return;
     _recurringChecked = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // First time in a group is when notifications make sense, so the
+      // system prompt is asked here, not at sign-in.
+      PushService.instance.register(v.uid,
+          ref.read(localeProvider).languageCode, ask: true);
       ref
           .read(repoProvider)
           .addDueRecurring(v.group.id, v.expenses, v.uid, v.me!.name);
@@ -481,6 +486,7 @@ void showRemindSheet(
                   ref
                       .read(repoProvider)
                       .remind(v.group.id, debtor, t.amount, v.uid, me.name);
+                  PushService.instance.remind(v.group.id, debtor.id);
                   Navigator.pop(c);
                   showInfo(context, s.f('nudgeSent', {'name': debtor.name}));
                 },

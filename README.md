@@ -18,14 +18,15 @@ Website: [splityaar.pranitpatil.com](https://splityaar.pranitpatil.com) · Andro
 - Monthly repeating expenses (rent, Wi-Fi)
 - Simplified "who pays whom", or plain pairwise debts if a group prefers
 - Settle up: scan the payee's UPI QR (amount filled in), or copy the UPI ID and amount and open your UPI app, then tap "I've paid"; the balance moves only when the payee confirms
-- Remind someone who owes you: a nudge they see in the group (app and invite page), or a WhatsApp or SMS message with your UPI ID
+- Remind someone who owes you: a push notification and a nudge they see in the group (app and invite page), or a WhatsApp or SMS message with your UPI ID
+- Push notifications when someone adds an expense you share, or reminds you to settle
 - Edit and delete with undo, and an activity log of who changed what
 - Works offline; changes sync when you're back online
 - English, Hindi and Marathi
 - Export a group's expenses as CSV
 - Download my data (JSON) and delete my account, from Profile
 
-Bill photos and push reminders come after launch (they need paid Firebase features).
+Bill photos come after launch (Firebase Storage needs the paid plan).
 
 ### Why no "Pay" button that sends money?
 
@@ -33,7 +34,7 @@ Since April 2024 NPCI doesn't let apps open UPI apps with a person-to-person pay
 
 ### Deleting an account
 
-Profile has "Delete my account". It takes the person out of every group, renames their member row and activity entries to "Deleted user", clears their UPI ID, and deletes the Firebase account. Expenses they were part of stay, so everyone else's balances still add up. Not done yet: revoking the Sign in with Apple token, which Apple asks for and needs a server (Cloud Functions).
+Profile has "Delete my account". It takes the person out of every group, renames their member row and activity entries to "Deleted user", clears their UPI ID, and deletes the Firebase account and its push tokens. Expenses they were part of stay, so everyone else's balances still add up. For Apple accounts it also revokes Sign in with Apple, as Apple asks, using Firebase's own `revokeTokenWithAuthorizationCode` (set up in step 4 below).
 
 ## How it's built
 
@@ -43,8 +44,9 @@ Profile has "Delete my account". It takes the person out of every group, renames
 | Data and sign-in | Firebase Firestore (offline persistence) and Firebase Auth: Google, Apple, guest | `app/lib/data/` |
 | Security | Firestore rules, tested against the emulator | `firebase/` |
 | Invite and join page | Static page + small JS bundle on Vercel | `web/` |
+| Push notifications | One Vercel function, Firebase Admin SDK, FCM HTTP v1 | `web/api/notify.js`, `web/server/` |
 
-It runs on Firebase's free **Spark** plan. There are no Cloud Functions, so balances are worked out on the phone (`app/lib/core/balances.dart`) and on the join page (`web/src/balances.js`, the same algorithm). Every amount is stored as whole paise, so totals never drift.
+It runs on Firebase's free **Spark** plan and Vercel's free Hobby plan. There are no Cloud Functions. Push goes through `POST /api/notify` on Vercel: the app sends its Firebase ID token and names a group and a member or expense; the function checks the sign-in, that both people are in the group, that money is really owed, and its rate limits (one reminder per person per day, one push per new expense, 60 calls an hour per person), then writes the text itself. So balances are worked out on the phone (`app/lib/core/balances.dart`) and on the join page (`web/src/balances.js`, the same algorithm). Every amount is stored as whole paise, so totals never drift.
 
 Firestore layout:
 
@@ -55,6 +57,8 @@ groups/{groupId}                 name, type, colorKey, memberUids[], inviteCode,
   settlements/{settlementId}     fromMember, toMember, amountPaise, method, status (claimed/confirmed/disputed/cancelled)
   activity/{activityId}          who did what, append-only
 invites/{code}                   groupId, groupName, invitedBy (lookup by code only)
+users/{uid}/devices/{fcmToken}   lang, platform (only the owner can read or write)
+pushLimits/{key}                 rate limits, written only by the Vercel function
 ```
 
 ## Set it up
@@ -104,15 +108,23 @@ flutter run
 
 Local preview: `cd web && npm install && npm run dev`, then serve `public/` with any static server.
 
+### 4. Push notifications and Apple sign-in cleanup (free)
+
+1. **Service account for the function.** Firebase console > Project settings > Service accounts > Generate new private key. In Vercel > your project > Settings > Environment Variables, add `FIREBASE_SERVICE_ACCOUNT` and paste the whole JSON file as its value, then redeploy. Never commit this file; `.gitignore` blocks the usual names. Without it the app still works, and `/api/notify` answers 503.
+2. **iOS push.** In the Apple Developer site, create an APNs key (Keys > +, tick Apple Push Notifications service). Upload it in Firebase console > Project settings > Cloud Messaging > Apple app configuration. In Xcode, Runner > Signing & Capabilities should show Push Notifications and Background Modes > Remote notifications (already in `Runner.entitlements` and `Info.plist`).
+3. **Android push.** Nothing more: `google-services.json` from `flutterfire configure` is enough. Android 13+ asks the person the first time they open a group.
+4. **Revoking Sign in with Apple on account deletion.** Firebase console > Authentication > Sign-in method > Apple > OAuth code flow configuration: add your Services ID, Apple Team ID, Key ID and the private key of a key with Sign in with Apple enabled. Firebase keeps the key; the app never sees it.
+5. Deploy the rules again (`firebase deploy --only firestore:rules`), since they now cover push devices.
+
 ### Using your own domain
 
-Change `inviteBaseUrl` in `app/lib/data/providers.dart`, the host in `app/android/app/src/main/AndroidManifest.xml` and `app/ios/Runner/Runner.entitlements`.
+Change `inviteBaseUrl` in `app/lib/data/providers.dart`, `apiBaseUrl` in `app/lib/data/push.dart`, the host in `app/android/app/src/main/AndroidManifest.xml` and `app/ios/Runner/Runner.entitlements`.
 
 ## Tests
 
 ```sh
 cd app && flutter test         # money maths and balances
-cd web && npm test             # same balances in JS
+cd web && npm test             # same balances in JS, and the push function's checks
 cd firebase && npm test        # security rules on the emulator
 ```
 

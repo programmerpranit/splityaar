@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 /// Sign-in with Google, Apple, or as a guest (Firebase anonymous auth).
@@ -11,6 +12,7 @@ class AuthService {
 
   final _auth = FirebaseAuth.instance;
   bool _googleReady = false;
+  String? _appleCode;
 
   User? get user => _auth.currentUser;
 
@@ -79,12 +81,26 @@ class AuthService {
       await u.reauthenticateWithCredential(GoogleAuthProvider.credential(
           idToken: account.authentication.idToken));
     } else if (providers.contains('apple.com')) {
-      await u.reauthenticateWithProvider(AppleAuthProvider());
+      final cred = await u.reauthenticateWithProvider(AppleAuthProvider());
+      // Kept for revoking the Apple sign-in in deleteAccount.
+      _appleCode = cred.additionalUserInfo?.authorizationCode;
     }
   }
 
   /// Deletes the Firebase account. Call after the group data is cleared.
   Future<void> deleteAccount() async {
+    // Apple asks apps to revoke Sign in with Apple when an account is
+    // deleted. Firebase does it with the Apple key set in the Firebase
+    // console (see README), so no server of our own is needed.
+    final code = _appleCode;
+    _appleCode = null;
+    if (code != null) {
+      try {
+        await _auth.revokeTokenWithAuthorizationCode(code);
+      } catch (e) {
+        debugPrint('Apple token revoke failed: $e');
+      }
+    }
     await _auth.currentUser?.delete();
     if (_googleReady) await GoogleSignIn.instance.signOut();
   }

@@ -10,6 +10,7 @@ import '../core/money.dart';
 import '../core/theme.dart';
 import '../data/auth.dart';
 import '../data/providers.dart';
+import '../data/push.dart';
 import '../l10n/strings.dart';
 import '../widgets/common.dart';
 
@@ -59,6 +60,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
     if (!mounted) return;
     final nav = Navigator.of(context);
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) await PushService.instance.unregister(uid);
     await AuthService.instance.signOut();
     nav.popUntil((r) => r.isFirst);
   }
@@ -108,6 +111,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           child: CircularProgressIndicator(color: Brand.yellow)),
     );
     try {
+      await PushService.instance.forgetAllDevices(user.uid);
       await ref.read(repoProvider).forgetMe(user.uid);
       await AuthService.instance.deleteAccount();
       final prefs = ref.read(prefsProvider);
