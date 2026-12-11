@@ -129,7 +129,7 @@ The admin panel lives at `/admin` on the same Vercel site. It shows users, daily
 
 The server checks `ADMIN_UIDS` on every call; the page itself holds no secrets. Every change made from the panel is written to an `adminLog` collection that the apps cannot read.
 
-For usage, open the Vercel project and turn on **Analytics** and **Speed Insights** (both free on the Hobby plan). The pages already load their scripts. The join page sends the events `joined`, `payment_claimed`, `payment_confirmed` and `payment_disputed`, with no names, amounts or UPI IDs; Vercel shows custom events only on paid plans. **Observability** in the project shows the API functions' calls and errors. The app's own usage (installs, screens) is in Firebase console > Analytics once it is turned on there.
+For usage, open the Vercel project and turn on **Analytics** and **Speed Insights** (both free on the Hobby plan). The pages already load their scripts. The join page sends the events `joined`, `payment_claimed`, `payment_confirmed` and `payment_disputed`, with no names, amounts or UPI IDs. If your Vercel plan does not include custom events, page views and visitors still show. **Observability** in the project shows the API functions' calls and errors. The app's own usage (installs, screens) is in Firebase console > Analytics once it is turned on there.
 
 ### Security notes
 
