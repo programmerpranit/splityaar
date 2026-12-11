@@ -1,10 +1,12 @@
 import 'dart:io' show Platform;
+import 'dart:ui' as ui;
 
 import 'package:android_intent_plus/android_intent.dart';
 import 'package:android_intent_plus/flag.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -51,6 +53,30 @@ Future<bool> openUpiApp(UpiApp app) async {
   } catch (_) {
     return false;
   }
+}
+
+/// A white PNG of the QR, so the payer can pick it from their gallery in a
+/// UPI app ("scan from photo") or send it to the phone they pay from.
+Future<Uint8List?> upiQrPng(String data) async {
+  const side = 720.0, pad = 60.0;
+  final painter = QrPainter(
+    data: data,
+    version: QrVersions.auto,
+    gapless: true,
+    eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: Brand.ink),
+    dataModuleStyle: const QrDataModuleStyle(
+        dataModuleShape: QrDataModuleShape.square, color: Brand.ink),
+  );
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  canvas.drawRect(const Rect.fromLTWH(0, 0, side, side),
+      Paint()..color = const Color(0xFFFFFFFF));
+  canvas.translate(pad, pad);
+  painter.paint(canvas, const Size(side - 2 * pad, side - 2 * pad));
+  final image =
+      await recorder.endRecording().toImage(side.toInt(), side.toInt());
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  return bytes?.buffer.asUint8List();
 }
 
 class SettleUpScreen extends ConsumerStatefulWidget {
@@ -178,7 +204,59 @@ class _SettleUpScreenState extends ConsumerState<SettleUpScreen> {
     );
   }
 
+  Future<void> _shareQr(S s, Member payee, String qr) async {
+    final png = await upiQrPng(qr);
+    if (png == null) return;
+    await SharePlus.instance.share(ShareParams(
+      files: [XFile.fromData(png, mimeType: 'image/png')],
+      fileNameOverrides: ['splityaar-upi-qr.png'],
+      text: s.f('qrShareText',
+          {'name': payee.name, 'amt': formatPaise(widget.amountPaise)}),
+    ));
+  }
+
+  Widget _qrCard(S s, Member payee, String upi) {
+    final qr = upiQrPayload(
+        upiId: upi, name: payee.name, amountPaise: widget.amountPaise);
+    return InkCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        children: [
+          Text(s.t('scanToPay').toUpperCase(), style: monoLabel()),
+          const SizedBox(height: 8),
+          Container(
+            color: const Color(0xFFFFFFFF),
+            padding: const EdgeInsets.all(10),
+            child: QrImageView(
+              data: qr,
+              size: 200,
+              gapless: true,
+              semanticsLabel: s.f('qrSemantics', {'name': payee.name}),
+              eyeStyle: const QrEyeStyle(
+                  eyeShape: QrEyeShape.square, color: Brand.ink),
+              dataModuleStyle: const QrDataModuleStyle(
+                  dataModuleShape: QrDataModuleShape.square, color: Brand.ink),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(s.t('qrHelp'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, color: Brand.muted)),
+          TextButton.icon(
+            onPressed: () => _shareQr(s, payee, qr),
+            icon: const Icon(Icons.ios_share, size: 18),
+            label: Text(s.t('shareQr')),
+          ),
+        ],
+      ),
+    );
+  }
+
   List<Widget> _payView(S s, GroupView v, Member payee, String upi) => [
+        _qrCard(s, payee, upi),
+        const SizedBox(height: 16),
+        Text(s.t('orCopy').toUpperCase(), style: monoLabel()),
+        const SizedBox(height: 6),
         Text('1', style: monoLabel()),
         InkCard(
           padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),

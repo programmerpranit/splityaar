@@ -27,6 +27,7 @@ class ActivityScreen extends ConsumerWidget {
         'payment_cancelled' => Icons.undo,
         'member_joined' || 'member_added' => Icons.person_add_alt,
         'member_left' => Icons.logout,
+        'reminder' => Icons.notifications_active_outlined,
         _ => Icons.tune,
       };
 

@@ -164,3 +164,31 @@ test('activity is append-only and signed by the writer', async () => {
   await assertSucceeds(setDoc(doc(asha, 'groups/g1/activity/a2'), { kind: 'x', byUid: 'asha', byName: 'Asha', at: now(), text: 'ok' }));
   await assertFails(updateDoc(doc(asha, 'groups/g1/activity/a2'), { text: 'edited' }));
 });
+
+test('a member can nudge someone who owes them', async () => {
+  await createGroup();
+  await joinAsBala();
+  await assertSucceeds(setDoc(doc(db('asha'), 'groups/g1/activity/r1'), {
+    kind: 'reminder', byUid: 'asha', byName: 'Asha', at: now(),
+    text: 'asked Bala to settle ₹500', ref: 'mBala', amountPaise: 50000,
+  }));
+  await assertSucceeds(getDoc(doc(db('bala'), 'groups/g1/activity/r1')));
+});
+
+test('deleting an account: rename your own row and entries, then leave', async () => {
+  await createGroup();
+  await joinAsBala();
+  const bala = db('bala');
+  await setDoc(doc(bala, 'groups/g1/activity/b1'), { kind: 'x', byUid: 'bala', byName: 'Bala', at: now(), text: 'joined' });
+  // Bala can't rename Asha's entries, or change more than the name on his own.
+  const ashas = await getDocs(query(collection(bala, 'groups/g1/activity'), where('byUid', '==', 'asha')));
+  await assertFails(updateDoc(ashas.docs[0].ref, { byName: 'Deleted user' }));
+  await assertFails(updateDoc(doc(bala, 'groups/g1/activity/b1'), { byName: 'Deleted user', text: 'x' }));
+  // What the app does when Bala deletes his account.
+  const b = writeBatch(bala);
+  b.update(doc(bala, 'groups/g1/members/mBala'), { name: 'Deleted user', upiId: null, left: true });
+  b.update(doc(bala, 'groups/g1/activity/b1'), { byName: 'Deleted user' });
+  await assertSucceeds(b.commit());
+  await assertSucceeds(updateDoc(doc(bala, 'groups/g1'), { memberUids: arrayRemove('bala') }));
+  await assertFails(getDoc(doc(bala, 'groups/g1')));
+});

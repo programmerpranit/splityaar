@@ -148,7 +148,11 @@ service cloud.firestore {
         allow create: if writer(gid)
           && request.resource.data.byUid == uid()
           && nearNow(request.resource.data.at);
-        allow update, delete: if false;
+        // Deleting an account renames your own entries to "Deleted user".
+        allow update: if writer(gid)
+          && resource.data.byUid == uid()
+          && changed().hasOnly(['byName']);
+        allow delete: if false;
       }
     }
 

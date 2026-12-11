@@ -17,17 +17,23 @@ Website: [splityaar.pranitpatil.com](https://splityaar.pranitpatil.com) · Andro
 - Trip expenses in another currency, with the rate filled from [Frankfurter](https://frankfurter.dev) and editable
 - Monthly repeating expenses (rent, Wi-Fi)
 - Simplified "who pays whom", or plain pairwise debts if a group prefers
-- Settle up: copy the UPI ID and amount, open your UPI app, tap "I've paid"; the balance moves only when the payee confirms
+- Settle up: scan the payee's UPI QR (amount filled in), or copy the UPI ID and amount and open your UPI app, then tap "I've paid"; the balance moves only when the payee confirms
+- Remind someone who owes you: a nudge they see in the group (app and invite page), or a WhatsApp or SMS message with your UPI ID
 - Edit and delete with undo, and an activity log of who changed what
 - Works offline; changes sync when you're back online
 - English, Hindi and Marathi
 - Export a group's expenses as CSV
+- Download my data (JSON) and delete my account, from Profile
 
 Bill photos and push reminders come after launch (they need paid Firebase features).
 
 ### Why no "Pay" button that sends money?
 
-Since April 2024 NPCI doesn't let apps open UPI apps with a person-to-person payment already filled in, and "collect" requests ended in October 2025. So SplitYaar copies the UPI ID and amount, opens your UPI app, and asks the other person to confirm. SplitYaar never touches money.
+Since April 2024 NPCI doesn't let apps open UPI apps with a person-to-person payment already filled in, and "collect" requests ended in October 2025. So SplitYaar shows a standard UPI QR code (scanning a QR still works, the same way you pay at a shop), or copies the UPI ID and amount and opens your UPI app, and then asks the other person to confirm. SplitYaar never touches money.
+
+### Deleting an account
+
+Profile has "Delete my account". It takes the person out of every group, renames their member row and activity entries to "Deleted user", clears their UPI ID, and deletes the Firebase account. Expenses they were part of stay, so everyone else's balances still add up. Not done yet: revoking the Sign in with Apple token, which Apple asks for and needs a server (Cloud Functions).
 
 ## How it's built
 

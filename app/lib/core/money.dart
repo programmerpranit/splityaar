@@ -97,3 +97,25 @@ Map<String, int> splitByWeights(int total, Map<String, int> weights) {
 /// "1 unit of foreign currency = [rate] rupees".
 int convertToInrPaise(int foreignMinorUnits, double rate) =>
     (foreignMinorUnits * rate).round();
+
+/// The text inside a UPI QR code, the same format shops print.
+///
+/// Scanning a QR in a UPI app still works for paying a person; it is only
+/// app-to-app payment links that NPCI blocked. The payer's app shows the
+/// payee's bank name before any money moves.
+String upiQrPayload({
+  required String upiId,
+  required String name,
+  required int amountPaise,
+  String note = 'SplitYaar',
+}) {
+  final am = '${amountPaise ~/ 100}.${(amountPaise % 100).toString().padLeft(2, '0')}';
+  final q = {
+    'pa': upiId.trim(),
+    'pn': name.trim(),
+    'am': am,
+    'cu': 'INR',
+    'tn': note,
+  };
+  return 'upi://pay?${q.entries.map((e) => '${e.key}=${Uri.encodeComponent(e.value).replaceAll('%40', '@')}').join('&')}';
+}

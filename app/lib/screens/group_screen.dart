@@ -187,6 +187,7 @@ class _GroupBody extends ConsumerWidget {
               ),
             ),
           ),
+          _NudgeBanner(v: v),
           SectionTitle(
             s.t('whoPaysWhom'),
             trailing: Text(
@@ -294,16 +295,8 @@ class _TransferRow extends ConsumerWidget {
                       builder: (_) => ConfirmScreen(
                           groupId: v.group.id, settlementId: pending.id)));
             })
-          : _pill(s.t('remind'), false, () {
-              SharePlus.instance.share(ShareParams(
-                  text: s.f('remindShare', {
-                'name': v.nameOf(t.from),
-                'group': v.group.name,
-                'amt': formatPaise(t.amount),
-                'to': me.name,
-                'link': inviteLink(v.group.inviteCode),
-              })));
-            });
+          : _pill(s.t('remind'), false,
+              () => showRemindSheet(context, ref, v, t));
     } else if (pending != null) {
       action = Text(s.f('waiting', {'name': v.nameOf(t.to)}),
           textAlign: TextAlign.end,
@@ -421,6 +414,185 @@ class _ExpenseRow extends StatelessWidget {
               ),
             ),
             Text(formatPaise(e.amountPaise), style: bigNumber(size: 16)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+const _day = 24 * 60 * 60 * 1000;
+
+/// The newest reminder [byUid] sent to member [toMember], if any.
+Activity? lastReminder(List<Activity> acts,
+    {required String toMember, String? byUid}) {
+  Activity? best;
+  for (final a in acts) {
+    if (a.kind != 'reminder' || a.ref != toMember) continue;
+    if (byUid != null && a.byUid != byUid) continue;
+    if (best == null || a.at > best.at) best = a;
+  }
+  return best;
+}
+
+/// Remind someone who owes you: a nudge they see in the app, or a message
+/// on WhatsApp or any app with your UPI ID in it. Push notifications need
+/// Cloud Functions on Firebase's paid plan, so they come later.
+void showRemindSheet(
+    BuildContext context, WidgetRef ref, GroupView v, Transfer t) {
+  final s = S.of(context);
+  final me = v.me;
+  final debtor = v.member(t.from);
+  if (me == null || debtor == null) return;
+  final acts = ref.read(activityProvider(v.group.id)).value ?? const [];
+  final last = lastReminder(acts, toMember: debtor.id, byUid: v.uid);
+  final nudgedToday =
+      last != null && DateTime.now().millisecondsSinceEpoch - last.at < _day;
+  final joined = debtor.uid != null && !debtor.left;
+  final amt = formatPaise(t.amount);
+  final String upi = me.upiId?.trim() ?? ref.read(defaultUpiProvider).trim();
+
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Brand.paper,
+    showDragHandle: true,
+    builder: (c) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.f('remindSheetTitle', {'name': debtor.name, 'amt': amt}),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
+            if (joined)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.notifications_active_outlined),
+                title: Text(s.t('remindInApp'),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(nudgedToday
+                    ? s.f('remindedToday', {'name': debtor.name})
+                    : s.f('remindInAppSub', {'name': debtor.name})),
+                enabled: !nudgedToday,
+                onTap: () {
+                  ref
+                      .read(repoProvider)
+                      .remind(v.group.id, debtor, t.amount, v.uid, me.name);
+                  Navigator.pop(c);
+                  showInfo(context, s.f('nudgeSent', {'name': debtor.name}));
+                },
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(s.f('remindNotJoined', {'name': debtor.name}),
+                    style: const TextStyle(color: Brand.muted)),
+              ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.chat_outlined),
+              title: Text(s.t('remindByMessage'),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(s.t('remindByMessageSub')),
+              onTap: () {
+                Navigator.pop(c);
+                final args = {
+                  'name': debtor.name,
+                  'group': v.group.name,
+                  'amt': amt,
+                  'to': me.name,
+                  'upi': upi,
+                  'link': inviteLink(v.group.inviteCode),
+                };
+                SharePlus.instance.share(ShareParams(
+                    text: s.f(
+                        upi.isEmpty ? 'remindShare' : 'remindShareUpi', args)));
+              },
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// Shows "Rahul asked you to settle ₹500" when someone nudged you in the
+/// last week, until you mark a payment, settle up, or close it.
+class _NudgeBanner extends ConsumerStatefulWidget {
+  const _NudgeBanner({required this.v});
+  final GroupView v;
+
+  @override
+  ConsumerState<_NudgeBanner> createState() => _NudgeBannerState();
+}
+
+class _NudgeBannerState extends ConsumerState<_NudgeBanner> {
+  @override
+  Widget build(BuildContext context) {
+    final v = widget.v;
+    final s = S.of(context);
+    final me = v.me;
+    if (me == null || v.myNet >= 0) return const SizedBox.shrink();
+    final acts = ref.watch(activityProvider(v.group.id)).value ?? const [];
+    final nudge = lastReminder(acts, toMember: me.id);
+    if (nudge == null ||
+        DateTime.now().millisecondsSinceEpoch - nudge.at > 7 * _day) {
+      return const SizedBox.shrink();
+    }
+    final paidSince = acts.any((a) =>
+        a.kind == 'payment_claimed' && a.byUid == v.uid && a.at > nudge.at);
+    final prefs = ref.read(prefsProvider);
+    final key = 'nudgeSeen_${v.group.id}';
+    if (paidSince || prefs.getString(key) == nudge.id) {
+      return const SizedBox.shrink();
+    }
+
+    Member? sender;
+    for (final m in v.members) {
+      if (m.uid == nudge.byUid) sender = m;
+    }
+    Transfer? toSender;
+    for (final t in v.transfers) {
+      if (t.from == me.id && t.to == sender?.id) toSender = t;
+    }
+    final amt = formatPaise(toSender?.amount ?? nudge.amountPaise ?? 0);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: InkCard(
+        color: Brand.yellow.withValues(alpha: 0.35),
+        padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
+        child: Row(
+          children: [
+            const Icon(Icons.notifications_active_outlined),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                  s.f('nudgeBanner', {'name': nudge.byName, 'amt': amt}),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            if (toSender != null && v.pendingBetween(me.id, toSender.to) == null)
+              TextButton(
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => SettleUpScreen(
+                            groupId: v.group.id,
+                            toMember: toSender!.to,
+                            amountPaise: toSender.amount))),
+                child: Text(s.t('settleUp')),
+              ),
+            IconButton(
+              tooltip: s.t('cancel'),
+              icon: const Icon(Icons.close, size: 18),
+              onPressed: () {
+                prefs.setString(key, nudge.id);
+                setState(() {});
+              },
+            ),
           ],
         ),
       ),

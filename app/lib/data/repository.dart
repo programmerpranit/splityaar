@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart' show User;
 import 'package:flutter/foundation.dart';
 
+import '../core/money.dart';
 import 'models.dart';
 
 /// All reads and writes to Firestore live here.
@@ -263,6 +265,101 @@ class Repository {
     await _groups.doc(g.id).update({
       'memberUids': FieldValue.arrayRemove([uid]),
     });
+  }
+
+  // ---------- reminders ----------
+
+  /// An in-app nudge: an activity entry the other member sees as a banner
+  /// the next time they open the group. Free tier, so no push yet.
+  void remind(String groupId, Member to, int amountPaise, String uid,
+      String byName) {
+    final b = db.batch();
+    b.set(_activity(groupId).doc(), {
+      'kind': 'reminder',
+      'byUid': uid,
+      'byName': byName,
+      'at': _now,
+      'text': 'asked ${to.name} to settle ${formatPaise(amountPaise)}',
+      'ref': to.id,
+      'amountPaise': amountPaise,
+    });
+    _fire(b.commit(), 'remind');
+  }
+
+  // ---------- your data ----------
+
+  Future<List<String>> _myGroupIds(String uid) async {
+    final q = await _groups
+        .where('memberUids', arrayContains: uid)
+        .get(const GetOptions(source: Source.server));
+    return q.docs.map((d) => d.id).toList();
+  }
+
+  Map<String, dynamic> _plain(Map<String, dynamic> m) => m.map((k, v) =>
+      MapEntry(k, v is Timestamp ? v.millisecondsSinceEpoch : v));
+
+  /// Everything SplitYaar keeps about the groups you're in, as JSON-ready
+  /// maps, for "Download my data".
+  Future<Map<String, dynamic>> exportMyData(User user) async {
+    final groups = <Map<String, dynamic>>[];
+    for (final gid in await _myGroupIds(user.uid)) {
+      final g = await _groups.doc(gid).get();
+      Future<List<Map<String, dynamic>>> all(
+              CollectionReference<Map<String, dynamic>> c) async =>
+          (await c.get())
+              .docs
+              .map((d) => {'id': d.id, ..._plain(d.data())})
+              .toList();
+      groups.add({
+        'id': gid,
+        ..._plain(g.data() ?? const {}),
+        'members': await all(_members(gid)),
+        'expenses': await all(_expenses(gid)),
+        'settlements': await all(_settlements(gid)),
+        'activity': await all(_activity(gid)),
+      });
+    }
+    return {
+      'exportedAt': DateTime.now().toUtc().toIso8601String(),
+      'account': {
+        'uid': user.uid,
+        'name': user.displayName,
+        'email': user.email,
+        'guest': user.isAnonymous,
+      },
+      'groups': groups,
+    };
+  }
+
+  /// Takes you out of every group before the account itself is deleted.
+  /// Your member row stays so everyone else's balances still add up, but
+  /// it is renamed and loses its UPI ID, and your activity entries are
+  /// renamed too.
+  Future<void> forgetMe(String uid, {String deletedName = 'Deleted user'}) async {
+    for (final gid in await _myGroupIds(uid)) {
+      final mine = await _members(gid).where('uid', isEqualTo: uid).get();
+      final acts = await _activity(gid).where('byUid', isEqualTo: uid).get();
+      final writes = <void Function(WriteBatch)>[
+        for (final m in mine.docs)
+          (b) => b.update(m.reference,
+              {'name': deletedName, 'upiId': null, 'left': true}),
+        for (final a in acts.docs)
+          (b) => b.update(a.reference, {'byName': deletedName}),
+      ];
+      for (var i = 0; i < writes.length; i += 400) {
+        final b = db.batch();
+        for (final w in writes.skip(i).take(400)) {
+          w(b);
+        }
+        await b.commit();
+      }
+      final b = db.batch();
+      _log(b, gid, 'member_left', uid, deletedName, 'deleted their account');
+      await b.commit();
+      await _groups.doc(gid).update({
+        'memberUids': FieldValue.arrayRemove([uid]),
+      });
+    }
   }
 
   // ---------- expenses ----------

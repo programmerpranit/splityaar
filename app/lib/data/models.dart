@@ -305,13 +305,14 @@ class Activity {
     required this.at,
     required this.text,
     this.ref,
+    this.amountPaise,
   });
 
   final String id;
 
   /// expense_added, expense_edited, expense_deleted, expense_restored,
   /// payment_claimed, payment_confirmed, payment_disputed, payment_cancelled,
-  /// member_joined, member_added, group_edited
+  /// member_joined, member_added, member_left, group_edited, reminder
   final String kind;
   final String byUid;
   final String byName;
@@ -319,7 +320,11 @@ class Activity {
   final String text;
 
   /// The expense or settlement id this is about, for undo and links.
+  /// For a reminder, the id of the member being reminded.
   final String? ref;
+
+  /// For a reminder, how much was owed when it was sent.
+  final int? amountPaise;
 
   factory Activity.fromMap(String id, Map<String, dynamic> m) => Activity(
         id: id,
@@ -329,6 +334,7 @@ class Activity {
         at: (m['at'] as num?)?.toInt() ?? 0,
         text: m['text'] as String? ?? '',
         ref: m['ref'] as String?,
+        amountPaise: (m['amountPaise'] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toMap() => {

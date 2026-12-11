@@ -63,4 +63,12 @@ void main() {
   test('foreign currency converts to rupee paise', () {
     expect(convertToInrPaise(1000, 83.25), 83250); // $10.00 -> ₹832.50
   });
+
+  test('UPI QR text', () {
+    expect(
+        upiQrPayload(upiId: ' rahul@okaxis ', name: 'Rahul S', amountPaise: 218050),
+        'upi://pay?pa=rahul@okaxis&pn=Rahul%20S&am=2180.50&cu=INR&tn=SplitYaar');
+    expect(upiQrPayload(upiId: 'a@b', name: 'A', amountPaise: 500),
+        contains('am=5.00'));
+  });
 }

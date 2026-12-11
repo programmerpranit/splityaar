@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   netBalances, simplifyDebts, pairwiseDebts, formatPaise, plainAmount,
-  inviteCodeFromPath, looksLikeUpiId,
+  inviteCodeFromPath, looksLikeUpiId, upiQrPayload,
 } from '../src/balances.js';
 
 const exp = (paidBy, owedBy, deleted = false) => ({
@@ -47,4 +47,9 @@ test('invite path and UPI ID checks', () => {
   assert.equal(inviteCodeFromPath('/about'), null);
   assert.ok(looksLikeUpiId('pranit@okaxis'));
   assert.ok(!looksLikeUpiId('not an id'));
+});
+
+test('UPI QR text matches the app', () => {
+  assert.equal(upiQrPayload({ upiId: ' rahul@okaxis ', name: 'Rahul S', amountPaise: 218050 }),
+    'upi://pay?pa=rahul@okaxis&pn=Rahul%20S&am=2180.50&cu=INR&tn=SplitYaar');
 });

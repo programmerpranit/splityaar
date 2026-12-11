@@ -6,12 +6,13 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
 import {
   getFirestore, doc, getDoc, collection, onSnapshot, updateDoc, writeBatch,
-  arrayUnion, query, orderBy,
+  arrayUnion, query, orderBy, where,
 } from 'firebase/firestore';
 import {
   netBalances, groupTransfers, formatPaise, plainAmount, looksLikeUpiId,
-  inviteCodeFromPath,
+  inviteCodeFromPath, upiQrPayload,
 } from './balances.js';
+import QRCode from 'qrcode';
 
 const cfg = window.SPLITYAAR_FIREBASE;
 const ANDROID_URL = window.SPLITYAAR_ANDROID_URL || '';
@@ -115,6 +116,11 @@ async function main() {
   sub(collection(db, 'groups', gid, 'members'), setMembers);
   sub(query(collection(db, 'groups', gid, 'expenses'), orderBy('date', 'desc')), setExpenses);
   sub(collection(db, 'groups', gid, 'settlements'), setSettlements);
+  // In-app nudges ("Asha asked you to settle"); not needed to draw the page.
+  let reminders = [];
+  onSnapshot(query(collection(db, 'groups', gid, 'activity'), where('kind', '==', 'reminder')),
+    (s) => { reminders = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); },
+    () => {});
 
   const nameOf = (id) => members.find((m) => m.id === id)?.name || '?';
   const me = () => members.find((m) => m.uid === uid && !m.left);
@@ -193,6 +199,12 @@ async function main() {
       el('p', { class: 'label' }, net > 0 ? 'YOU GET BACK' : net < 0 ? 'YOU OWE' : 'ALL SETTLED'),
       el('p', { class: `big ${net < 0 ? 'red' : ''}` }, formatPaise(Math.abs(net))));
 
+    const nudge = reminders.filter((r) => r.ref === mine.id).sort((a, b) => b.at - a.at)[0];
+    const paidSince = nudge && settlements.some((x) => x.claimedBy === uid && x.createdAt > nudge.at);
+    const banner = net < 0 && nudge && !paidSince && now() - nudge.at < 7 * 86400000
+      ? el('div', { class: 'card nudge' }, `${nudge.byName} asked you to settle ${formatPaise(nudge.amountPaise || -net)}.`)
+      : '';
+
     const lines = el('div', { class: 'list' });
     const myLines = transfers.filter((t) => t.from === mine.id || t.to === mine.id);
     if (!myLines.length) lines.append(el('p', { class: 'muted' }, 'Nothing for you to pay or collect right now.'));
@@ -218,7 +230,7 @@ async function main() {
     }
     if (!exp.childNodes.length) exp.append(el('p', { class: 'muted' }, 'No expenses yet.'));
 
-    show(card, el('h3', {}, 'Who pays whom'), lines, el('h3', {}, 'Expenses'), exp, appLinks());
+    show(card, banner, el('h3', {}, 'Who pays whom'), lines, el('h3', {}, 'Expenses'), exp, appLinks());
   }
 
   function renderSettle(t) {
@@ -253,7 +265,18 @@ async function main() {
         el('p', {}, 'Ask them for it in your group chat, or pay in cash and mark it here.')),
       el('button', { class: 'btn ghost', onclick: () => claim('cash') }, 'Paid in cash instead'));
     }
+    const qrText = upiQrPayload({ upiId: upi, name: payee.name, amountPaise: t.amount });
+    const qrImg = el('img', { class: 'qr', width: '240', height: '240', alt: `UPI QR code for paying ${payee.name}` });
+    QRCode.toDataURL(qrText, { margin: 2, width: 480, color: { dark: '#10231A', light: '#FFFFFF' } })
+      .then((url) => { qrImg.src = url; })
+      .catch(() => qrImg.remove());
+    const save = el('a', { class: 'link', download: 'splityaar-upi-qr.png' }, 'Save QR image');
+    qrImg.addEventListener('load', () => save.setAttribute('href', qrImg.src));
     show(back, head,
+      el('div', { class: 'card qrcard' }, el('p', { class: 'label' }, 'SCAN TO PAY'), qrImg,
+        el('p', { class: 'muted small' }, 'Scan with any UPI app on your phone. On this phone? Save the image and pick it from your gallery in GPay, PhonePe or Paytm.'),
+        save),
+      el('h3', {}, 'Or copy and paste'),
       el('div', { class: 'card row' }, el('div', {}, el('p', { class: 'label' }, `${payee.name.toUpperCase()}'S UPI ID`), el('b', {}, upi)),
         el('button', { class: 'btn small ghost', onclick: () => copy(upi) }, 'Copy')),
       el('div', { class: 'card row' }, el('div', {}, el('p', { class: 'label' }, 'AMOUNT'), el('b', {}, plainAmount(t.amount))),

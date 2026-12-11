@@ -63,6 +63,32 @@ class AuthService {
   Future<void> setName(String name) async =>
       _auth.currentUser?.updateDisplayName(name.trim());
 
+  /// Deleting an account needs a fresh sign-in. A guest has nothing to
+  /// sign in again with, so they skip this.
+  Future<void> reauthenticate() async {
+    final u = _auth.currentUser;
+    if (u == null || u.isAnonymous) return;
+    final providers = u.providerData.map((p) => p.providerId).toSet();
+    if (providers.contains('google.com')) {
+      final google = GoogleSignIn.instance;
+      if (!_googleReady) {
+        await google.initialize();
+        _googleReady = true;
+      }
+      final account = await google.authenticate();
+      await u.reauthenticateWithCredential(GoogleAuthProvider.credential(
+          idToken: account.authentication.idToken));
+    } else if (providers.contains('apple.com')) {
+      await u.reauthenticateWithProvider(AppleAuthProvider());
+    }
+  }
+
+  /// Deletes the Firebase account. Call after the group data is cleared.
+  Future<void> deleteAccount() async {
+    await _auth.currentUser?.delete();
+    if (_googleReady) await GoogleSignIn.instance.signOut();
+  }
+
   Future<void> signOut() async {
     if (_googleReady) await GoogleSignIn.instance.signOut();
     await _auth.signOut();

@@ -132,3 +132,11 @@ export function inviteCodeFromPath(path) {
   const m = /\/j\/([a-z0-9]{6,20})\/?$/i.exec(path || '');
   return m ? m[1].toLowerCase() : null;
 }
+
+/** The text inside a UPI QR code. Same format as the app's upiQrPayload. */
+export function upiQrPayload({ upiId, name, amountPaise, note = 'SplitYaar' }) {
+  const am = `${Math.floor(amountPaise / 100)}.${String(amountPaise % 100).padStart(2, '0')}`;
+  const q = { pa: upiId.trim(), pn: name.trim(), am, cu: 'INR', tn: note };
+  return 'upi://pay?' + Object.entries(q)
+    .map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, '@')}`).join('&');
+}

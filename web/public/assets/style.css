@@ -63,3 +63,6 @@ input {
 }
 footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+.qrcard { text-align: center; }
+.qr { display: block; margin: 8px auto; width: 240px; height: 240px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; image-rendering: pixelated; }
+.nudge { background: #FFF1C4; font-weight: 700; }

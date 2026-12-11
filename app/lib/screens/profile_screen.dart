@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/money.dart';
 import '../core/theme.dart';
 import '../data/auth.dart';
 import '../data/providers.dart';
@@ -57,6 +61,69 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final nav = Navigator.of(context);
     await AuthService.instance.signOut();
     nav.popUntil((r) => r.isFirst);
+  }
+
+  Future<void> _download() async {
+    final s = S.of(context);
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    try {
+      final data = await ref.read(repoProvider).exportMyData(user);
+      final bytes = utf8.encode(const JsonEncoder.withIndent('  ').convert(data));
+      await SharePlus.instance.share(ShareParams(
+        subject: s.t('dataExportSubject'),
+        files: [XFile.fromData(bytes, mimeType: 'application/json')],
+        fileNameOverrides: ['splityaar-my-data.json'],
+      ));
+    } catch (_) {
+      if (mounted) showInfo(context, s.t('error'));
+    }
+  }
+
+  Future<void> _delete() async {
+    final s = S.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => const _DeleteDialog(),
+    );
+    if (ok != true || !mounted) return;
+    final nav = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    // A fresh sign-in first, so we never clear the groups and then fail
+    // to delete the account.
+    try {
+      await AuthService.instance.reauthenticate();
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(s.t('reauthNeeded'))));
+      return;
+    }
+    if (!mounted) return;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(
+          child: CircularProgressIndicator(color: Brand.yellow)),
+    );
+    try {
+      await ref.read(repoProvider).forgetMe(user.uid);
+      await AuthService.instance.deleteAccount();
+      final prefs = ref.read(prefsProvider);
+      await prefs.remove('upiId');
+      nav.popUntil((r) => r.isFirst);
+      messenger.showSnackBar(SnackBar(content: Text(s.t('accountDeleted'))));
+    } on FirebaseAuthException catch (e) {
+      nav.pop();
+      messenger.showSnackBar(SnackBar(
+          content: Text(e.code == 'requires-recent-login'
+              ? s.t('reauthNeeded')
+              : s.t('error'))));
+    } catch (_) {
+      nav.pop();
+      messenger.showSnackBar(SnackBar(content: Text(s.t('error'))));
+    }
   }
 
   @override
@@ -166,8 +233,67 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             icon: Icons.logout,
             onPressed: () => _signOut(guest),
           ),
+          SectionTitle(s.t('yourData')),
+          TextButton.icon(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            icon: const Icon(Icons.download, size: 18),
+            label: Text(s.t('downloadData')),
+            onPressed: _download,
+          ),
+          TextButton.icon(
+            style: TextButton.styleFrom(
+                padding: EdgeInsets.zero, foregroundColor: Brand.red),
+            icon: const Icon(Icons.delete_forever, size: 18),
+            label: Text(s.t('deleteAccount')),
+            onPressed: _delete,
+          ),
         ],
       ),
+    );
+  }
+}
+
+/// Says what deleting does, and which groups still have money to settle.
+class _DeleteDialog extends ConsumerWidget {
+  const _DeleteDialog();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = S.of(context);
+    final uid = ref.watch(authStateProvider).value?.uid ?? '';
+    final groups = ref.watch(myGroupsProvider(uid)).value ?? const [];
+    final owes = <String>[];
+    for (final g in groups) {
+      final v = ref.watch(groupViewProvider((groupId: g.id, uid: uid))).value;
+      if (v != null && v.myNet != 0) {
+        owes.add('${g.name} (${formatPaise(v.myNet, showPlus: true)})');
+      }
+    }
+    return AlertDialog(
+      title: Text(s.t('deleteTitle')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.f('deleteWarn', {'n': groups.length})),
+          if (owes.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(s.f('deleteOwes', {'groups': owes.join(', ')}),
+                style: const TextStyle(
+                    color: Brand.red, fontWeight: FontWeight.w700)),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s.t('cancel'))),
+        TextButton(
+          style: TextButton.styleFrom(foregroundColor: Brand.red),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(s.t('deleteConfirm')),
+        ),
+      ],
     );
   }
 }
