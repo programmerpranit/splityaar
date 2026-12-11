@@ -1,0 +1,16 @@
+body.admin { max-width: 880px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.stat { margin: 0; }
+.stat .big { font-size: 34px; }
+.searchrow { display: flex; gap: 8px; }
+.searchrow input { flex: 1; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
+.btn.small { font-size: 13px; padding: 4px 10px; min-height: 0; vertical-align: middle; }
+.btn[disabled] { opacity: .5; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.mono-val { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+ul { padding-left: 18px; margin: 6px 0; }
+li { margin: 3px 0; overflow-wrap: anywhere; }

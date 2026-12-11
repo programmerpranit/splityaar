@@ -43,6 +43,9 @@ const copy = async (text) => {
 const now = () => Date.now();
 // Same as the app: ids are UUIDs made here, not by the database (MIGRATION.md).
 const newId = () => crypto.randomUUID();
+// Vercel Web Analytics custom events. Only the event name and a fixed word
+// go out: no names, amounts, codes or UPI IDs.
+const track = (name, data) => { try { window.va?.('event', { name, data }); } catch { /* analytics is optional */ } };
 
 function message(title, body) {
   show(el('div', { class: 'card' }, el('h2', {}, title), el('p', {}, body)), appLinks());
@@ -158,7 +161,7 @@ async function main() {
           const b = writeBatch(db);
           b.update(doc(db, 'groups', gid, 'members', m.id), upi ? { uid, upiId: upi } : { uid });
           log(b, 'member_joined', m.name, 'joined the group');
-          await b.commit().catch(() => toast('Something went wrong. Try again.'));
+          await b.commit().then(() => track('joined', { as: 'listed' }), () => toast('Something went wrong. Try again.'));
         },
       }, el('span', { class: 'avatar' }, m.name.trim()[0]?.toUpperCase() || '?'), el('b', {}, m.name)));
     }
@@ -175,7 +178,7 @@ async function main() {
           name: name.slice(0, 40), uid, upiId: upi, joinedAt: now(), left: false,
         });
         log(b, 'member_joined', name, 'joined the group');
-        await b.commit().catch(() => toast('Something went wrong. Try again.'));
+        await b.commit().then(() => track('joined', { as: 'new' }), () => toast('Something went wrong. Try again.'));
       },
     }, 'Join');
     show(
@@ -250,6 +253,7 @@ async function main() {
       log(b, 'payment_claimed', mine.name, `says they paid ${payee.name} (${method === 'cash' ? 'cash' : 'UPI'})`, ref.id);
       try {
         await b.commit();
+        track('payment_claimed', { method });
         show(el('div', { class: 'card' }, el('div', { class: 'stamp' }, 'PAID?'),
           el('h2', {}, method === 'cash' ? 'Marked as paid in cash' : 'Marked as paid by UPI'),
           el('p', {}, `The balance clears when ${payee.name} confirms they got it.`)),
@@ -296,7 +300,7 @@ async function main() {
       b.update(doc(db, 'groups', gid, 'settlements', s.id), { status, resolvedBy: uid, resolvedAt: now() });
       log(b, status === 'confirmed' ? 'payment_confirmed' : 'payment_disputed', mine.name,
         status === 'confirmed' ? 'confirmed a payment' : 'said a payment didn’t arrive', s.id);
-      try { await b.commit(); renderGroup(); } catch { toast('Something went wrong. Try again.'); }
+      try { await b.commit(); track(status === 'confirmed' ? 'payment_confirmed' : 'payment_disputed'); renderGroup(); } catch { toast('Something went wrong. Try again.'); }
     };
     show(el('button', { class: 'link', onclick: renderGroup }, '← Back'),
       el('div', { class: 'card balance' }, el('p', { class: 'label' }, `${nameOf(s.fromMember).toUpperCase()} → YOU`),

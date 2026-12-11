@@ -1,15 +1,30 @@
 // Same balance maths as the app (app/lib/core/balances.dart), so the web
 // page and the phones always show the same numbers. Amounts are paise.
 
+// Same check as countsInBalances in the app: an expense counts only if what
+// was paid and what is owed each add up to its total. The rules can't add up
+// a map, so this stops a tampered expense from moving anyone's balance.
+export function countsInBalances(e) {
+  if (!e || e.deleted || !Number.isInteger(e.amountPaise) || e.amountPaise <= 0) return false;
+  const adds = (parts) => {
+    const v = Object.values(parts || {});
+    return v.length > 0 && v.every((p) => Number.isInteger(p) && p >= 0)
+      && v.reduce((a, b) => a + b, 0) === e.amountPaise;
+  };
+  return adds(e.paidBy) && adds(e.owedBy);
+}
+
+const countedPayment = (s) => s.status === 'confirmed' && Number.isInteger(s.amountPaise) && s.amountPaise > 0;
+
 export function netBalances(memberIds, expenses, settlements) {
   const net = Object.fromEntries(memberIds.map((id) => [id, 0]));
   for (const e of expenses) {
-    if (e.deleted) continue;
+    if (!countsInBalances(e)) continue;
     for (const [id, p] of Object.entries(e.paidBy || {})) net[id] = (net[id] || 0) + p;
     for (const [id, p] of Object.entries(e.owedBy || {})) net[id] = (net[id] || 0) - p;
   }
   for (const s of settlements) {
-    if (s.status !== 'confirmed') continue;
+    if (!countedPayment(s)) continue;
     net[s.fromMember] = (net[s.fromMember] || 0) + s.amountPaise;
     net[s.toMember] = (net[s.toMember] || 0) - s.amountPaise;
   }
@@ -69,7 +84,7 @@ export function pairwiseDebts(expenses, settlements) {
     owes[a][b] = (owes[a][b] || 0) + p;
   };
   for (const e of expenses) {
-    if (e.deleted || !e.amountPaise) continue;
+    if (!countsInBalances(e)) continue;
     for (const [who, share] of Object.entries(e.owedBy || {})) {
       for (const [payer, p] of Object.entries(proportional(share, e.paidBy || {}))) {
         add(who, payer, p);
@@ -77,7 +92,7 @@ export function pairwiseDebts(expenses, settlements) {
     }
   }
   for (const s of settlements) {
-    if (s.status === 'confirmed') add(s.toMember, s.fromMember, s.amountPaise);
+    if (countedPayment(s)) add(s.toMember, s.fromMember, s.amountPaise);
   }
   const people = [...new Set([...Object.keys(owes), ...Object.values(owes).flatMap(Object.keys)])].sort();
   const out = [];

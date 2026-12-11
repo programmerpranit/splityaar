@@ -20,6 +20,29 @@ service cloud.firestore {
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
     function now() { return request.time.toMillis(); }
     function nearNow(t) { return t is int && t > now() - 86400000 && t < now() + 86400000; }
+    function shortText(v, max) { return v is string && v.size() <= max; }
+    function nameOk(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    // A UPI ID, or nothing. Stops a member putting a link or junk where
+    // others will see a payment address.
+    function upiOk(v) {
+      return v == null || v == ''
+        || (v is string && v.size() <= 100
+            && v.matches('^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$'));
+    }
+    // Shape of an expense. The rules can't add up a map, so the app and the
+    // join page skip any expense whose parts don't match its total
+    // (countsInBalances), and these limits keep the rest in bounds.
+    function expenseOk(d) {
+      return d.amountPaise is int && d.amountPaise > 0 && d.amountPaise < 10000000000
+        && shortText(d.title, 80)
+        && d.date is int
+        && d.paidBy is map && d.paidBy.size() > 0 && d.paidBy.size() <= 100
+        && d.owedBy is map && d.owedBy.size() > 0 && d.owedBy.size() <= 100
+        && d.splitMode in ['equal', 'exact', 'shares', 'percent']
+        && (!('note' in d) || shortText(d.note, 500))
+        && (!('currency' in d) || (d.currency is string && d.currency.size() == 3))
+        && (!('deleted' in d) || d.deleted is bool);
+    }
 
     // ---------- groups ----------
     match /groups/{gid} {
@@ -30,9 +53,8 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.memberUids == [uid()]
         && request.resource.data.createdBy == uid()
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 60
+        && nameOk(request.resource.data.name, 60)
+        && request.resource.data.get('type', 'other') in ['flat', 'trip', 'other']
         && request.resource.data.inviteCode is string
         // The invite is written in the same batch and must point here.
         && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.groupId == gid;
@@ -40,6 +62,8 @@ service cloud.firestore {
       // Members edit name, colour, type, simplify setting and the invite code.
       allow update: if isMember(gid)
         && changed().hasOnly(['name', 'type', 'colorKey', 'simplifyDebts', 'inviteCode'])
+        && nameOk(request.resource.data.name, 60)
+        && request.resource.data.get('type', 'other') in ['flat', 'trip', 'other']
         && (!('inviteCode' in changed())
             || getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.groupId == gid);
 
@@ -68,12 +92,14 @@ service cloud.firestore {
       match /members/{mid} {
         allow read: if isMember(gid);
         allow create: if writer(gid)
-          && request.resource.data.name is string
-          && request.resource.data.name.size() > 0
-          && request.resource.data.name.size() <= 40
+          && nameOk(request.resource.data.name, 40)
+          && upiOk(request.resource.data.get('upiId', null))
           // Either yourself, or a person who hasn't joined yet.
           && (request.resource.data.uid == uid() || request.resource.data.uid == null);
-        allow update: if writer(gid) && (
+        allow update: if writer(gid)
+          && nameOk(request.resource.data.name, 40)
+          && upiOk(request.resource.data.get('upiId', null))
+          && (
           // Your own row: name, UPI ID, leaving.
           (resource.data.uid == uid() && changed().hasOnly(['name', 'upiId', 'left']))
           // Claiming a not-yet-joined row as yourself.
@@ -90,21 +116,14 @@ service cloud.firestore {
         allow read: if isMember(gid);
         allow create: if writer(gid)
           && request.resource.data.createdBy == uid()
-          && request.resource.data.amountPaise is int
-          && request.resource.data.amountPaise > 0
-          && request.resource.data.amountPaise < 10000000000
-          && request.resource.data.title is string
-          && request.resource.data.title.size() <= 80
-          && request.resource.data.paidBy is map
-          && request.resource.data.owedBy is map;
+          && expenseOk(request.resource.data);
         // Any member can edit; who added it never changes. Deleting is a
         // soft delete (deleted: true) so it can be undone.
         allow update: if writer(gid)
           && request.resource.data.createdBy == resource.data.createdBy
           && request.resource.data.createdAt == resource.data.createdAt
           && request.resource.data.updatedBy == uid()
-          && request.resource.data.amountPaise is int
-          && request.resource.data.amountPaise > 0;
+          && expenseOk(request.resource.data);
         allow delete: if false;
       }
 
@@ -124,6 +143,8 @@ service cloud.firestore {
           && request.resource.data.claimedBy == uid()
           && request.resource.data.amountPaise is int
           && request.resource.data.amountPaise > 0
+          && request.resource.data.amountPaise < 10000000000
+          && request.resource.data.method in ['upi', 'cash']
           && request.resource.data.fromMember != request.resource.data.toMember
           && (payerUid(request.resource.data) == uid() || payerUid(request.resource.data) == null);
         allow update: if writer(gid)
@@ -147,11 +168,19 @@ service cloud.firestore {
         allow read: if isMember(gid);
         allow create: if writer(gid)
           && request.resource.data.byUid == uid()
-          && nearNow(request.resource.data.at);
+          && nearNow(request.resource.data.at)
+          && request.resource.data.kind in ['group_created', 'group_edited', 'member_added',
+               'member_joined', 'member_left', 'expense_added', 'expense_edited',
+               'expense_deleted', 'expense_restored', 'payment_claimed', 'payment_confirmed',
+               'payment_disputed', 'payment_cancelled', 'reminder']
+          && shortText(request.resource.data.byName, 60)
+          && shortText(request.resource.data.text, 300)
+          && (request.resource.data.get('ref', null) == null || shortText(request.resource.data.ref, 100));
         // Deleting an account renames your own entries to "Deleted user".
         allow update: if writer(gid)
           && resource.data.byUid == uid()
-          && changed().hasOnly(['byName']);
+          && changed().hasOnly(['byName'])
+          && shortText(request.resource.data.byName, 60);
         allow delete: if false;
       }
     }
@@ -163,10 +192,14 @@ service cloud.firestore {
       allow list: if false;
       allow create: if signedIn()
         && request.resource.data.createdBy == uid()
+        && code.size() >= 10 && code.size() <= 40
+        && shortText(request.resource.data.groupName, 60)
+        && shortText(request.resource.data.get('invitedBy', ''), 40)
         && (getAfter(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.createdBy == uid()
             || isMember(request.resource.data.groupId));
       allow update: if isMember(resource.data.groupId)
-        && changed().hasOnly(['groupName']);
+        && changed().hasOnly(['groupName'])
+        && nameOk(request.resource.data.groupName, 60);
       allow delete: if isMember(resource.data.groupId);
     }
 

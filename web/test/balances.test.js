@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  netBalances, simplifyDebts, pairwiseDebts, formatPaise, plainAmount,
+  netBalances, countsInBalances, simplifyDebts, pairwiseDebts, formatPaise, plainAmount,
   inviteCodeFromPath, looksLikeUpiId, upiQrPayload,
 } from '../src/balances.js';
 
@@ -52,4 +52,19 @@ test('invite path and UPI ID checks', () => {
 test('UPI QR text matches the app', () => {
   assert.equal(upiQrPayload({ upiId: ' rahul@okaxis ', name: 'Rahul S', amountPaise: 218050 }),
     'upi://pay?pa=rahul@okaxis&pn=Rahul%20S&am=2180.50&cu=INR&tn=SplitYaar');
+});
+
+test('expenses that do not add up are ignored', () => {
+  const ok = exp({ a: 300 }, { a: 100, b: 100, c: 100 });
+  const short = exp({ a: 300 }, { b: 100 });
+  const negative = exp({ a: 300 }, { b: 400, c: -100 });
+  const text = { ...ok, amountPaise: '300' };
+  assert.equal(countsInBalances(ok), true);
+  assert.equal(countsInBalances(short), false);
+  assert.equal(countsInBalances(negative), false);
+  assert.equal(countsInBalances(text), false);
+  const net = netBalances(['a', 'b', 'c'], [ok, short, negative, text],
+    [{ fromMember: 'b', toMember: 'a', amountPaise: -500, status: 'confirmed' }]);
+  assert.deepEqual(net, { a: 200, b: -100, c: -100 });
+  assert.deepEqual(pairwiseDebts([short, negative], []), []);
 });

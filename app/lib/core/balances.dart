@@ -25,6 +25,21 @@ class Transfer {
   String toString() => 'Transfer($from -> $to: $amount)';
 }
 
+/// Whether an expense moves balances: not deleted, and what was paid and
+/// what is owed each add up to its total, with no negative parts.
+///
+/// The database rules can't add up a map, so a member with a modified app
+/// could save an expense that doesn't balance. Skipping it here keeps every
+/// balance honest on every phone and on the join page.
+bool countsInBalances(Expense e) {
+  if (e.deleted || e.amountPaise <= 0) return false;
+  bool adds(Map<String, int> parts) =>
+      parts.isNotEmpty &&
+      parts.values.every((p) => p >= 0) &&
+      parts.values.fold<int>(0, (a, b) => a + b) == e.amountPaise;
+  return adds(e.paidBy) && adds(e.owedBy);
+}
+
 /// Net position of each member in paise. Positive means the group owes
 /// them money ("gets back"), negative means they owe.
 ///
@@ -37,12 +52,12 @@ Map<String, int> netBalances({
 }) {
   final net = {for (final id in memberIds) id: 0};
   for (final e in expenses) {
-    if (e.deleted) continue;
+    if (!countsInBalances(e)) continue;
     e.paidBy.forEach((id, paise) => net[id] = (net[id] ?? 0) + paise);
     e.owedBy.forEach((id, paise) => net[id] = (net[id] ?? 0) - paise);
   }
   for (final s in settlements) {
-    if (s.status != SettlementStatus.confirmed) continue;
+    if (s.status != SettlementStatus.confirmed || s.amountPaise <= 0) continue;
     net[s.fromMember] = (net[s.fromMember] ?? 0) + s.amountPaise;
     net[s.toMember] = (net[s.toMember] ?? 0) - s.amountPaise;
   }
@@ -95,7 +110,7 @@ List<Transfer> pairwiseDebts({
   }
 
   for (final e in expenses) {
-    if (e.deleted || e.amountPaise == 0) continue;
+    if (!countsInBalances(e)) continue;
     for (final owed in e.owedBy.entries) {
       // Each person's share is owed to the payers in proportion to what
       // each payer put in. Largest remainder keeps it exact.
@@ -104,7 +119,7 @@ List<Transfer> pairwiseDebts({
     }
   }
   for (final s in settlements) {
-    if (s.status != SettlementStatus.confirmed) continue;
+    if (s.status != SettlementStatus.confirmed || s.amountPaise <= 0) continue;
     add(s.toMember, s.fromMember, s.amountPaise);
   }
 

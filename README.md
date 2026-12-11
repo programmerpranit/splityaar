@@ -118,6 +118,25 @@ Local preview: `cd web && npm install && npm run dev`, then serve `public/` with
 4. **Revoking Sign in with Apple on account deletion.** Firebase console > Authentication > Sign-in method > Apple > OAuth code flow configuration: add your Services ID, Apple Team ID, Key ID and the private key of a key with Sign in with Apple enabled. Firebase keeps the key; the app never sees it.
 5. Deploy the rules again (`firebase deploy --only firestore:rules`), since they now cover push devices.
 
+### 5. Admin panel and usage dashboards
+
+The admin panel lives at `/admin` on the same Vercel site. It shows users, daily actives, groups, expenses, settle-ups and reminders, lets you look up a user (by uid or email) or a group (by id or invite code), download a user's data, turn their sign-in off and on, and delete an account the same way "Delete my account" does in the app.
+
+1. In Firebase console > Authentication > Sign-in method, turn on Google, and under Settings > Authorized domains add your Vercel domain.
+2. Sign in to `/admin` once with your Google account. It will say you are not an admin. Copy your uid from Firebase console > Authentication > Users.
+3. In Vercel > Settings > Environment Variables, add `ADMIN_UIDS` with that uid (comma-separate more than one) and redeploy. `FIREBASE_SERVICE_ACCOUNT` from step 4 is needed too. Mark both as Sensitive.
+4. Deploy the indexes the overview counts use: `firebase deploy --only firestore:indexes`.
+
+The server checks `ADMIN_UIDS` on every call; the page itself holds no secrets. Every change made from the panel is written to an `adminLog` collection that the apps cannot read.
+
+For usage, open the Vercel project and turn on **Analytics** and **Speed Insights** (both free on the Hobby plan). The pages already load their scripts. The join page sends the events `joined`, `payment_claimed`, `payment_confirmed` and `payment_disputed`, with no names, amounts or UPI IDs; Vercel shows custom events only on paid plans. **Observability** in the project shows the API functions' calls and errors. The app's own usage (installs, screens) is in Firebase console > Analytics once it is turned on there.
+
+### Security notes
+
+- Firestore rules check every write's shape and size, but cannot add up a map, so both clients skip any expense whose shares do not add up to its total.
+- Any member can name a friend who has not joined yet and set that friend's UPI ID, and anyone with the invite link can take the place of a member who has not joined. Share invite links only with the group, and use "Make a new invite link" in group settings if one leaks.
+- Anonymous sign-in is open, so turn on Firebase App Check before a public launch to keep bots from using up the free quota.
+
 ### Using your own domain
 
 Change `inviteBaseUrl` in `app/lib/data/providers.dart`, `apiBaseUrl` in `app/lib/data/push.dart`, the host in `app/android/app/src/main/AndroidManifest.xml` and `app/ios/Runner/Runner.entitlements`.

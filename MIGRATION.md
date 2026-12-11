@@ -77,7 +77,7 @@ same things:
 - Only members can read a group or anything in it.
 - Joining needs a real invite code, and adds only yourself.
 - You edit only your own member row, or claim a not-yet-joined one.
-- Expenses must add up: `paidBy` and `owedBy` each sum to `amountPaise`.
+- Expenses must add up: `paidBy` and `owedBy` each sum to `amountPaise`. Firestore rules cannot add up a map, so the rules only check shapes and sizes, and both clients (`countsInBalances` in the app and on the web) skip an expense that does not add up. A custom backend should refuse such an expense when it is written.
 - Only the payee confirms or disputes a payment, and only the payer claims or
   cancels it.
 - Activity is append-only, except renaming your own entries on account delete.

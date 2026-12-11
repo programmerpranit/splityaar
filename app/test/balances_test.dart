@@ -101,4 +101,18 @@ void main() {
       const Transfer('b', 'a', 1000),
     ]));
   });
+
+  test('expenses that do not add up are ignored', () {
+    final ok = exp('ok', {'a': 300}, {'a': 100, 'b': 100, 'c': 100});
+    final short = exp('short', {'a': 300}, {'b': 100}); // owed adds to 100
+    final negative = exp('neg', {'a': 300}, {'b': 400, 'c': -100});
+    expect(countsInBalances(ok), isTrue);
+    expect(countsInBalances(short), isFalse);
+    expect(countsInBalances(negative), isFalse);
+    final net = netBalances(
+        memberIds: ['a', 'b', 'c'],
+        expenses: [ok, short, negative],
+        settlements: [pay('b', 'a', -500, SettlementStatus.confirmed)]);
+    expect(net, {'a': 200, 'b': -100, 'c': -100});
+  });
 }

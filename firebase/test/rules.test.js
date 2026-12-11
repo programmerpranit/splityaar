@@ -161,7 +161,9 @@ test('activity is append-only and signed by the writer', async () => {
   await createGroup();
   const asha = db('asha');
   await assertFails(setDoc(doc(asha, 'groups/g1/activity/a1'), { kind: 'x', byUid: 'bala', byName: 'Bala', at: now(), text: 'fake' }));
-  await assertSucceeds(setDoc(doc(asha, 'groups/g1/activity/a2'), { kind: 'x', byUid: 'asha', byName: 'Asha', at: now(), text: 'ok' }));
+  await assertSucceeds(setDoc(doc(asha, 'groups/g1/activity/a2'), { kind: 'group_edited', byUid: 'asha', byName: 'Asha', at: now(), text: 'ok' }));
+  await assertFails(setDoc(doc(asha, 'groups/g1/activity/a3'), { kind: 'made_up', byUid: 'asha', byName: 'Asha', at: now(), text: 'ok' }));
+  await assertFails(setDoc(doc(asha, 'groups/g1/activity/a4'), { kind: 'group_edited', byUid: 'asha', byName: 'Asha', at: now(), text: 'x'.repeat(301) }));
   await assertFails(updateDoc(doc(asha, 'groups/g1/activity/a2'), { text: 'edited' }));
 });
 
@@ -179,8 +181,8 @@ test('deleting an account: rename your own row and entries, then leave', async (
   await createGroup();
   await joinAsBala();
   const bala = db('bala');
-  await setDoc(doc(bala, 'groups/g1/activity/b1'), { kind: 'x', byUid: 'bala', byName: 'Bala', at: now(), text: 'joined' });
-  // Bala can't rename Asha's entries, or change more than the name on his own.
+  await setDoc(doc(bala, 'groups/g1/activity/b1'), { kind: 'member_joined', byUid: 'bala', byName: 'Bala', at: now(), text: 'joined' });
+  // Bala can't rename Asha's entries, or change more than the name on Bala's own.
   const ashas = await getDocs(query(collection(bala, 'groups/g1/activity'), where('byUid', '==', 'asha')));
   await assertFails(updateDoc(ashas.docs[0].ref, { byName: 'Deleted user' }));
   await assertFails(updateDoc(doc(bala, 'groups/g1/activity/b1'), { byName: 'Deleted user', text: 'x' }));
@@ -201,4 +203,28 @@ test('push devices: only you can register or read your own phones', async () => 
   await assertFails(setDoc(doc(asha, 'users/asha/devices/tok3'), { lang: 'en', extra: 1 }));
   await assertFails(getDoc(doc(asha, 'pushLimits/caller_asha')));
   await assertSucceeds(deleteDoc(doc(asha, 'users/asha/devices/tok1')));
+});
+
+test('UPI IDs must look like UPI IDs', async () => {
+  await createGroup();
+  const asha = db('asha');
+  await assertFails(updateDoc(doc(asha, 'groups/g1/members/mAsha'), { upiId: 'https://evil.example/pay' }));
+  await assertFails(updateDoc(doc(asha, 'groups/g1/members/mBala'), { upiId: 'not a upi id' }));
+  await assertSucceeds(updateDoc(doc(asha, 'groups/g1/members/mAsha'), { upiId: 'asha.k@okhdfcbank' }));
+  await assertSucceeds(updateDoc(doc(asha, 'groups/g1/members/mAsha'), { upiId: null }));
+});
+
+test('expenses and payments stay in shape', async () => {
+  await createGroup();
+  const asha = db('asha');
+  await assertFails(setDoc(doc(asha, 'groups/g1/expenses/e1'), expense('asha', { title: 'x'.repeat(81) })));
+  await assertFails(setDoc(doc(asha, 'groups/g1/expenses/e2'), expense('asha', { splitMode: 'magic' })));
+  await assertFails(setDoc(doc(asha, 'groups/g1/expenses/e3'), expense('asha', { owedBy: {} })));
+  await assertFails(setDoc(doc(asha, 'groups/g1/expenses/e4'), expense('asha', { note: 'x'.repeat(501) })));
+  await assertSucceeds(setDoc(doc(asha, 'groups/g1/expenses/e5'), expense('asha')));
+  await assertFails(updateDoc(doc(asha, 'groups/g1/expenses/e5'), { amountPaise: 1e12, updatedBy: 'asha' }));
+  await assertFails(setDoc(doc(asha, 'groups/g1/settlements/s1'), {
+    fromMember: 'mAsha', toMember: 'mBala', amountPaise: 100, method: 'crypto',
+    status: 'claimed', claimedBy: 'asha', createdAt: now(), resolvedBy: null, resolvedAt: null,
+  }));
 });
