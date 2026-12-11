@@ -1,6 +1,6 @@
-/// Plain data classes stored in Firestore. Times are milliseconds since the
-/// epoch (ints), amounts are paise (ints), so the web page and the rules
-/// read the same numbers the app writes.
+/// Plain data classes, with no backend types. Times are milliseconds since
+/// the epoch (ints), amounts are paise (ints), so the app, the web page,
+/// the rules and any future backend read the same numbers.
 library;
 
 enum GroupType { flat, trip, other }

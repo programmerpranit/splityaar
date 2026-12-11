@@ -41,6 +41,8 @@ const copy = async (text) => {
   try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast(text); }
 };
 const now = () => Date.now();
+// Same as the app: ids are UUIDs made here, not by the database (MIGRATION.md).
+const newId = () => crypto.randomUUID();
 
 function message(title, body) {
   show(el('div', { class: 'card' }, el('h2', {}, title), el('p', {}, body)), appLinks());
@@ -126,7 +128,7 @@ async function main() {
   const me = () => members.find((m) => m.uid === uid && !m.left);
 
   function log(batch, kind, byName, text, ref = null) {
-    batch.set(doc(collection(db, 'groups', gid, 'activity')), {
+    batch.set(doc(collection(db, 'groups', gid, 'activity'), newId()), {
       kind, byUid: uid, byName, at: now(), text, ref,
     });
   }
@@ -169,7 +171,7 @@ async function main() {
         const upi = readUpi();
         if (upi === undefined) return;
         const b = writeBatch(db);
-        b.set(doc(collection(db, 'groups', gid, 'members')), {
+        b.set(doc(collection(db, 'groups', gid, 'members'), newId()), {
           name: name.slice(0, 40), uid, upiId: upi, joinedAt: now(), left: false,
         });
         log(b, 'member_joined', name, 'joined the group');
@@ -240,7 +242,7 @@ async function main() {
     const upi = (payee?.upiId || '').trim();
     const claim = async (method) => {
       const b = writeBatch(db);
-      const ref = doc(collection(db, 'groups', gid, 'settlements'));
+      const ref = doc(collection(db, 'groups', gid, 'settlements'), newId());
       b.set(ref, {
         fromMember: mine.id, toMember: t.to, amountPaise: t.amount, method,
         status: 'claimed', claimedBy: uid, createdAt: now(), resolvedBy: null, resolvedAt: null,

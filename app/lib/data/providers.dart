@@ -1,10 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/balances.dart';
+import 'auth.dart';
 import 'models.dart';
 import 'repository.dart';
 
@@ -28,11 +27,12 @@ bool looksLikeUpiId(String s) =>
 final prefsProvider = Provider<SharedPreferences>(
     (ref) => throw UnimplementedError('overridden in main'));
 
-final repoProvider =
-    Provider<Repository>((ref) => Repository(FirebaseFirestore.instance));
+/// The backend's data store. main.dart sets it from lib/backend/.
+final repoProvider = Provider<Repository>(
+    (ref) => throw UnimplementedError('overridden in main'));
 
-final authStateProvider = StreamProvider<User?>(
-    (ref) => FirebaseAuth.instance.userChanges());
+final authStateProvider =
+    StreamProvider<AppUser?>((ref) => AuthService.instance.userChanges());
 
 class LocaleNotifier extends Notifier<Locale> {
   @override

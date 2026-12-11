@@ -1,112 +1,66 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart';
-import 'package:google_sign_in/google_sign_in.dart';
+/// Who is signed in, as plain Dart. No backend types leak past this file.
+class AppUser {
+  const AppUser({
+    required this.uid,
+    this.displayName,
+    this.email,
+    this.isGuest = false,
+  });
 
-/// Sign-in with Google, Apple, or as a guest (Firebase anonymous auth).
+  final String uid;
+  final String? displayName;
+  final String? email;
+
+  /// Signed in without an account (anonymous). Their data is lost if they
+  /// sign out before linking Google or Apple.
+  final bool isGuest;
+}
+
+/// A sign-in step that failed. [code] is one of the codes below, or the
+/// backend's own code for anything else.
+class AuthFailure implements Exception {
+  const AuthFailure(this.code, [this.message]);
+  final String code;
+  final String? message;
+
+  /// Deleting an account needs a fresh sign-in.
+  static const requiresRecentLogin = 'requires-recent-login';
+
+  @override
+  String toString() => 'AuthFailure($code${message == null ? '' : ': $message'})';
+}
+
+/// Sign-in with Google, Apple, or as a guest.
 ///
-/// A guest who later signs in with Google or Apple is linked, not replaced,
-/// so their groups come with them.
-class AuthService {
-  AuthService._();
-  static final instance = AuthService._();
+/// Today: Firebase Auth (lib/backend/firebase/firebase_auth_service.dart).
+/// A custom backend implements this and issues its own tokens; see
+/// MIGRATION.md.
+abstract interface class AuthService {
+  /// Set once at start-up by the backend (lib/backend/).
+  static late AuthService instance;
 
-  final _auth = FirebaseAuth.instance;
-  bool _googleReady = false;
-  String? _appleCode;
+  AppUser? get currentUser;
+  Stream<AppUser?> userChanges();
 
-  User? get user => _auth.currentUser;
+  Future<void> signInAsGuest();
 
-  Future<void> signInAsGuest() => _auth.signInAnonymously();
+  /// A guest who signs in with Google or Apple is linked, not replaced, so
+  /// their groups come with them.
+  Future<void> signInWithGoogle();
+  Future<void> signInWithApple();
 
-  Future<void> signInWithGoogle() async {
-    final google = GoogleSignIn.instance;
-    if (!_googleReady) {
-      // On Android the server client id comes from google-services.json;
-      // on iOS from GoogleService-Info.plist. See README.
-      await google.initialize();
-      _googleReady = true;
-    }
-    final account = await google.authenticate();
-    final idToken = account.authentication.idToken;
-    final credential = GoogleAuthProvider.credential(idToken: idToken);
-    await _signInOrLink(credential: credential);
-  }
+  Future<void> setName(String name);
 
-  Future<void> signInWithApple() async {
-    final provider = AppleAuthProvider()
-      ..addScope('email')
-      ..addScope('name');
-    final current = _auth.currentUser;
-    if (current != null && current.isAnonymous) {
-      try {
-        await current.linkWithProvider(provider);
-        return;
-      } on FirebaseAuthException catch (e) {
-        if (e.code != 'credential-already-in-use') rethrow;
-      }
-    }
-    await _auth.signInWithProvider(provider);
-  }
+  /// A token the SplitYaar API (web/api) can check, or null if signed out.
+  Future<String?> idToken();
 
-  Future<void> _signInOrLink({required AuthCredential credential}) async {
-    final current = _auth.currentUser;
-    if (current != null && current.isAnonymous) {
-      try {
-        await current.linkWithCredential(credential);
-        return;
-      } on FirebaseAuthException catch (e) {
-        // That Google account already has SplitYaar data: use it.
-        if (e.code != 'credential-already-in-use') rethrow;
-      }
-    }
-    await _auth.signInWithCredential(credential);
-  }
+  /// A fresh sign-in, needed before deleting the account.
+  Future<void> reauthenticate();
 
-  Future<void> setName(String name) async =>
-      _auth.currentUser?.updateDisplayName(name.trim());
+  /// Deletes the account (and revokes Apple sign-in where used). Throws
+  /// [AuthFailure] with [AuthFailure.requiresRecentLogin] if too long has
+  /// passed since [reauthenticate].
+  Future<void> deleteAccount();
 
-  /// Deleting an account needs a fresh sign-in. A guest has nothing to
-  /// sign in again with, so they skip this.
-  Future<void> reauthenticate() async {
-    final u = _auth.currentUser;
-    if (u == null || u.isAnonymous) return;
-    final providers = u.providerData.map((p) => p.providerId).toSet();
-    if (providers.contains('google.com')) {
-      final google = GoogleSignIn.instance;
-      if (!_googleReady) {
-        await google.initialize();
-        _googleReady = true;
-      }
-      final account = await google.authenticate();
-      await u.reauthenticateWithCredential(GoogleAuthProvider.credential(
-          idToken: account.authentication.idToken));
-    } else if (providers.contains('apple.com')) {
-      final cred = await u.reauthenticateWithProvider(AppleAuthProvider());
-      // Kept for revoking the Apple sign-in in deleteAccount.
-      _appleCode = cred.additionalUserInfo?.authorizationCode;
-    }
-  }
-
-  /// Deletes the Firebase account. Call after the group data is cleared.
-  Future<void> deleteAccount() async {
-    // Apple asks apps to revoke Sign in with Apple when an account is
-    // deleted. Firebase does it with the Apple key set in the Firebase
-    // console (see README), so no server of our own is needed.
-    final code = _appleCode;
-    _appleCode = null;
-    if (code != null) {
-      try {
-        await _auth.revokeTokenWithAuthorizationCode(code);
-      } catch (e) {
-        debugPrint('Apple token revoke failed: $e');
-      }
-    }
-    await _auth.currentUser?.delete();
-    if (_googleReady) await GoogleSignIn.instance.signOut();
-  }
-
-  Future<void> signOut() async {
-    if (_googleReady) await GoogleSignIn.instance.signOut();
-    await _auth.signOut();
-  }
+  Future<void> signOut();
 }

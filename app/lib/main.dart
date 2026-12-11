@@ -1,19 +1,16 @@
 import 'dart:async';
 
 import 'package:app_links/app_links.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalCupertinoLocalizations, GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'backend/firebase/firebase_backend.dart';
 import 'core/theme.dart';
 import 'data/providers.dart';
 import 'data/push.dart';
-import 'firebase_options.dart';
 import 'l10n/strings.dart';
 import 'screens/group_screen.dart';
 import 'screens/home_screen.dart';
@@ -22,15 +19,14 @@ import 'screens/sign_in_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // Keep a full local copy so the app works with no signal and syncs later.
-  FirebaseFirestore.instance.settings = const Settings(
-    persistenceEnabled: true,
-    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
-  );
+  // The only line that picks the backend. See MIGRATION.md.
+  final repo = await startFirebaseBackend();
   final prefs = await SharedPreferences.getInstance();
   runApp(ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
+    overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      repoProvider.overrideWithValue(repo),
+    ],
     child: const SplitYaarApp(),
   ));
 }
@@ -48,7 +44,7 @@ class SplitYaarApp extends ConsumerStatefulWidget {
 class _SplitYaarAppState extends ConsumerState<SplitYaarApp> {
   final _links = AppLinks();
   StreamSubscription<Uri>? _sub;
-  final _pushSubs = <StreamSubscription<RemoteMessage>>[];
+  final _pushSubs = <StreamSubscription<PushMessage>>[];
   String? _pendingCode;
 
   @override
@@ -58,15 +54,16 @@ class _SplitYaarAppState extends ConsumerState<SplitYaarApp> {
     _sub = _links.uriLinkStream.listen(_handleLink);
 
     // Tapping a notification opens its group.
-    FirebaseMessaging.instance.getInitialMessage().then(_openPush);
-    _pushSubs.add(FirebaseMessaging.onMessageOpenedApp.listen(_openPush));
+    final push = PushService.instance;
+    push.initialMessage().then(_openPush);
+    _pushSubs.add(push.opened.listen(_openPush));
     // With the app open, the system doesn't show it, so we do.
-    _pushSubs.add(FirebaseMessaging.onMessage.listen((m) {
-      final text = m.notification?.body;
+    _pushSubs.add(push.foreground.listen((m) {
+      final text = m.body;
       if (text == null) return;
       messengerKey.currentState?.showSnackBar(SnackBar(
         content: Text(text),
-        action: m.data['groupId'] == null
+        action: m.groupId == null
             ? null
             : SnackBarAction(label: '→', onPressed: () => _openPush(m)),
       ));
@@ -78,9 +75,9 @@ class _SplitYaarAppState extends ConsumerState<SplitYaarApp> {
   void _registerPush(String uid) => PushService.instance
       .register(uid, ref.read(localeProvider).languageCode);
 
-  void _openPush(RemoteMessage? m) {
-    final gid = m?.data['groupId'];
-    if (gid is! String || gid.isEmpty) return;
+  void _openPush(PushMessage? m) {
+    final gid = m?.groupId;
+    if (gid == null || gid.isEmpty) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ref.read(authStateProvider).value == null) return;
       navigatorKey.currentState?.push(

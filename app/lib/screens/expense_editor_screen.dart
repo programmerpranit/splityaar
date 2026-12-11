@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseFirestore;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
@@ -285,8 +284,8 @@ class _ExpenseEditorScreenState extends ConsumerState<ExpenseEditorScreen> {
       final id = repo.addExpense(widget.groupId, e, v.uid, name);
       // Tell the others once the expense has reached the server.
       final gid = widget.groupId;
-      unawaited(FirebaseFirestore.instance
-          .waitForPendingWrites()
+      unawaited(repo
+          .whenSynced()
           .then((_) => PushService.instance.expenseAdded(gid, id)));
     } else {
       repo.updateExpense(widget.groupId, e, v.uid, name);

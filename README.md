@@ -41,7 +41,7 @@ Profile has "Delete my account". It takes the person out of every group, renames
 | Part | Tech | Folder |
 | --- | --- | --- |
 | Android and iOS app | Flutter 3.50+, Riverpod | `app/` |
-| Data and sign-in | Firebase Firestore (offline persistence) and Firebase Auth: Google, Apple, guest | `app/lib/data/` |
+| Data and sign-in | Firebase Firestore (offline persistence) and Firebase Auth: Google, Apple, guest, behind plain interfaces | `app/lib/data/` (interfaces), `app/lib/backend/firebase/` (Firebase) |
 | Security | Firestore rules, tested against the emulator | `firebase/` |
 | Invite and join page | Static page + small JS bundle on Vercel | `web/` |
 | Push notifications | One Vercel function, Firebase Admin SDK, FCM HTTP v1 | `web/api/notify.js`, `web/server/` |
@@ -60,6 +60,8 @@ invites/{code}                   groupId, groupName, invitedBy (lookup by code o
 users/{uid}/devices/{fcmToken}   lang, platform (only the owner can read or write)
 pushLimits/{key}                 rate limits, written only by the Vercel function
 ```
+
+Nothing outside `app/lib/backend/firebase/`, `web/server/firebase-backend.js` and `web/src/join.js` knows about Firebase, and new ids are UUIDs made on the device. [MIGRATION.md](MIGRATION.md) says how to move to your own backend later, with an export script and a Postgres schema.
 
 ## Set it up
 
@@ -125,7 +127,7 @@ Change `inviteBaseUrl` in `app/lib/data/providers.dart`, `apiBaseUrl` in `app/li
 ```sh
 cd app && flutter test         # money maths and balances
 cd web && npm test             # same balances in JS, and the push function's checks
-cd firebase && npm test        # security rules on the emulator
+cd firebase && npm test        # security rules on the emulator, and the export to Postgres
 ```
 
 CI runs all three on every push (`.github/workflows/ci.yml`).

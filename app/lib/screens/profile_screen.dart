@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -28,7 +27,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    _name.text = FirebaseAuth.instance.currentUser?.displayName ?? '';
+    _name.text = AuthService.instance.currentUser?.displayName ?? '';
     _upi.text = ref.read(defaultUpiProvider);
   }
 
@@ -60,7 +59,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
     if (!mounted) return;
     final nav = Navigator.of(context);
-    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final uid = AuthService.instance.currentUser?.uid;
     if (uid != null) await PushService.instance.unregister(uid);
     await AuthService.instance.signOut();
     nav.popUntil((r) => r.isFirst);
@@ -68,7 +67,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _download() async {
     final s = S.of(context);
-    final user = FirebaseAuth.instance.currentUser;
+    final user = AuthService.instance.currentUser;
     if (user == null) return;
     try {
       final data = await ref.read(repoProvider).exportMyData(user);
@@ -92,7 +91,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     if (ok != true || !mounted) return;
     final nav = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final user = FirebaseAuth.instance.currentUser;
+    final user = AuthService.instance.currentUser;
     if (user == null) return;
 
     // A fresh sign-in first, so we never clear the groups and then fail
@@ -118,10 +117,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       await prefs.remove('upiId');
       nav.popUntil((r) => r.isFirst);
       messenger.showSnackBar(SnackBar(content: Text(s.t('accountDeleted'))));
-    } on FirebaseAuthException catch (e) {
+    } on AuthFailure catch (e) {
       nav.pop();
       messenger.showSnackBar(SnackBar(
-          content: Text(e.code == 'requires-recent-login'
+          content: Text(e.code == AuthFailure.requiresRecentLogin
               ? s.t('reauthNeeded')
               : s.t('error'))));
     } catch (_) {
@@ -135,7 +134,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final s = S.of(context);
     final user = ref.watch(authStateProvider).value;
     final locale = ref.watch(localeProvider);
-    final guest = user?.isAnonymous ?? false;
+    final guest = user?.isGuest ?? false;
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('profile'))),
