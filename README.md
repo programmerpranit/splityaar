@@ -1,10 +1,12 @@
-# SplitYaar
+# SplitYaar: Group Bills by UPI
 
 **Split with anyone. Settle with any UPI app.**
 
-SplitYaar is a free, open-source group expense splitter for friends, flatmates and trips in India. Add who paid, and SplitYaar works out who pays whom in as few payments as possible. People settle in their own UPI app (GPay, PhonePe, Paytm, BHIM), and the person who got the money confirms it.
+SplitYaar is a free, open-source **bill splitter and group expense tracker** for India, and a **Splitwise alternative** with no daily limits. Split rent with flatmates and PG roommates, share trip expenses for Goa or Manali, divide the electricity bill, and see **who owes who** at a glance. Then **settle by UPI** in your own app (GPay, PhonePe, Paytm, BHIM), and the person who got the money confirms it.
 
-No daily limits. No paywall. No ads in groups.
+No daily limits. No paywall. No ads in groups. Works in English, हिन्दी and मराठी.
+
+Website: [splityaar.pranitpatil.com](https://splityaar.pranitpatil.com) · Android and iOS app built with Flutter and Firebase.
 
 ## What's in the MVP
 
