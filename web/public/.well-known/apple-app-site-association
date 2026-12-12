@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["REPLACE_TEAM_ID.com.pranitpatil.splityaar"],
+        "appIDs": ["WWC9B7QNNY.com.pranitpatil.splityaar"],
         "components": [{ "/": "/j/*" }]
       }
     ]
