@@ -16,7 +16,7 @@ How Pranit's apps move from idea to store. Every stage writes its output into th
 | 5 | Design | cloud | docs/design/canvas.html, screens/, tokens.md | Design approval |
 | 6 | Assets | cloud, mac | assets/icon, screenshots, feature-graphic | None |
 | 7 | Store docs | cloud | docs/store/listing.md, privacy-policy.md, data-safety.md | Pranit adds contact email |
-| 8 | Build | cloud | app/, tests, README | Merge to main |
+| 8 | Build | cloud | app/, tests, README | Pranit's look at the build |
 | 9 | Device QA and builds | mac | goldens, signed AAB/IPA | None |
 | 10 | Domain and web | cloud, pranit, chrome | web/, Vercel project, DNS | DNS, backend project, env vars |
 | 11 | Publish | pranit, chrome, mac | release-checklist.md ticked | Every upload and submission |
@@ -66,9 +66,9 @@ How Pranit's apps move from idea to store. Every stage writes its output into th
 - **Owner:** cloud. Pranit adds his contact email.
 
 ## 8. Build
-- **Do:** scaffold, features in PRD order, tests, analyzer clean, README run steps. Work on `claude/<topic>`, report what is built vs the PRD, then check the build screen by screen against the design.
+- **Do:** scaffold, features in PRD order, tests, analyzer clean, README run steps. Commit straight to `main` as you go (no PRs, no force-push), report what is built vs the PRD, then check the build screen by screen against the design.
 - **Output:** app/, docs/design/review.md.
-- **Owner:** cloud. **Gate:** merge to main.
+- **Owner:** cloud. **Gate:** Pranit's look at the build.
 
 ## 9. Device QA and builds
 - **Do:** `flutter run` on phone and emulator, regenerate goldens, fix device-only bugs (permissions, notifications, fonts), signed AAB and IPA, fastlane lanes.

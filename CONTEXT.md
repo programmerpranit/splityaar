@@ -15,6 +15,7 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | All work commits straight to main: no PRs, no force-push | "Commit to main" | Pranit |
 | 2026-12-12 | Tracker and context files go straight to main, no PR | Pranit's ask | Pranit |
 | 2026-12 | Name SplitYaar (after chukta, then Yaartab) | Search and store fit | Pranit |
 | 2026-12 | Firebase Spark + Vercel, no Cloud Functions; push via Vercel function | Free tiers | Pranit |
