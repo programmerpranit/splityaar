@@ -6,7 +6,7 @@ your work, so any surface can pick up from here.
 ## Snapshot (keep current, overwrite in place)
 - **Name:** SplitYaar (store title: SplitYaar: Group Bills by UPI) · **Package id:** com.pranitpatil.splityaar
 - **One line:** free bill splitter and group expense tracker for India; settle by any UPI app, payee confirms
-- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; next is the first device run (Q1)
+- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; app runs on the Android emulator with guest sign-in (Q1 in progress)
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
 - **Store status:** Play: none · App Store: none
@@ -52,6 +52,10 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (Q3, Q1 Android)
+- Did: upgraded the Mac's Flutter to 3.50.3 (Pranit's yes; the SDK's own pubspec.lock change was stashed in ~/development/flutter). Q3: analyze 0 errors, 22 tests pass, privacy link opens. Ran the app on the Android emulator; guest sign-in works against splityaar-app.
+- Changed: TRACKER Q3 done, Q1 doing. Committed Flutter-made files: Podfile, xcconfig Pods includes, minSdk = flutter.minSdkVersion, pubspec.lock without google_fonts.
+- Left open: Google sign-in on device (Pranit's account), real phone, iPhone (B8), W2 CNAME (privacy page 404s on the custom domain until then).
 ### 2026-12-12 · Claude Code on the Mac (B2, B3)
 - Did: created Firebase project splityaar-app, Firestore in asia-south1 (a first deploy auto-made an empty nam5 database; deleted and recreated), deployed rules and indexes, ran flutterfire for Android/iOS/web, added debug SHA-1/256, turned on Google/Apple/Anonymous in the console via Chrome, added authorized domains, filled web/public/config.js, added the iOS reversed client id URL scheme, linked Vercel at the repo root, generated the Admin SDK key.
 - Changed: TRACKER B2 done, B3 doing, Q1 unblocked, new B8 (Apple finishing).
