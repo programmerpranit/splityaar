@@ -16,9 +16,9 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
 
 ## Web and links
 
-- [ ] **pranit** CNAME `splityaar` → `cname.vercel-dns.com` at Namecheap (W2). Unblocks
+- [x] **pranit** CNAME `splityaar` → `cname.vercel-dns.com` at Namecheap (W2). Unblocks
       https://splityaar.pranitpatil.com, /privacy and /delete-account for both stores.
-- [ ] **pranit** Choose the support email and replace `[SUPPORT EMAIL]` (T3).
+- [x] **pranit** Choose the support email and replace `[SUPPORT EMAIL]` (T3: dev.pranitpatil@gmail.com).
 - [ ] **pranit** Make the repo public, or remove "open source" and the GitHub link from the
       listing and site (W3).
 - [ ] **pranit** Optional: official trademark search for "SplitYaar" on IP India (N3).

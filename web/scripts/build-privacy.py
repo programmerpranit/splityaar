@@ -19,8 +19,7 @@ def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(https://[^\s,)]+[^\s,).])", r'<a href="\1">\1</a>', t)
-    t = t.replace("[SUPPORT EMAIL]", '<span class="mono">[support email coming soon]</span>')
-    return t.replace("[FIRESTORE REGION]", "set at launch")
+    return re.sub(r"\b([\w.+-]+@[\w-]+\.[\w.]+)", r'<a class="mono" href="mailto:\1">\1</a>', t)
 
 
 def convert(body):

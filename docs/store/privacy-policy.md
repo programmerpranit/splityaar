@@ -1,9 +1,8 @@
 # SplitYaar privacy policy
 
 Draft, written from what the code in this repo does on 2026-12-12. Source for the web copy at
-`web/public/privacy.html` (served at https://splityaar.pranitpatil.com/privacy once the CNAME in
-TRACKER W2 exists). This is a plain-language draft, not legal advice. Two blanks for Pranit:
-`[SUPPORT EMAIL]` and, once the Firebase project exists, the Firestore region.
+`web/public/privacy.html` (served at https://splityaar.pranitpatil.com/privacy). This is a plain-language draft, not legal
+advice. Rebuild the web copy with `python3 web/scripts/build-privacy.py` after editing.
 
 Last updated: 12 December 2026
 
@@ -11,7 +10,7 @@ Last updated: 12 December 2026
 
 SplitYaar is a free, open-source app for splitting shared expenses and settling them over UPI.
 It is made by Pranit Patil, an individual developer in India (https://pranitpatil.com).
-Contact: [SUPPORT EMAIL].
+Contact: dev.pranitpatil@gmail.com.
 
 ## What SplitYaar does not do
 
@@ -50,8 +49,7 @@ Guests ("Continue as guest") get an anonymous account with no email.
 
 ## Where it's stored
 
-Firebase stores data in the region chosen when the project was created ([FIRESTORE REGION]; the
-plan is Mumbai, asia-south1). Firebase and Vercel may process data in other countries under
+Firebase stores data in Mumbai, India (region asia-south1). Firebase and Vercel may process data in other countries under
 their own terms.
 
 ## How long we keep it
@@ -69,7 +67,7 @@ on their own schedule.
 - **Correct your data:** edit your name and UPI ID in Profile; edit or delete expenses in a group.
 - **Push notifications:** turn them off any time in your phone's settings.
 - Under India's Digital Personal Data Protection Act, 2023 you can ask us about, correct or erase
-  your data, and raise a grievance. Write to [SUPPORT EMAIL]; we aim to reply within 30 days.
+  your data, and raise a grievance. Write to dev.pranitpatil@gmail.com; we aim to reply within 30 days.
 
 ## Children
 

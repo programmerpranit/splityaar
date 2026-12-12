@@ -20,7 +20,7 @@ the GitHub repo is public (TRACKER W3). If it stays private, delete those lines.
 | Website | https://splityaar.pranitpatil.com |
 | Privacy policy URL | https://splityaar.pranitpatil.com/privacy |
 | Account deletion URL (Play) | https://splityaar.pranitpatil.com/delete-account |
-| Support email | [SUPPORT EMAIL] (Pranit to choose; TRACKER T3) |
+| Support email | dev.pranitpatil@gmail.com (Pranit's choice, 2026-12-12) |
 | Content rating | Expected: Everyone / 4+ (no violence, no user chat, no gambling). Answer the questionnaires honestly in each console. |
 | Target audience | 18 and over (Play "Target audience and content": 18+), not designed for children |
 
