@@ -1,0 +1,74 @@
+# fastlane for SplitYaar (Android). Run from app/android:
+#   fastlane android internal     build the AAB and upload it to Internal testing
+#   fastlane android production   build the AAB and upload it to Production as a draft
+#   fastlane android promote      copy the latest Internal build to Production as a draft
+#   fastlane android metadata     push the store text in fastlane/metadata to Play
+#   fastlane android validate     check the service-account key works (no changes)
+#
+# Production uploads stay drafts: sending for review is Pranit's step in Play Console.
+# Release notes come from metadata/android/<locale>/changelogs/<versionCode>.txt.
+
+default_platform(:android)
+
+AAB = File.expand_path("../../build/app/outputs/bundle/release/app-release.aab", __dir__)
+
+platform :android do
+  desc "Build the signed release AAB with Flutter"
+  private_lane :build_aab do
+    sh("cd ../.. && flutter build appbundle --release")
+  end
+
+  desc "Check the Play service-account key without changing anything"
+  lane :validate do
+    validate_play_store_json_key
+  end
+
+  desc "Build and upload to Internal testing"
+  lane :internal do
+    build_aab
+    upload_to_play_store(
+      track: "internal",
+      aab: AAB,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Build and upload to Production as a draft"
+  lane :production do
+    build_aab
+    upload_to_play_store(
+      track: "production",
+      release_status: "draft",
+      aab: AAB,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Promote the latest Internal build to Production as a draft"
+  lane :promote do
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "production",
+      track_promote_release_status: "draft",
+      skip_upload_changelogs: false,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Upload store text (title, descriptions) from fastlane/metadata"
+  lane :metadata do
+    upload_to_play_store(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

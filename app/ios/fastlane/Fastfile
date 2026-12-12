@@ -1,0 +1,30 @@
+# fastlane for SplitYaar (iOS). Run from app/ios once B8 (signing, team) is done:
+#   fastlane ios beta     build the IPA and upload it to TestFlight
+#
+# Auth uses an App Store Connect API key kept outside the repo:
+#   ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (default ~/keys/AuthKey_<ASC_KEY_ID>.p8)
+# Submitting for App Review stays Pranit's step in App Store Connect.
+
+default_platform(:ios)
+
+platform :ios do
+  private_lane :asc_key do
+    key_id = ENV.fetch("ASC_KEY_ID")
+    app_store_connect_api_key(
+      key_id: key_id,
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ENV["ASC_KEY_PATH"] || File.expand_path("~/keys/AuthKey_#{key_id}.p8")
+    )
+  end
+
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    api_key = asc_key
+    sh("cd ../.. && flutter build ipa --release")
+    upload_to_testflight(
+      api_key: api_key,
+      ipa: Dir[File.expand_path("../../build/ios/ipa/*.ipa", __dir__)].first,
+      skip_waiting_for_build_processing: true
+    )
+  end
+end

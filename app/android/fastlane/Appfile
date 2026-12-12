@@ -1,0 +1,5 @@
+# Google Play credentials for fastlane supply.
+# The service-account JSON lives outside the repo (never commit it).
+# Override the path with SUPPLY_JSON_KEY=/path/to/key.json.
+json_key_file(ENV["SUPPLY_JSON_KEY"] || File.expand_path("~/keys/splityaar-play-service-account.json"))
+package_name("com.pranitpatil.splityaar")

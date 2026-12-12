@@ -15,6 +15,7 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | fastlane for releases: Android lanes internal/production/promote/metadata; production uploads stay drafts; keys live in ~/keys outside the repo | Pranit asked for fastlane; sending for review stays his | Pranit |
 | 2026-12-12 | Content rating answered with user interaction = yes (shared group notes), limited to invited friends; no block/report features exist | Honest answer avoids rejection for misrepresentation; result still Everyone / All ages | Claude, Pranit approved the IARC terms |
 | 2026-12-12 | Store icon and feature graphic labelled as AI-made in Play; screenshots not | Claude drew both as SVG | Pranit |
 | 2026-12-12 | Production ships 1.0.0+2 (includes the InkCard contrast fix), not the internal 1.0.0+1 | Fix the unreadable settle-up card before public launch | Pranit |

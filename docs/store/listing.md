@@ -6,6 +6,8 @@ tool), so check Play Console's search terms report a month after launch and adju
 Character counts below were checked by script on 2026-12-12; Play counts Devanagari its own
 way, so confirm the Hindi and Marathi fields fit when pasting.
 
+The English Play text is mirrored in `app/android/fastlane/metadata/android/en-IN/` for fastlane; change both together.
+
 Before publishing: the descriptions say "open source" and link the code. That is true only once
 the GitHub repo is public (TRACKER W3). If it stays private, delete those lines.
 

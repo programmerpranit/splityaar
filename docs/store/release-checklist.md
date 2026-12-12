@@ -55,3 +55,19 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
       see docs/decisions/0001-stack.md).
 - [ ] **cloud** A month in: read Play's search terms report and adjust title and keywords; search
       volumes were never measured before launch.
+
+## fastlane (set up 2026-12-12)
+
+Config lives in `app/android/fastlane` and `app/ios/fastlane`. Install with `brew install fastlane`.
+
+One-time, Pranit (TRACKER F1):
+1. Google Cloud console, project splityaar-app: create a service account (no roles), add a JSON key, save it as `~/keys/splityaar-play-service-account.json` (never in the repo).
+2. Play Console > Users and permissions > Invite new users: the service account's email, app SplitYaar, permissions "Release apps to testing tracks", "Release to production…", "Manage store presence".
+3. `cd app/android && fastlane android validate` should pass.
+
+Android lanes (run in `app/android`): `internal`, `production` (uploads a draft; Send for review stays in Play Console), `promote` (internal to production draft), `metadata` (store text from `fastlane/metadata/android/en-IN`).
+Release notes: `fastlane/metadata/android/en-IN/changelogs/<versionCode>.txt`. Bump `version:` in `app/pubspec.yaml` before each upload.
+
+iOS (`app/ios`, after B8): `fastlane ios beta` builds and uploads to TestFlight. Needs `ASC_KEY_ID`, `ASC_ISSUER_ID` and the .p8 at `~/keys/AuthKey_<id>.p8`, plus `FASTLANE_TEAM_ID`.
+
+The store text in `fastlane/metadata` mirrors `docs/store/listing.md`; change both together.

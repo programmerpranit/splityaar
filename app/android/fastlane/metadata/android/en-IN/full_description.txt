@@ -1,0 +1,34 @@
+Split with anyone. Settle with any UPI app.
+
+SplitYaar is a free bill splitter and group expense tracker made for India. Add what everyone paid, and SplitYaar works out who owes who, in as few payments as possible. Then pay in your own UPI app, GPay, PhonePe, Paytm or BHIM, and your friend confirms they got the money.
+
+No daily limits. No paywall. No ads in your groups.
+
+SPLIT RENT WITH FLATMATES
+Rent, electricity, Wi-Fi, the cook and the maid: add them in seconds, or set them to repeat every month. Everyone sees the same balance, so nobody has to chase anyone.
+
+TRIP EXPENSES FOR GOA, MANALI OR ANYWHERE
+Make a trip group and share one invite link on WhatsApp. Friends can open it and see what they owe straight in the browser, no sign-up needed. Spending abroad? Add expenses in another currency and SplitYaar converts them to rupees.
+
+HOSTEL, PG AND OFFICE GROUPS
+Food orders, cabs, birthday gifts, team lunches. Split equally, by exact amounts, by shares or by percent, with one payer or several.
+
+SETTLE BY UPI, AND THE PAYEE CONFIRMS
+Scan your friend's UPI QR with the amount already filled in, or copy their UPI ID and open any UPI app. Tap "I've paid", and the balance moves only when your friend confirms. SplitYaar never touches your money.
+
+EVERYTHING YOU NEED, FREE
+- Unlimited groups and expenses, no waiting timers
+- Add friends who haven't joined yet; they claim their spot later
+- Simplify debts, so the group needs fewer payments
+- Gentle reminders by push, WhatsApp or SMS, with your UPI ID
+- Activity log of who changed what, with undo
+- Works offline; syncs when you're back online
+- Export a group to CSV
+- English, हिन्दी and मराठी
+- Download your data or delete your account any time
+
+FREE AND OPEN SOURCE
+SplitYaar is free for everyone and the code is public on GitHub, so anyone can check how it works.
+
+Website: https://splityaar.pranitpatil.com
+Source code: https://github.com/programmerpranit/splityaar

@@ -57,3 +57,12 @@ lib/firebase_options.dart.local
 android/key.properties
 *.jks
 *.keystore
+
+# fastlane output and credentials (keys live in ~/keys, never here)
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots/screenshots.html
+**/fastlane/test_output
+**/fastlane/README.md
+*.p8
+*play-service-account*.json
