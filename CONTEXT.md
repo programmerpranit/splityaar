@@ -46,6 +46,11 @@ your work, so any surface can pick up from here.
 | Firebase / Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (status check)
+- Did: status check only. Repo clean and up to date with origin/main.
+- Found: Flutter 3.44.2 is installed on the Mac; app/lib/firebase_options.dart is still the placeholder that throws, so B2 is not done yet.
+- Changed: no TRACKER rows.
+- Next: Mac can run Q3 (`flutter analyze && flutter test`) and D2 now; Q1 waits on B2.
 ### 2026-12-12 ~14:55 IST · splityaar channel (app-builder thread)
 - Did: bundled Schibsted Grotesk, Mukta and IBM Plex Mono in app/assets/fonts with OFL.txt, removed google_fonts, Mukta now the fallback for Devanagari on English screens, stamp text uses IBM Plex Mono. Removed Google Fonts from the privacy policy; added web/scripts/build-privacy.py to rebuild /privacy from the markdown.
 - Left open: not compiled here; pubspec.lock still lists google_fonts until `flutter pub get` on the Mac (Q3).
