@@ -9,12 +9,15 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating and production review left · App Store: none
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production release 1.0.0+2 draft waiting for the AAB upload and review · App Store: none
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Content rating answered with user interaction = yes (shared group notes), limited to invited friends; no block/report features exist | Honest answer avoids rejection for misrepresentation; result still Everyone / All ages | Claude, Pranit approved the IARC terms |
+| 2026-12-12 | Store icon and feature graphic labelled as AI-made in Play; screenshots not | Claude drew both as SVG | Pranit |
+| 2026-12-12 | Production ships 1.0.0+2 (includes the InkCard contrast fix), not the internal 1.0.0+1 | Fix the unreadable settle-up card before public launch | Pranit |
 | 2026-12-12 | Play forms: Sign-in details = no restricted access (guest mode opens everything); Financial features = none; Advertising ID = no; data safety marks nothing shared, email and device IDs optional | Matches docs/store/data-safety.md and the merged release manifest (no AD_ID permission) | Claude, under Pranit's "do it" |
 | 2026-12-12 | Skip the closed test and go straight to production after internal testing | Pranit says his Play developer account predates the 12-testers/14-days rule | Pranit |
 | 2026-12-12 | Claude created the Android upload keystore (~/keys/splityaar-upload.jks, alias upload, CN=SplitYaar) with a random password kept only in git-ignored app/android/key.properties | Pranit asked Claude to do it himself (exception to rule 8 for this key); generic CN keeps his name out of the public cert | Pranit |
