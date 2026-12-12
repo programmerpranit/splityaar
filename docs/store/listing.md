@@ -116,13 +116,15 @@ SplitYaar हे भारतासाठी बनवलेले मोफत 
 
 ## App Store (India storefront)
 
+English only (Pranit, 2026-12-12). The App Store text lives in `app/ios/fastlane/metadata/` and goes up with `fastlane ios metadata`; change both together. iPhone only, so screenshots are 6.9" (1320 x 2868) only.
+
 | Field | Limit | Value |
 |---|---|---|
 | Name | 30 | SplitYaar: Group Bills by UPI |
 | Subtitle | 30 | Rent, trips & group expenses |
-| Keywords | 100 | splitwise,splitter,roommate,flatmate,hisab,kharcha,owe,settle,hostel,pg,goa,friends,iou,share,cost |
-| Promotional text | 170 | Split rent, trips and bills with anyone, then settle in any UPI app. No daily limits, no ads, free for everyone. Now in हिन्दी and मराठी. |
-| Description | 4,000 | Same as the Play full description above |
+| Keywords | 100 | splitter,roommate,flatmate,hisab,kharcha,owe,settle,hostel,pg,goa,friends,iou,share,cost,debt,split (no competitor names: Apple rejects them under 2.3.7) |
+| Promotional text | 170 | Split rent, trips and bills with anyone, then settle in any UPI app. No daily limits, no ads, free for everyone. |
+| Description | 4,000 | The Play full description without the language line and the "open source" section, which stay out while the repo is private (W3) |
 | Support URL | | https://splityaar.pranitpatil.com |
 | Marketing URL | | https://splityaar.pranitpatil.com |
 | Privacy policy URL | | https://splityaar.pranitpatil.com/privacy |

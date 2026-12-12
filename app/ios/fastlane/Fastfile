@@ -1,4 +1,5 @@
-# TestFlight uploads. Run from app/ios: `fastlane ios beta`. Same pattern as marathi-calendar.
+# TestFlight uploads: `fastlane ios beta`. App Store text and screenshots: `fastlane ios metadata`.
+# Run from app/ios. Same pattern as marathi-calendar.
 # Needs B8 first (DEVELOPMENT_TEAM in the Xcode project, App ID with Sign in with Apple
 # and Associated Domains in the developer portal, App Store Connect app record).
 # Setup (once): docs/store/release-checklist.md, "fastlane".
@@ -97,6 +98,27 @@ platform :ios do
       app_identifier: BUNDLE_ID,
       ipa: File.join(IPA_DIR, "Runner.ipa"),
       skip_waiting_for_build_processing: true,
+    )
+  end
+  desc "Upload App Store text, age rating and screenshots (no binary, no submission)"
+  lane :metadata do
+    asc = asc_settings
+    api_key = app_store_connect_api_key(key_id: asc[:id], issuer_id: asc[:issuer], key_filepath: asc[:path])
+    version = File.read(File.join(APP_DIR, "pubspec.yaml"))[/^version:\s*([\d.]+)/, 1]
+    shots = File.join(__dir__, "screenshots")
+    upload_to_app_store(
+      api_key: api_key,
+      app_identifier: BUNDLE_ID,
+      app_version: version,
+      metadata_path: File.join(__dir__, "metadata"),
+      screenshots_path: shots,
+      skip_screenshots: Dir.glob(File.join(shots, "**", "*.png")).empty?,
+      overwrite_screenshots: true,
+      app_rating_config_path: File.join(__dir__, "app_rating_config.json"),
+      skip_binary_upload: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      force: true,
     )
   end
 end
