@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You and about</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:52px 20px 12px;min-height:0">
+<div style="display:flex;align-items:center;gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:#FFCB2F;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;flex:none">A</div><div><div style="font-size:24px;font-weight:900;letter-spacing:-.04em">Aditi</div><div style="font-size:13px;color:#5A6660">Signed in with Google</div></div></div>
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<div style="display:flex;align-items:center;gap:12px;min-height:58px;border-bottom:1.5px dashed #DEDCD3">
+<div style="flex:1"><div class="m" style="font-size:10px;font-weight:600;color:#5A6660">Friends pay you at</div><div style="font-size:16px;font-weight:800">aditi.s@okhdfcbank</div></div>
+<a href="UpiEdit.dc.html" style="height:36px;padding:0 13px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:13px;font-weight:700;display:flex;align-items:center">Edit</a>
+</div>
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1.5px dashed #DEDCD3">
+<div style="flex:1;font-size:15px;font-weight:700">Show my UPI ID to my groups</div>
+<button onClick="{{toggle}}" role="switch" aria-checked="{{shown}}" aria-label="Show my UPI ID to my groups" style="{{track}}"><span style="{{knob}}"></span></button>
+</div>
+<div style="display:flex;align-items:center;gap:12px;min-height:54px">
+<div style="flex:1;font-size:15px;font-weight:700">Language</div><span style="font-size:14px;color:#5A6660">English · हिंदी · मराठी</span>
+</div>
+</div>
+<div style="padding:16px 18px;box-shadow:0 5px 0 #10231A;position:relative;overflow:hidden;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="260" viewBox="0 0 350 260" fill="none" stroke="#10231A" stroke-width="0.9" opacity="0.1" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 38 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 62 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 86 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 110 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-45 134 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-54 158 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-33 182 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-42 206 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-51 230 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-30 254 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div class="m" style="position:relative;font-size:10px;font-weight:600;color:#5A6660">About SplitYaar</div>
+<div style="position:relative;font-size:23px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-top:6px;max-width:220px">Open source, free for everyone</div>
+<div style="position:relative;font-size:14px;line-height:1.45;color:#5A6660;margin-top:8px">No daily limits, no ads, no paywall. The code is public, so anyone can check that we never touch your money.</div>
+<svg width="74" height="74" viewBox="0 0 100 100" role="img" aria-label="{ }" style="position:absolute;right:14px;top:12px;transform:rotate(12deg)"><defs><path id="s9" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#10231A" stroke-width="3"/><circle cx="50" cy="50" r="26" fill="none" stroke="#10231A" stroke-width="1.5"/><text font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.6" fill="#10231A"><textPath href="#s9">OPEN SOURCE · OPEN SOURCE · </textPath></text><text x="50" y="55" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-weight="900" font-size="14" fill="#10231A">{ }</text></svg>
+<a href="#" style="position:relative;margin-top:12px;height:46px;border-radius:13px;background:#10231A;color:#FFCB2F;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 #FFCB2F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFCB2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>View source code</a>
+<div class="m" style="position:relative;font-size:10px;font-weight:600;color:#5A6660;margin-top:10px;text-align:center">[Your repo link] · [Licence]</div>
+</div>
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<div style="display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1.5px dashed #DEDCD3">
+<div style="display:flex" aria-hidden="true"><div style="width:28px;height:28px;border-radius:50%;background:#FFCB2F;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none">P</div><div style="margin-left:-8px"><div style="width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none">+</div></div></div>
+<div style="flex:1;font-size:14px">Built by <b>Pranit Patil</b> and contributors</div>
+</div>
+<a href="#" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1.5px dashed #DEDCD3;font-size:15px;font-weight:700">Report a bug or suggest a feature<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M9 5l7 7-7 7"/></svg></a>
+<a href="Profile.dc.html" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;font-weight:700">Export or delete my data<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
+</div>
+<nav style="height:78px;flex:none;background:#FFFFFF;border-top:2px solid #10231A;display:flex;justify-content:space-around;align-items:flex-start;padding-top:9px"><a href="Groups.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-size:12px;font-weight:600;color:#5A6660"><span style="width:52px;height:30px;border-radius:999px;border:2px solid transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M9 15h6"/></svg></span>Groups</a><a href="Activity.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-size:12px;font-weight:600;color:#5A6660"><span style="width:52px;height:30px;border-radius:999px;border:2px solid transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Activity</a><a href="Profile.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-size:12px;font-weight:800;color:#10231A"><span style="width:52px;height:30px;border-radius:999px;background:#FFCB2F;border:2px solid #10231A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>You</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: true }; }
+  renderVals() {
+    const on = this.state.on;
+    return {
+      shown: on ? 'true' : 'false',
+      track: 'width:54px;height:32px;border-radius:999px;border:2px solid #10231A;padding:2px;box-sizing:border-box;display:flex;justify-content:' + (on ? 'flex-end' : 'flex-start') + ';background:' + (on ? '#0A7A4A' : '#DEDCD3'),
+      knob: 'width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:2px solid #10231A;box-sizing:border-box;display:block',
+      toggle: () => this.setState({ on: !on })
+    };
+  }
+}
+</script>
+</body>
+</html>

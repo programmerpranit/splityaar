@@ -10,6 +10,7 @@ import 'repository.dart';
 /// Where invite links point. The Vercel page in /web serves this path.
 const inviteBaseUrl = 'https://splityaar.pranitpatil.com/j/';
 const sourceCodeUrl = 'https://github.com/programmerpranit/splityaar';
+const privacyUrl = 'https://splityaar.pranitpatil.com/privacy';
 
 String inviteLink(String code) => '$inviteBaseUrl$code';
 

@@ -6,7 +6,7 @@ your work, so any surface can pick up from here.
 ## Snapshot (keep current, overwrite in place)
 - **Name:** SplitYaar (store title: SplitYaar: Group Bills by UPI) · **Package id:** com.pranitpatil.splityaar
 - **One line:** free bill splitter and group expense tracker for India; settle by any UPI app, payee confirms
-- **Stage:** 8 Build done, waiting on Firebase setup (see TRACKER.md)
+- **Stage:** 8 Build done; store docs, icon and feature graphic ready for review; waiting on Firebase setup (see TRACKER.md)
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
 - **Store status:** Play: none · App Store: none
@@ -15,6 +15,9 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Icon: yellow stamp ring with a rupee sign on ink green; feature graphic on paper with the stamp | Matches the "rupee note print" design | Claude picked, open for Pranit's review (A2) |
+| 2026-12-12 | Privacy policy and delete-account page on the website; privacy link in the app's Profile | Both stores need them | Claude |
+| 2026-12-12 | PRD and design canvas renamed to SplitYaar and exported into docs/ | One name everywhere | Claude |
 | 2026-12-12 | All work commits straight to main: no PRs, no force-push | "Commit to main" | Pranit |
 | 2026-12-12 | Tracker and context files go straight to main, no PR | Pranit's ask | Pranit |
 | 2026-12 | Name SplitYaar (after chukta, then Yaartab) | Search and store fit | Pranit |
@@ -24,19 +27,29 @@ your work, so any surface can pick up from here.
 ## Open questions (waiting on Pranit)
 - [ ] Create the Firebase project and paste FIREBASE_SERVICE_ACCOUNT and ADMIN_UIDS in Vercel?
 - [ ] Add the splityaar.pranitpatil.com CNAME at Namecheap?
-- [ ] Make the repo public, as the README says open source?
+- [ ] Make the repo public, as the README says open source? (Store listing says open source too; remove those lines if it stays private.)
+- [ ] Which support email goes on the stores, privacy policy and delete-account page? (T3)
+- [ ] Do the icon and feature graphic work for you? (A2)
 
 ## Links
 | What | Where | Copy in repo |
 |---|---|---|
-| PRD (old name) | https://claude.ai/artifact/8hCbB3CWzxjQRXWnyifqAr | todo: docs/prd/PRD.md |
-| Design canvas (says Yaartab) | https://claude.ai/artifact/FmsXezxvrLuMhcuwKdFLNv | todo: docs/design/ |
-| Name & SEO plan | https://claude.ai/artifact/Le8EKFw5mMmXetiwCgLcHk | todo: docs/research/naming.md |
+| PRD | https://claude.ai/artifact/8hCbB3CWzxjQRXWnyifqAr | docs/prd/PRD.md |
+| Design canvas | https://claude.ai/artifact/FmsXezxvrLuMhcuwKdFLNv | docs/design/ (canvas files, tokens; PNG screens todo, D2) |
+| Name & SEO plan | https://claude.ai/artifact/Le8EKFw5mMmXetiwCgLcHk | docs/research/naming.md |
+| App ideas (where the splitter came from) | https://claude.ai/artifact/CTW7bhSaQuRQuyZoycdvPC | docs/research/idea.md |
+| Store docs | | docs/store/ |
+| Privacy policy / account deletion (live once W2 CNAME exists) | https://splityaar.pranitpatil.com/privacy, /delete-account | web/public/ |
 | App-building workflow | https://claude.ai/artifact/77nVLoNdUxq8yLAcNHbw15 | docs/WORKFLOW.md |
 | Website (Vercel) | https://splityaar-jade.vercel.app | web/ |
 | Firebase / Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 ~14:10 IST · splityaar channel (app-builder thread)
+- Did: renamed PRD and design canvas to SplitYaar and exported both, plus idea, audience, naming and stack notes, into docs/. Wrote docs/store/ (listing EN/HI/MR + App Store, privacy policy, data safety, release checklist). Added /privacy and /delete-account pages and a favicon to the website, and a privacy link in Profile. Made the icon (written into Android and iOS icon sets) and the Play feature graphic.
+- Changed: TRACKER P1, D1 done; T1, A2 review; new rows D2, T3, B6, B7, Q3, N3.
+- Left open: Firebase (B2, B3), CNAME (W2), repo public (W3), support email (T3). The Profile change was not compiled (no Flutter in the cloud), see Q3.
+- Next: Pranit's gates; Mac runs Q1/Q3; cloud can do B6 (bundle fonts) now.
 ### 2026-12-12 13:20 IST · marathi-calendar channel (workflow thread)
 - Did: added TRACKER.md, CONTEXT.md, CLAUDE.md and docs/WORKFLOW.md from the repo and the splityaar channel.
 - Left open: Firebase setup, Vercel secrets, CNAME, repo visibility; PRD and design still carry old names.

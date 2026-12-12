@@ -18,16 +18,16 @@ this file first and updates it in the same commit as the work.
 A row marked **GATE** needs Pranit's explicit yes before the owner acts.
 
 ## Items
-State below was filled in on 2026-12-12 from the repo and the splityaar channel.
+State below was filled in on 2026-12-12 from the repo and the splityaar channel, and updated the same day by the app-builder thread.
 
 | ID | Stage | Item | Owner | Status | Blocker | Next action | Output |
 |---|---|---|---|---|---|---|---|
-| R1 | 1 Idea | Market and competitor research (Splitwise limits, UPI rules) | cloud | done | | Copy into docs/research/ | splityaar channel |
-| A1 | 2 Audience | Audience research and validation kit | cloud | done | | Copy into docs/research/ | splityaar channel |
+| R1 | 1 Idea | Market and competitor research (Splitwise limits, UPI rules) | cloud | done | | | docs/research/idea.md, docs/prd/PRD.md |
+| A1 | 2 Audience | Audience research and validation kit | cloud | done | | | docs/research/audience.md (validation kit is in docs/prd/PRD.md; skipped by Pranit's choice) |
 | N1 | 3 Name | Name: chukta -> Yaartab -> SplitYaar | pranit | done | | | CONTEXT.md |
-| N2 | 3 Name | Name & SEO plan | cloud | done | | | https://claude.ai/artifact/Le8EKFw5mMmXetiwCgLcHk |
-| P1 | 4 PRD | PRD | cloud | review | Still uses an old name | Rename to SplitYaar and copy into docs/prd/PRD.md | https://claude.ai/artifact/8hCbB3CWzxjQRXWnyifqAr |
-| D1 | 5 Design | Design, 19 screens | cloud | review | Still says Yaartab | Rename to SplitYaar; export to docs/design/ | https://claude.ai/artifact/FmsXezxvrLuMhcuwKdFLNv |
+| N2 | 3 Name | Name & SEO plan | cloud | done | | | https://claude.ai/artifact/Le8EKFw5mMmXetiwCgLcHk -> docs/research/naming.md |
+| P1 | 4 PRD | PRD | cloud | done | | Re-export to docs/prd/PRD.md whenever the doc changes | https://claude.ai/artifact/8hCbB3CWzxjQRXWnyifqAr -> docs/prd/PRD.md |
+| D1 | 5 Design | Design, 19 screens | cloud | done | | Re-export to docs/design/canvas/ whenever the canvas changes | https://claude.ai/artifact/FmsXezxvrLuMhcuwKdFLNv -> docs/design/ |
 | B1 | 8 Build | MVP: Flutter app, Firestore rules, web join page, push via Vercel function, admin | cloud | done | | | app/, firebase/, web/ |
 | B2 | 8 Build | Firebase project, `flutterfire configure`, deploy rules, enable Google/Apple/Anonymous sign-in **GATE** | pranit | todo | Needs Pranit's Google account (or chrome with him present) | Follow README steps 1-2 | |
 | B3 | 8 Build | Vercel env vars FIREBASE_SERVICE_ACCOUNT, ADMIN_UIDS **GATE** | pranit | todo | Secrets are Pranit's | Paste in Vercel project settings | |
@@ -35,13 +35,20 @@ State below was filled in on 2026-12-12 from the repo and the splityaar channel.
 | B5 | 8 Build | Later: card payments, Splitwise import, receipt photos (needs Blaze), scan, insights, widget | cloud | todo | After launch | | |
 | Q1 | 9 Device QA | Run on a real Android phone and iPhone | mac | todo | Needs B2 (Firebase config) | `flutter run` from app/ | |
 | Q2 | 9 Device QA | Signed AAB / IPA | mac | todo | Needs Q1 | | |
-| T1 | 7 Store docs | Store listing, privacy policy, data safety answers | cloud | todo | | Write docs/store/*; privacy page on the website | docs/store/ |
-| T2 | 6 Assets | Store screenshots and feature graphic | mac | todo | Needs Q1 | | assets/ |
+| T1 | 7 Store docs | Store listing, privacy policy, data safety answers, release checklist | cloud | review | Pranit's read; support email (T3); "open source" lines depend on W3 | Pranit reads docs/store/*; Hindi/Marathi copy needs a native read | docs/store/, web/public/privacy.html, web/public/delete-account.html |
+| T2 | 6 Assets | Store screenshots (EN/HI/MR, plan in docs/store/listing.md) | mac | todo | Needs Q1 | Capture on device after Q1 | |
 | W1 | 10 Domain & web | Website + join page on Vercel | cloud | done | | | splityaar-jade.vercel.app (web/) |
 | W2 | 10 Domain & web | CNAME splityaar.pranitpatil.com at Namecheap **GATE** | pranit | todo | DNS is Pranit's | Add CNAME to Vercel | |
 | W3 | 10 Domain & web | Make repo public (README calls it open source) **GATE** | pranit | todo | GitHub refused the switch from Claude | Pranit changes visibility in GitHub settings if he wants | |
 | L1 | 11 Publish | Play internal / closed test, TestFlight | pranit | todo | Needs Q2 | | |
 | L2 | 11 Publish | Production review **GATE** | pranit | todo | | | |
 | M1 | 12 Post-launch | Reviews, ASO, crash fixes | cloud | todo | | | |
+| D2 | 5 Design | Screens as PNG in docs/design/screens/ | cloud | todo | No browser to render the canvas in the cloud | Export from the canvas, or screenshot on Mac with `open docs/design/canvas/Main.dc.html` | |
+| A2 | 6 Assets | App icon (SVG + store sizes, written into Android and iOS icon sets) and Play feature graphic | cloud | review | Pranit's look | Pranit checks assets/icon/icon-512.png and assets/feature-graphic/feature-graphic.png | assets/ |
+| T3 | 7 Store docs | Support email for stores, privacy policy and delete-account page **GATE** | pranit | todo | Pranit's choice; his personal email is not published by Claude | Tell Claude the address, or replace `[SUPPORT EMAIL]` in docs/store/* and "[support email coming soon]" in web/public/*.html | |
+| B6 | 8 Build | Bundle fonts and stop google_fonts fetching at runtime (privacy, offline first run) | cloud | todo | | Add font files under app/assets/fonts, set `GoogleFonts.config.allowRuntimeFetching = false`; then remove the Google Fonts line from the privacy policy | app/ |
+| B7 | 8 Build | Move Firebase to Blaze with a budget alert before ~1k daily users **GATE** | pranit | todo | Needs a card | When Firestore reads near 50k/day (docs/decisions/0001-stack.md) | |
+| Q3 | 9 Device QA | Analyze and test the privacy-policy link added to Profile (2026-12-12, not compiled in the cloud) | mac | todo | No Flutter in the cloud | `cd app && flutter analyze && flutter test`, tap Profile -> Privacy policy | app/lib/screens/profile_screen.dart |
+| N3 | 3 Name | Official trademark search for "SplitYaar" on IP India (only QuickCompany was checked) | pranit | todo | | Search class 9 and 36 on the IP India public search | |
 
 Add rows as work appears; never delete a row, mark it `done` or `dropped` with a reason.

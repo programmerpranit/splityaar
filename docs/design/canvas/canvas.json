@@ -1,0 +1,242 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 Welcome and UPI ID",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "GroupsEmpty.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 No groups yet",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Groups.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 Groups",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Group.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 Group balances",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "AddExpense.dc.html": {
+      "x": 0,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "5 Add expense",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "SettleUp.dc.html": {
+      "x": 470,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "6 Settle up over UPI",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Confirm.dc.html": {
+      "x": 940,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "7 Payee confirms",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Activity.dc.html": {
+      "x": 1410,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "8 Activity",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Profile.dc.html": {
+      "x": 1880,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "9 You and open source",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Join.dc.html": {
+      "x": 0,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "10 Join from the invite link, no app",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Expense.dc.html": {
+      "x": 470,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "11 Expense detail, edit, delete, bill photo",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Settings.dc.html": {
+      "x": 940,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "12 Group settings",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Simplify.dc.html": {
+      "x": 1410,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "13 Simplify debts",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Export.dc.html": {
+      "x": 1880,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "14 Export to CSV",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Currency.dc.html": {
+      "x": 0,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "15 Trip abroad, other currency",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "UpiEdit.dc.html": {
+      "x": 470,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "16 Error: wrong UPI ID",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "NoUpi.dc.html": {
+      "x": 940,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "17 Error: payee has no UPI ID",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Offline.dc.html": {
+      "x": 1410,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "18 Error: no internet",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Unconfirmed.dc.html": {
+      "x": 1880,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "19 Payee never confirms",
+      "is_interactive": true,
+      "radius": 36
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-11T06:49:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Start, groups and balances",
+      "kind": "title1",
+      "maxW": 1800,
+      "w": 240
+    },
+    "t2": {
+      "x": 0,
+      "y": 964,
+      "text": "Add, settle up, confirm, activity, about",
+      "kind": "title1",
+      "maxW": 2270,
+      "w": 240
+    },
+    "t3": {
+      "x": 0,
+      "y": 2228,
+      "text": "Joining, expense detail, settings, simplify, export",
+      "kind": "title1",
+      "maxW": 2270,
+      "w": 240
+    },
+    "t4": {
+      "x": 0,
+      "y": 3492,
+      "text": "Trips abroad and when things go wrong",
+      "kind": "title1",
+      "maxW": 2270,
+      "w": 240
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "GroupsEmpty.dc.html",
+    "Groups.dc.html",
+    "Group.dc.html",
+    "AddExpense.dc.html",
+    "SettleUp.dc.html",
+    "Confirm.dc.html",
+    "Activity.dc.html",
+    "Profile.dc.html",
+    "Join.dc.html",
+    "Expense.dc.html",
+    "Settings.dc.html",
+    "Simplify.dc.html",
+    "Export.dc.html",
+    "Currency.dc.html",
+    "UpiEdit.dc.html",
+    "NoUpi.dc.html",
+    "Offline.dc.html",
+    "Unconfirmed.dc.html"
+  ],
+  "pages": [],
+  "title": "SplitYaar UI design"
+}

@@ -66,3 +66,10 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
 .qrcard { text-align: center; }
 .qr { display: block; margin: 8px auto; width: 240px; height: 240px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; image-rendering: pixelated; }
 .nudge { background: #FFF1C4; font-weight: 700; }
+.doc p, .doc li { font-size: 15px; }
+.doc ul, .doc ol { padding-left: 20px; }
+.doc li { margin: 4px 0; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 2px dashed var(--dash); }
+.doc th { font: 600 11px/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+.doc .card { overflow-x: auto; }

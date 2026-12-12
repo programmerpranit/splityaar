@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expense in another currency</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;padding:44px 20px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a href="AddExpense.dc.html" style="height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#5A6660">Cancel</a>
+<span style="font-size:16px;font-weight:900;letter-spacing:-.02em">Add to Bangkok, Feb 2027</span>
+<span style="width:44px"></span>
+</div>
+<div style="padding:14px 18px 12px;box-shadow:0 5px 0 #10231A;position:relative;overflow:hidden;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="170" viewBox="0 0 350 170" fill="none" stroke="#8A5A3B" stroke-width="0.9" opacity="0.5" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 33 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 52 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 70 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 89 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-45 108 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-54 126 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-33 145 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-42 164 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div class="m" style="font-size:10px;font-weight:600;color:#5A6660;position:relative">Amount</div>
+<div style="position:relative;display:flex;align-items:baseline;gap:6px"><span class="n" style="font-size:34px;color:#5A6660">{{sym}}</span><span class="n" style="font-size:58px;line-height:1.05">{{amount}}</span></div>
+<div style="position:relative;height:36px;border-top:1.5px dashed #10231A;padding-top:6px;box-sizing:border-box;font-size:18px;font-weight:700">Hotel, 2 nights in Krabi</div>
+</div>
+<div class="m" style="font-size:10px;font-weight:600;color:#5A6660;color:#10231A">Paid in</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:-4px" role="group" aria-label="Currency">
+<sc-for list="{{curs}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<sc-if value="{{foreign}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative;overflow:hidden;background:#FFCB2F;border:2px solid #10231A;border-radius:18px;">
+<div style="position:relative;flex:1"><div class="m" style="font-size:10px;font-weight:600">In rupees</div><div class="n" style="font-size:26px">{{inrLabel}}</div></div>
+<label style="position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span class="m" style="font-size:10px;font-weight:600">{{rateLabel}}</span><input aria-label="Exchange rate" value="{{rate}}" style="width:78px;height:36px;border-radius:10px;border:2px solid #10231A;background:#FFFFFF;text-align:center;font-size:16px;font-weight:800;color:#10231A;outline:none"></label>
+</div>
+<div style="font-size:13px;line-height:1.4;color:#5A6660;margin-top:-4px">We fill in that day's rate. Change it to what your card or forex card actually charged.</div>
+</sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 14px;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;border-radius:14px;font-size:14px"><span>Split equally between 4</span><span class="n" style="font-size:16px">{{each}}</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10231A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span style="font-size:13px;line-height:1.4">Balances stay in rupees, so settling up over UPI back home stays simple.</span></div>
+<a href="Groups.dc.html" class="press" style="height:56px;border-radius:16px;background:#FFCB2F;color:#10231A;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto">{{saveLabel}}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { c: 'THB' }; }
+  renderVals() {
+    const c = this.state.c;
+    const table = { INR: ['₹', 20160, 1], THB: ['฿', 8400, 2.4], USD: ['$', 240, 84], EUR: ['€', 220, 91.6], AED: ['AED', 880, 22.9], SGD: ['S$', 320, 63] };
+    const [sym, amt, rate] = table[c];
+    const inr = Math.round(amt * rate);
+    const chip = (on) => 'height:44px;border-radius:12px;font-size:14px;font-weight:600;border:2px solid #10231A;background:' + (on ? '#10231A' : '#FFFFFF') + ';color:' + (on ? '#FFCB2F' : '#10231A');
+    const curs = Object.keys(table).map((k) => ({ label: k === 'AED' ? 'AED' : k + ' ' + table[k][0], style: chip(c === k), pick: () => this.setState({ c: k }) }));
+    const r = '₹' + inr.toLocaleString('en-IN');
+    return { curs, sym, amount: amt.toLocaleString('en-IN'), rate: rate.toFixed(2), inrLabel: r, saveLabel: 'Save ' + r, rateLabel: '₹ per 1 ' + c,
+      each: '₹' + Math.round(inr / 4).toLocaleString('en-IN') + ' each', foreign: c !== 'INR' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;padding:44px 20px 20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:4px"><a href="Group.dc.html" aria-label="Back to Flat 4B" style="width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 5l-7 7 7 7"/></svg></a><div style="flex:1;font-size:18px;font-weight:900;letter-spacing:-.03em">Group settings</div></div>
+<label for="gn" class="m" style="font-size:10px;font-weight:600">Group name</label>
+<input id="gn" value="Flat 4B, Baner" style="height:48px;margin-top:-6px;border-radius:14px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:16px;font-weight:700;padding:0 14px;outline:none">
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px dashed #DEDCD3;"><div style="width:30px;height:30px;border-radius:50%;background:#FFCB2F;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none">A</div><div style="flex:1;font-size:15px;font-weight:700">Aditi<span style="font-size:12px;font-weight:500;color:#5A6660"> · you, admin</span></div></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px dashed #DEDCD3;"><div style="width:30px;height:30px;border-radius:50%;background:#C9D86B;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none">R</div><div style="flex:1;font-size:15px;font-weight:700">Rohan<span style="font-size:12px;font-weight:500;color:#5A6660"> · gets paid ₹0</span></div><button onClick="{{rmRohan}}" aria-label="Remove Rohan" style="width:34px;height:34px;border-radius:50%;border:2px solid #10231A;background:#FFFFFF;color:#10231A;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px dashed #DEDCD3;"><div style="width:30px;height:30px;border-radius:50%;background:#7ED3E6;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none">K</div><div style="flex:1;font-size:15px;font-weight:700">Kabir<span style="font-size:12px;font-weight:500;color:#5A6660"> · owes ₹13,850</span></div><button onClick="{{rmKabir}}" aria-label="Remove Kabir" style="width:34px;height:34px;border-radius:50%;border:2px solid #10231A;background:#FFFFFF;color:#10231A;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px dashed #DEDCD3;"><div style="width:30px;height:30px;border-radius:50%;background:#F6B39C;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none">S</div><div style="flex:1;font-size:15px;font-weight:700">Sneha<span style="font-size:12px;font-weight:500;color:#5A6660"> · on the web</span></div><button onClick="{{rmSneha}}" aria-label="Remove Sneha" style="width:34px;height:34px;border-radius:50%;border:2px solid #10231A;background:#FFFFFF;color:#10231A;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<sc-if value="{{warn}}" hint-placeholder-val="{{false}}"><div style="margin:8px 0;padding:10px 12px;border-radius:12px;background:#FBE3DC;border:1.5px solid #C2381F;font-size:13px;line-height:1.4"><b>{{warnText}}</b> Settle up first, or the balance is split among everyone left. <button onClick="{{dismiss}}" style="border:0;background:transparent;padding:0;font-size:13px;font-weight:800;color:#10231A;text-decoration:underline">Keep them</button></div></sc-if>
+<a href="Join.dc.html" style="display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:800"><span style="width:30px;height:30px;border-radius:50%;border:2px dashed #10231A;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5v14M5 12h14"/></svg></span>Add someone with the invite link</a>
+</div>
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1.5px dashed #DEDCD3;"><div style="flex:1"><div style="font-size:15px;font-weight:700">Simplify debts</div><a href="Simplify.dc.html" style="font-size:12px;color:#5A6660;border-bottom:1px solid #5A6660">Fewer payments, same totals. How it works</a></div><button onClick="{{toggle}}" role="switch" aria-checked="{{simp}}" aria-label="Simplify debts" style="{{track}}"><span style="{{knob}}"></span></button></div>
+<a href="Currency.dc.html" style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px dashed #DEDCD3;font-size:15px;font-weight:700"><span style="flex:1">Group currency</span><span style="color:#5A6660;font-weight:600">₹ INR</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M9 5l7 7-7 7"/></svg></a>
+<a href="Export.dc.html" style="display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:700"><span style="flex:1">Export to a spreadsheet</span><span style="color:#5A6660;font-weight:600">CSV</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px dashed #DEDCD3;"><button onClick="{{archive}}" style="flex:1;text-align:left;border:0;background:transparent;padding:0;color:#10231A;font-size:15px;font-weight:700">{{archiveLabel}}</button><span style="font-size:12px;color:#5A6660">history is kept</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:48px;"><button onClick="{{leave}}" style="flex:1;text-align:left;border:0;background:transparent;padding:0;color:#C2381F;font-size:15px;font-weight:800">Leave group</button></div>
+<sc-if value="{{leaveNote}}" hint-placeholder-val="{{false}}"><div style="margin:0 0 10px;font-size:13px;line-height:1.4;color:#C2381F">You can leave once you're all square. Right now you get back ₹41,150 here.</div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { simp: true, warn: null, leave: false, archived: false }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      simp: s.simp ? 'true' : 'false',
+      track: 'width:54px;height:32px;border-radius:999px;border:2px solid #10231A;padding:2px;box-sizing:border-box;display:flex;flex:none;justify-content:' + (s.simp ? 'flex-end' : 'flex-start') + ';background:' + (s.simp ? '#0A7A4A' : '#DEDCD3'),
+      knob: 'width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:2px solid #10231A;box-sizing:border-box;display:block',
+      toggle: () => this.setState({ simp: !s.simp }),
+      warn: !!s.warn, warnText: (s.warn || '') + ' still has a balance here.',
+      rmKabir: () => this.setState({ warn: 'Kabir' }), rmSneha: () => this.setState({ warn: 'Sneha' }), rmRohan: () => this.setState({ warn: 'Rohan' }),
+      dismiss: () => this.setState({ warn: null }),
+      leave: () => this.setState({ leave: !s.leave }), leaveNote: s.leave,
+      archive: () => this.setState({ archived: !s.archived }), archiveLabel: s.archived ? 'Archived. Tap to bring it back' : 'Archive group'
+    };
+  }
+}
+</script>
+</body>
+</html>

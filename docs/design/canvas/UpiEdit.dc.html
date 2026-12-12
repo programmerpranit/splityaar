@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit your UPI ID</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;padding:44px 20px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:4px"><a href="Profile.dc.html" aria-label="Back to You" style="width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 5l-7 7 7 7"/></svg></a><div style="flex:1;font-size:18px;font-weight:900;letter-spacing:-.03em">Your UPI ID</div></div>
+<h1 style="margin:4px 0 0;font-size:30px;line-height:1;font-weight:900;letter-spacing:-.045em">Where friends pay you</h1>
+<label for="vpa" class="m" style="font-size:10px;font-weight:600;margin-top:6px">UPI ID</label>
+<input id="vpa" value="{{val}}" aria-invalid="{{invalid}}" aria-describedby="vpa-msg" style="{{inputStyle}}">
+<sc-if value="{{bad}}" hint-placeholder-val="{{true}}">
+<div id="vpa-msg" style="display:flex;gap:8px;align-items:flex-start;color:#C2381F;font-size:14px;font-weight:700;margin-top:-2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2381F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A UPI ID has no spaces. It looks like name@bank.</span></div>
+<button onClick="{{fix}}" style="align-self:flex-start;height:40px;padding:0 14px;border-radius:999px;border:2px solid #10231A;background:#FFCB2F;color:#10231A;font-size:14px;font-weight:700">Use aditi.s@okhdfcbank</button>
+</sc-if>
+<sc-if value="{{good}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;gap:8px;align-items:center;color:#0A7A4A;font-size:14px;font-weight:800;margin-top:-2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12l5 5 9-10"/></svg>Looks right</div>
+</sc-if>
+<div style="margin-top:8px;padding:14px 16px;position:relative;overflow:hidden;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="160" viewBox="0 0 350 160" fill="none" stroke="#10231A" stroke-width="0.9" opacity="0.07" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 34 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 54 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 74 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 94 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-45 114 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-54 134 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-33 154 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div style="position:relative;font-size:15px;font-weight:800">Not sure what yours is?</div>
+<div style="position:relative;font-size:14px;line-height:1.45;color:#5A6660;margin-top:6px">Open your UPI app and look under your profile, or on your QR code. It often ends in @okhdfcbank, @ybl, @paytm or @axl.</div>
+<div style="position:relative;font-size:14px;line-height:1.45;color:#5A6660;margin-top:8px">To check it, ask a friend to paste it into their UPI app. It shows your name before they pay.</div>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<a href="Profile.dc.html" style="{{saveStyle}}">Save</a>
+<a href="Profile.dc.html" style="height:42px;font-size:15px;font-weight:700;color:#5A6660;display:flex;align-items:center;justify-content:center">Remove my UPI ID</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ok: false }; }
+  renderVals() {
+    const ok = this.state.ok;
+    return {
+      val: ok ? 'aditi.s@okhdfcbank' : 'aditi.s@okhdfc bank', bad: !ok, good: ok, invalid: ok ? 'false' : 'true',
+      inputStyle: 'height:58px;margin-top:-6px;border-radius:16px;border:2px solid ' + (ok ? '#10231A' : '#C2381F') + ';background:#FFFFFF;color:#10231A;font-size:18px;font-weight:600;padding:0 16px;outline:none;box-shadow:0 4px 0 ' + (ok ? '#FFCB2F' : '#F3B9AC'),
+      fix: () => this.setState({ ok: true }),
+      saveStyle: 'height:56px;border-radius:16px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #10231A;' + (ok ? 'background:#FFCB2F;color:#10231A;box-shadow:0 4px 0 #10231A' : 'background:#DEDCD3;color:#5A6660;pointer-events:none;border-color:#B9B6AA')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <!-- SplitYaar Play feature graphic, 1024 x 500. Text is live; render with the fonts in
+       docs/design/tokens.md installed (Schibsted Grotesk, IBM Plex Mono). -->
+  <rect width="1024" height="500" fill="#F4F3EE"/>
+  <g fill="none" stroke="#FFCB2F" stroke-opacity="0.45" stroke-width="2">
+    <circle cx="1180" cy="-120" r="60"/><circle cx="1180" cy="-120" r="82"/><circle cx="1180" cy="-120" r="104"/><circle cx="1180" cy="-120" r="126"/><circle cx="1180" cy="-120" r="148"/><circle cx="1180" cy="-120" r="170"/><circle cx="1180" cy="-120" r="192"/><circle cx="1180" cy="-120" r="214"/><circle cx="1180" cy="-120" r="236"/><circle cx="1180" cy="-120" r="258"/><circle cx="1180" cy="-120" r="280"/><circle cx="1180" cy="-120" r="302"/><circle cx="1180" cy="-120" r="324"/><circle cx="1180" cy="-120" r="346"/><circle cx="1180" cy="-120" r="368"/><circle cx="1180" cy="-120" r="390"/><circle cx="1180" cy="-120" r="412"/><circle cx="1180" cy="-120" r="434"/><circle cx="1180" cy="-120" r="456"/><circle cx="1180" cy="-120" r="478"/><circle cx="1180" cy="-120" r="500"/><circle cx="1180" cy="-120" r="522"/><circle cx="1180" cy="-120" r="544"/><circle cx="1180" cy="-120" r="566"/><circle cx="1180" cy="-120" r="588"/><circle cx="1180" cy="-120" r="610"/><circle cx="1180" cy="-120" r="632"/><circle cx="1180" cy="-120" r="654"/><circle cx="1180" cy="-120" r="676"/><circle cx="1180" cy="-120" r="698"/><circle cx="1180" cy="-120" r="720"/><circle cx="1180" cy="-120" r="742"/><circle cx="1180" cy="-120" r="764"/><circle cx="1180" cy="-120" r="786"/><circle cx="1180" cy="-120" r="808"/><circle cx="1180" cy="-120" r="830"/><circle cx="1180" cy="-120" r="852"/><circle cx="1180" cy="-120" r="874"/><circle cx="1180" cy="-120" r="896"/><circle cx="1180" cy="-120" r="918"/><circle cx="1180" cy="-120" r="940"/><circle cx="1180" cy="-120" r="962"/><circle cx="1180" cy="-120" r="984"/><circle cx="1180" cy="-120" r="1006"/><circle cx="1180" cy="-120" r="1028"/><circle cx="1180" cy="-120" r="1050"/><circle cx="1180" cy="-120" r="1072"/><circle cx="1180" cy="-120" r="1094"/>
+  </g>
+  <rect x="0" y="486" width="1024" height="14" fill="#10231A"/>
+  <text x="64" y="112" font-family="IBM Plex Mono" font-weight="600" font-size="20" letter-spacing="3" fill="#5A6660">NO. SY-0001 · FREE FOR EVERYONE</text>
+  <text x="58" y="232" font-family="Schibsted Grotesk" font-weight="900" font-size="128" letter-spacing="-4" fill="#10231A">SplitYaar</text>
+  <text x="64" y="300" font-family="Schibsted Grotesk" font-weight="800" font-size="38" fill="#10231A">Split with anyone.</text>
+  <text x="64" y="346" font-family="Schibsted Grotesk" font-weight="800" font-size="38" fill="#10231A">Settle with any UPI app.</text>
+  <text x="64" y="408" font-family="Schibsted Grotesk" font-weight="500" font-size="24" fill="#5A6660">No daily limits · No ads in groups</text>
+  <g transform="translate(820 250) rotate(-12)">
+    <circle r="150" fill="#10231A"/>
+    <circle r="128" fill="none" stroke="#FFCB2F" stroke-width="14"/>
+    <circle r="104" fill="none" stroke="#FFCB2F" stroke-width="6"/>
+    <g transform="scale(0.42) translate(-512 -512)"><path fill="#FFCB2F" transform="translate(512 512) scale(0.4448 -0.4448) translate(-225.0 -316.0)" d="M0 396V480H218Q213 500 203.5 513.0Q194 526 183 538H0V642H450V538H321Q329 528 337.0 515.5Q345 503 351 480H450V396H364Q364 365 350.5 338.5Q337 312 314.5 292.0Q292 272 262.5 260.0Q233 248 201 246L368 75L260 -10L110 174Q93 194 78.0 210.5Q63 227 51 241Q37 256 25 270L60 349Q74 344 86.5 341.5Q99 339 117 339Q165 339 190.5 356.0Q216 373 221 396Z"/></g>
+  </g>
+  <g transform="translate(820 250) rotate(-12)">
+    <text x="0" y="196" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="18" letter-spacing="4" fill="#C2381F">SETTLED · PAID</text>
+  </g>
+</svg>

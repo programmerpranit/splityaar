@@ -229,6 +229,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             onPressed: () => launchUrl(Uri.parse(sourceCodeUrl),
                 mode: LaunchMode.externalApplication),
           ),
+          TextButton.icon(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+            label: Text(s.t('privacyPolicy')),
+            onPressed: () => launchUrl(Uri.parse(privacyUrl),
+                mode: LaunchMode.externalApplication),
+          ),
           const SizedBox(height: 16),
           PressButton(
             label: s.t('signOut'),

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simplify debts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;padding:44px 20px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:4px"><a href="Group.dc.html" aria-label="Back" style="width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 5l-7 7 7 7"/></svg></a><div style="flex:1;font-size:18px;font-weight:900;letter-spacing:-.03em">Simplify debts</div></div>
+<h1 style="margin:0;font-size:30px;line-height:1;font-weight:900;letter-spacing:-.045em">Fewer payments, same money</h1>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;border-radius:16px;padding:4px" role="group" aria-label="Show payments">
+<button onClick="{{showRaw}}" style="{{rawTab}}">As spent</button>
+<button onClick="{{showSimple}}" style="{{simpleTab}}">Simplified</button>
+</div>
+<div style="padding:12px 16px;box-shadow:0 5px 0 #10231A;position:relative;overflow:hidden;background:#FBE1ED;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="100" viewBox="0 0 350 100" fill="none" stroke="#E0428F" stroke-width="0.9" opacity="0.45" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 34 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 54 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 74 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 94 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div class="m" style="font-size:10px;font-weight:600;color:#5A6660;position:relative;color:#10231A">Example: Goa, Jan 2027 · 6 people</div>
+<div style="position:relative;display:flex;align-items:baseline;gap:10px;margin-top:4px"><span class="n" style="font-size:46px;line-height:1">{{count}}</span><span style="font-size:16px;font-weight:800">payments</span><span style="margin-left:auto;font-size:13px;font-weight:700">{{moving}}</span></div>
+</div>
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div style="{{r.row}}">
+<div style="{{r.fromDot}}">{{r.fi}}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10231A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div style="{{r.toDot}}">{{r.ti}}</div>
+<span style="flex:1;font-size:14px;font-weight:700">{{r.label}}</span><span class="n" style="font-size:15px">{{r.amt}}</span>
+</div>
+</sc-for>
+</div>
+<div style="font-size:13px;line-height:1.4;color:#5A6660">Everyone ends up with exactly the same balance. You can turn this off in group settings.</div>
+<a href="Group.dc.html" class="press" style="height:56px;border-radius:16px;background:#FFCB2F;color:#10231A;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto">Got it</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { simple: true }; }
+  renderVals() {
+    const simple = this.state.simple;
+    const col = { You: '#FFCB2F', Rohan: '#C9D86B', Kabir: '#7ED3E6', Meera: '#F2A7C9', Dev: '#B8E0A8', Sneha: '#F6B39C' };
+    const raw = [['You', 'Rohan', 1400], ['You', 'Kabir', 780], ['Kabir', 'Rohan', 780], ['Meera', 'Rohan', 1200], ['Meera', 'Sneha', 600], ['Sneha', 'Rohan', 600], ['Dev', 'Kabir', 950]];
+    const simp = [['You', 'Rohan', 2180], ['Meera', 'Rohan', 1800], ['Dev', 'Kabir', 950]];
+    const list = simple ? simp : raw;
+    const dot = (n) => 'width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:2px solid #10231A;background:' + col[n] + ';font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none';
+    const tab = (on) => 'height:42px;border:0;border-radius:12px;font-size:15px;font-weight:800;background:' + (on ? '#10231A' : 'transparent') + ';color:' + (on ? '#FFCB2F' : '#5A6660');
+    const rows = list.map(([f, t, a], i) => ({ fi: f[0], ti: t[0], label: f + ' pays ' + t, amt: '₹' + a.toLocaleString('en-IN'), fromDot: dot(f), toDot: dot(t),
+      row: 'display:flex;align-items:center;gap:8px;height:42px' + (i < list.length - 1 ? ';border-bottom:1.5px dashed #DEDCD3' : '') }));
+    const total = list.reduce((x, r) => x + r[2], 0);
+    return { rows, count: String(list.length), moving: '₹' + total.toLocaleString('en-IN') + ' changing hands', rawTab: tab(!simple), simpleTab: tab(simple),
+      showRaw: () => this.setState({ simple: false }), showSimple: () => this.setState({ simple: true }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:52px 20px 12px;min-height:0">
+<h1 style="margin:0 2px;font-size:30px;font-weight:900;letter-spacing:-.045em">Activity</h1>
+<div style="display:flex;gap:8px" role="group" aria-label="Filter">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+</div>
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:2px 14px">
+<div class="m" style="font-size:10px;font-weight:600;color:#5A6660;padding:12px 0 4px">Recent</div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+<div style="{{it.row}}">
+<div style="{{it.dot}}">{{it.initial}}</div>
+<div style="flex:1;min-width:0"><div style="font-size:15px;line-height:1.35"><b>{{it.who}}</b> <span>{{it.what}}</span></div><div style="font-size:12px;color:#5A6660;margin-top:2px">{{it.meta}}</div></div>
+<sc-if value="{{it.undo}}" hint-placeholder-val="{{false}}"><button style="height:32px;padding:0 11px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:12px;font-weight:800">Undo</button></sc-if>
+<sc-if value="{{it.see}}" hint-placeholder-val="{{false}}"><a href="Unconfirmed.dc.html" style="height:32px;padding:0 11px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;font-size:12px;font-weight:800;display:flex;align-items:center">See</a></sc-if>
+<sc-if value="{{it.check}}" hint-placeholder-val="{{false}}"><a href="Confirm.dc.html" style="height:32px;padding:0 11px;border-radius:999px;border:2px solid #10231A;background:#FFCB2F;font-size:12px;font-weight:800;display:flex;align-items:center">Check</a></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 24px">
+<div style="position:relative;width:150px;height:92px;border:2px dashed #10231A;border-radius:14px;overflow:hidden;background:#F1E5DB" aria-hidden="true"><svg width="150" height="92" viewBox="0 0 150 92" fill="none" stroke="#8A5A3B" stroke-width="0.9" opacity="0.5" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 32 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 50 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 68 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 86 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg></div>
+<div style="font-size:22px;font-weight:900;letter-spacing:-.03em">Nothing in Bangkok yet</div>
+<div style="font-size:14px;line-height:1.45;color:#5A6660">Every bill, edit and payment in this group shows up here, with who did it.</div>
+</div>
+</sc-if>
+</div>
+<nav style="height:78px;flex:none;background:#FFFFFF;border-top:2px solid #10231A;display:flex;justify-content:space-around;align-items:flex-start;padding-top:9px"><a href="Groups.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-size:12px;font-weight:600;color:#5A6660"><span style="width:52px;height:30px;border-radius:999px;border:2px solid transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M9 15h6"/></svg></span>Groups</a><a href="Activity.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-size:12px;font-weight:800;color:#10231A"><span style="width:52px;height:30px;border-radius:999px;background:#FFCB2F;border:2px solid #10231A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Activity</a><a href="Profile.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-size:12px;font-weight:600;color:#5A6660"><span style="width:52px;height:30px;border-radius:999px;border:2px solid transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>You</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all' }; }
+  renderVals() {
+    const f = this.state.f;
+    const chip = (on) => 'height:40px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:700;border:2px solid #10231A;background:' + (on ? '#10231A' : '#FFFFFF') + ';color:' + (on ? '#FFCB2F' : '#10231A');
+    const filters = [['all', 'All'], ['flat', 'Flat 4B'], ['goa', 'Goa'], ['bkk', 'Bangkok']].map(([id, label]) => ({ label, style: chip(f === id), pick: () => this.setState({ f: id }) }));
+    const dot = (c) => 'width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:2px solid #10231A;background:' + c + ';color:#10231A;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none';
+    const all = [
+      { who: 'Kabir', initial: 'K', c: '#7ED3E6', what: 'says he paid you ₹13,850 by UPI', meta: 'Flat 4B · 2:14 pm · waiting for you', check: true },
+      { who: 'Rohan', initial: 'R', c: '#C9D86B', what: "hasn't confirmed the ₹2,180 you paid him", meta: 'Goa · you marked it paid on Dec 8', see: true },
+      { who: 'Rohan', initial: 'R', c: '#C9D86B', what: 'changed Groceries from ₹2,200 to ₹2,400', meta: 'Flat 4B · 11:05 am', undo: true },
+      { who: 'Sneha', initial: 'S', c: '#F6B39C', what: 'opened the invite link and saw her balance', meta: 'Flat 4B · 10:40 am · on the web, no app' },
+      { who: 'Rent', initial: '₹', c: '#FFCB2F', what: '₹48,000 added itself for December', meta: 'Flat 4B · 9:00 am · repeats on the 1st' },
+      { who: 'You', initial: 'A', c: '#FFCB2F', what: 'marked Hostel food runs all square', meta: 'Hostel food runs · 8:12 am' }
+    ].filter((x) => f === 'all' || (f === 'flat' && x.meta.indexOf('Flat 4B') === 0) || (f === 'goa' && x.meta.indexOf('Goa') === 0));
+    const items = all.map((x, i) => ({ ...x, dot: dot(x.c), undo: !!x.undo, check: !!x.check, see: !!x.see,
+      row: 'display:flex;gap:12px;align-items:flex-start;padding:11px 0' + (i < all.length - 1 ? ';border-bottom:1.5px dashed #DEDCD3' : '') }));
+    return { filters, items, hasItems: items.length > 0, empty: items.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expense detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;position:relative;padding:44px 20px 24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:4px"><a href="Group.dc.html" aria-label="Back to Flat 4B" style="width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 5l-7 7 7 7"/></svg></a><div style="flex:1;font-size:18px;font-weight:900;letter-spacing:-.03em">Expense</div><button onClick="{{toggleEdit}}" style="height:40px;padding:0 16px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:14px;font-weight:800">{{editLabel}}</button></div>
+<div style="padding:14px 18px;box-shadow:0 5px 0 #10231A;position:relative;overflow:hidden;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="170" viewBox="0 0 350 170" fill="none" stroke="#7ED3E6" stroke-width="0.9" opacity="0.7" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 33 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 52 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 70 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 89 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-45 108 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-54 126 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-33 145 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-42 164 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div style="position:relative;display:flex;justify-content:space-between"><div class="m" style="font-size:10px;font-weight:600;color:#5A6660;color:#10231A">Flat 4B · Dec 9</div><div class="m" style="font-size:10px;font-weight:600;color:#5A6660;color:#10231A">No. 4B-1209</div></div>
+<input aria-label="What was it for" value="Groceries, DMart" style="{{titleStyle}}">
+<div style="position:relative;display:flex;align-items:baseline;gap:2px"><span class="n" style="font-size:30px;color:#5A6660">₹</span><input aria-label="Amount" class="n" value="2,400" style="{{amtStyle}}"></div>
+<div style="position:relative;display:flex;align-items:center;gap:8px;font-size:14px"><div style="width:24px;height:24px;border-radius:50%;background:#C9D86B;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none">R</div>Paid by <b>Rohan</b></div>
+</div>
+<div style="display:flex;gap:12px">
+<a href="#" aria-label="Open bill photo" style="position:relative;width:112px;height:150px;flex:none;transform:rotate(-3deg)">
+<div style="position:absolute;inset:0;background:#FFFEF8;border:1.5px solid #10231A;padding:10px 9px;box-sizing:border-box;font-family:'IBM Plex Mono',monospace;font-size:7.5px;line-height:1.55;color:#10231A;box-shadow:3px 4px 0 rgba(16,35,26,.18)">
+<div style="text-align:center;font-weight:600;font-size:9px">DMART · BANER</div><div style="text-align:center;color:#5A6660">09/12/26 10:41</div>
+<div style="border-top:1px dashed #10231A;margin:4px 0"></div>
+<div style="display:flex;justify-content:space-between"><span>ATTA 10KG</span><span>520</span></div><div style="display:flex;justify-content:space-between"><span>RICE 5KG</span><span>480</span></div><div style="display:flex;justify-content:space-between"><span>DAL ×3</span><span>465</span></div><div style="display:flex;justify-content:space-between"><span>MILK ETC</span><span>935</span></div>
+<div style="border-top:1px dashed #10231A;margin:4px 0"></div>
+<div style="display:flex;justify-content:space-between;font-weight:600;font-size:9px"><span>TOTAL</span><span>2,400.00</span></div>
+</div>
+<span class="m" style="position:absolute;left:6px;bottom:-24px;font-size:9px;font-weight:600;display:flex;align-items:center;gap:4px;transform:rotate(3deg)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10231A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>{{photoLabel}}</span>
+</a>
+<div style="flex:1;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:2px 12px">
+<div style="display:flex;justify-content:space-between;align-items:center;height:34px;border-bottom:1.5px dashed #DEDCD3;"><span style="font-size:13px;font-weight:800">Split equally</span><sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><a href="AddExpense.dc.html" style="font-size:12px;font-weight:800;border-bottom:1.5px solid #10231A">Change</a></sc-if></div>
+<div style="display:flex;justify-content:space-between;align-items:center;height:28px;font-size:14px"><span>You</span><span class="n" style="font-size:15px">₹600</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;height:28px;font-size:14px"><span>Rohan</span><span class="n" style="font-size:15px">₹600</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;height:28px;font-size:14px"><span>Kabir</span><span class="n" style="font-size:15px">₹600</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;height:28px;font-size:14px"><span>Sneha</span><span class="n" style="font-size:15px">₹600</span></div>
+</div>
+</div>
+<div style="margin-top:14px"><div class="m" style="font-size:10px;font-weight:600;color:#5A6660;">History</div></div>
+<div style="display:flex;flex-direction:column;margin-top:-8px">
+<div style="display:flex;gap:10px;align-items:center;height:48px;border-bottom:1.5px dashed #DEDCD3;"><div style="width:28px;height:28px;border-radius:50%;background:#C9D86B;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none">R</div><div style="flex:1;font-size:14px;line-height:1.3"><b>Rohan</b> changed it from ₹2,200 to ₹2,400<div style="font-size:12px;color:#5A6660">Dec 9, 11:05 am</div></div></div>
+<div style="display:flex;gap:10px;align-items:center;height:48px"><div style="width:28px;height:28px;border-radius:50%;background:#C9D86B;border:2px solid #10231A;box-sizing:border-box;color:#10231A;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none">R</div><div style="flex:1;font-size:14px;line-height:1.3"><b>Rohan</b> added it with the bill photo<div style="font-size:12px;color:#5A6660">Dec 9, 10:52 am</div></div></div>
+</div>
+<div style="margin-top:auto">
+<sc-if value="{{viewing}}" hint-placeholder-val="{{true}}"><button onClick="{{askDelete}}" style="width:100%;height:52px;border-radius:16px;border:2px solid #C2381F;background:#FFFFFF;color:#C2381F;font-size:16px;font-weight:800">Delete expense</button></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><button onClick="{{toggleEdit}}" class="press" style="width:100%;height:56px;border-radius:16px;background:#FFCB2F;color:#10231A;font-size:17px;font-weight:800">Save changes</button></sc-if>
+</div>
+<sc-if value="{{deleting}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:rgba(16,35,26,.5);display:flex;align-items:flex-end">
+<div role="dialog" aria-label="Delete this expense" style="width:100%;background:#F4F3EE;border-top:2px solid #10231A;border-radius:24px 24px 0 0;padding:22px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:24px;font-weight:900;letter-spacing:-.04em">Delete Groceries, DMart?</div>
+<div style="font-size:14px;line-height:1.45;color:#5A6660">Everyone's balance goes back to how it was before. It stays in Activity, and anyone in the group can undo it for 30 days.</div>
+<a href="Group.dc.html" style="margin-top:6px;height:54px;border-radius:16px;border:2px solid #10231A;background:#C2381F;color:#FFFFFF;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #10231A">Delete ₹2,400 expense</a>
+<button onClick="{{cancel}}" style="height:42px;border:0;background:transparent;color:#10231A;font-size:15px;font-weight:700">Keep it</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'view' }; }
+  renderVals() {
+    const m = this.state.mode;
+    const ed = m === 'edit';
+    const line = ed ? 'border:0;border-bottom:3px solid #FFCB2F;background:rgba(255,203,47,.12);' : 'border:0;background:transparent;';
+    return {
+      editing: ed, viewing: m === 'view', deleting: m === 'delete',
+      editLabel: ed ? 'Cancel' : 'Edit',
+      photoLabel: ed ? 'Replace photo' : 'Bill photo',
+      titleStyle: 'position:relative;display:block;width:100%;box-sizing:border-box;margin-top:8px;height:34px;padding:0 4px;' + line + 'font-family:inherit;font-size:20px;font-weight:800;color:#10231A;outline:none',
+      amtStyle: 'width:100%;height:60px;padding:0 4px;' + line + 'font-family:inherit;font-size:54px;color:#10231A;outline:none',
+      toggleEdit: () => this.setState({ mode: ed ? 'view' : 'edit' }),
+      askDelete: () => this.setState({ mode: 'delete' }), cancel: () => this.setState({ mode: 'view' })
+    };
+  }
+}
+</script>
+</body>
+</html>

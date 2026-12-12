@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column">
+<div role="status" style="flex:none;background:#10231A;color:#F4F3EE;padding:46px 20px 12px;display:flex;gap:10px;align-items:flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFCB2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 017 0M5 13a10 10 0 0114 0M2 9.5a15 15 0 0120 0"/><circle cx="12" cy="20" r="1"/></svg>
+<div style="font-size:14px;line-height:1.4"><b style="color:#FFCB2F">You're offline.</b> You can keep adding expenses. They're saved on this phone and sync when you're back.</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:12px 20px 0">
+<div style="display:flex;align-items:center;gap:4px"><a href="Groups.dc.html" aria-label="Back to groups" style="width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 5l-7 7 7 7"/></svg></a><div style="flex:1;font-size:18px;font-weight:900;letter-spacing:-.03em">Flat 4B, Baner</div></div>
+<div style="padding:12px 18px;position:relative;overflow:hidden;background:#DCF2F7;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="110" viewBox="0 0 350 110" fill="none" stroke="#7ED3E6" stroke-width="0.9" opacity="0.8" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 32 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 50 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 68 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 86 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-45 104 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div style="position:relative;display:flex;justify-content:space-between"><div class="m" style="font-size:10px;font-weight:600;color:#5A6660;color:#10231A">You get back</div><div class="m" style="font-size:10px;font-weight:600;color:#5A6660;color:#10231A">As of 10:42 am</div></div>
+<div class="n" style="position:relative;font-size:44px;line-height:1;margin-top:6px">₹41,150</div>
+<div style="position:relative;font-size:13px;margin-top:6px">Plus ₹300 from 2 expenses that haven't synced yet</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><h2 style="margin:0;font-size:18px;font-weight:900;letter-spacing:-.03em">Expenses</h2><span class="m" style="font-size:10px;font-weight:600;color:#C2381F">2 waiting to sync</span></div>
+<div style="background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<div style="display:flex;align-items:center;gap:12px;height:54px;border-bottom:1.5px dashed #DEDCD3;opacity:.85;"><div style="flex:1"><div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px">Chai and samosa<span class="m" style="font-size:9px;font-weight:600;color:#C2381F;border:1.5px solid #C2381F;border-radius:999px;padding:2px 6px">Not synced</span></div><div style="font-size:12px;color:#5A6660">You paid · saved on this phone</div></div><div class="n" style="font-size:16px">₹180</div></div>
+<div style="display:flex;align-items:center;gap:12px;height:54px;border-bottom:1.5px dashed #DEDCD3;opacity:.85;"><div style="flex:1"><div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px">Auto to station<span class="m" style="font-size:9px;font-weight:600;color:#C2381F;border:1.5px solid #C2381F;border-radius:999px;padding:2px 6px">Not synced</span></div><div style="font-size:12px;color:#5A6660">You paid · saved on this phone</div></div><div class="n" style="font-size:16px">₹120</div></div>
+<div style="display:flex;align-items:center;gap:12px;height:54px;border-bottom:1.5px dashed #DEDCD3;"><div style="flex:1"><div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px">Groceries, DMart</div><div style="font-size:12px;color:#5A6660">Rohan paid · Dec 9</div></div><div class="n" style="font-size:16px">₹2,400</div></div>
+<div style="display:flex;align-items:center;gap:12px;height:54px;"><div style="flex:1"><div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px">Cook, Sunita tai</div><div style="font-size:12px;color:#5A6660">You paid · Dec 5</div></div><div class="n" style="font-size:16px">₹8,000</div></div>
+</div>
+<div style="padding:12px 14px;border-radius:16px;border:2px dashed #10231A;display:flex;gap:10px;align-items:flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10231A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<div style="font-size:13px;line-height:1.45"><b>Settling up needs internet</b> so the other person gets told. You can still pay in your UPI app now, and tap I've paid once you're back online.</div>
+</div>
+<button onClick="{{retry}}" style="height:52px;border-radius:16px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;margin-bottom:24px">{{retryLabel}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tries: 0 }; }
+  renderVals() {
+    const t = this.state.tries;
+    return { retryLabel: t === 0 ? 'Try to sync now' : 'Still offline. We\'ll keep trying', retry: () => this.setState({ tries: t + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

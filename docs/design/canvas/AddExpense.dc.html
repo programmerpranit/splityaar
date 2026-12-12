@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add expense</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.m{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.n{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.035em}
+.press{border:2px solid #10231A;box-shadow:0 4px 0 #10231A;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 #10231A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EE;color:#10231A;font-family:'Schibsted Grotesk','Mukta',system-ui,sans-serif;overflow:hidden;padding:44px 20px 24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a href="Group.dc.html" style="height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#5A6660">Cancel</a>
+<span style="font-size:16px;font-weight:900;letter-spacing:-.02em">Add to Flat 4B</span>
+<span class="m" style="font-size:10px;font-weight:600;color:#0A7A4A;display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:#0A7A4A"></span>Offline OK</span>
+</div>
+<div style="padding:16px 18px 12px;box-shadow:0 5px 0 #10231A;position:relative;overflow:hidden;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;">
+<svg width="350" height="170" viewBox="0 0 350 170" fill="none" stroke="#7ED3E6" stroke-width="0.9" opacity="0.7" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="M-30 14 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-39 33 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-48 52 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-57 70 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-36 89 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-45 108 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-54 126 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-33 145 q15 -17 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M-42 164 q15 -24 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg>
+<div style="position:relative;display:flex;justify-content:space-between;align-items:center"><label for="amt" class="m" style="font-size:10px;font-weight:600;color:#5A6660">Amount</label><a href="Currency.dc.html" class="m" style="height:26px;padding:0 10px;border-radius:999px;border:1.5px solid #10231A;font-size:10px;font-weight:600;display:flex;align-items:center;gap:4px">INR ₹<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M6 9l6 6 6-6"/></svg></a></div>
+<div style="position:relative;display:flex;align-items:baseline;gap:4px">
+<span class="n" style="font-size:34px;color:#5A6660">₹</span>
+<input id="amt" class="n" value="2,400" inputmode="decimal" style="width:100%;border:0;background:transparent;font-size:62px;color:#10231A;outline:none;padding:0;font-family:'Schibsted Grotesk',sans-serif">
+</div>
+<input id="ttl" aria-label="What was it for" value="Groceries, DMart" style="position:relative;width:100%;box-sizing:border-box;height:40px;border:0;border-top:1.5px dashed #10231A;background:transparent;font-size:18px;font-weight:700;color:#10231A;outline:none;padding:6px 0 0">
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+<button style="height:40px;padding:0 14px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px">Paid by <b>You</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M6 9l6 6 6-6"/></svg></button>
+<button style="height:40px;padding:0 14px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;font-size:14px;font-weight:600">Today, Dec 11</button>
+<button aria-label="Attach bill photo" style="height:40px;width:46px;border-radius:999px;border:2px solid #10231A;background:#FFFFFF;color:#10231A;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#FFFFFF;border:2px solid #10231A;border-radius:16px;padding:4px" role="group" aria-label="Split type">
+<sc-for list="{{modes}}" as="md" hint-placeholder-count="4"><button onClick="{{md.pick}}" style="{{md.style}}">{{md.label}}</button></sc-for>
+</div>
+<div style="font-size:13px;color:#5A6660;margin-top:-4px;min-height:18px">{{hint}}</div>
+<div style="display:flex;flex-direction:column;background:#FFFFFF;border:2px solid #10231A;border-radius:18px;padding:0 14px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="{{r.rowStyle}}">
+<div style="{{r.avatar}}">{{r.initial}}</div>
+<div style="flex:1;font-size:15px;font-weight:700">{{r.name}}</div>
+<span class="m" style="font-size:12px;font-weight:600;color:#5A6660;min-width:40px;text-align:right">{{r.tag}}</span>
+<span class="n" style="font-size:17px;min-width:74px;text-align:right">{{r.amount}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:13px;padding:0 4px"><span style="color:#5A6660">Adds up to ₹2,400</span><span style="color:#0A7A4A;font-weight:800">Balanced</span></div>
+<a href="Group.dc.html" class="press" style="height:56px;border-radius:16px;background:#FFCB2F;color:#10231A;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto">Save ₹2,400</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'eq' }; }
+  renderVals() {
+    const mode = this.state.mode;
+    const seg = (on) => 'height:40px;border:0;border-radius:11px;font-size:14px;font-weight:800;background:' + (on ? '#10231A' : 'transparent') + ';color:' + (on ? '#FFCB2F' : '#5A6660');
+    const modes = [['eq', 'Equally'], ['ex', 'Exact'], ['sh', 'Shares'], ['pc', '%']].map(([id, label]) => ({ label, style: seg(mode === id), pick: () => this.setState({ mode: id }) }));
+    const people = [['You', 'A', '#FFCB2F'], ['Rohan', 'R', '#C9D86B'], ['Kabir', 'K', '#7ED3E6'], ['Sneha', 'S', '#F6B39C']];
+    const data = {
+      eq: { hint: 'Same amount for everyone. Untick anyone who was out.', tags: ['', '', '', ''], amts: [600, 600, 600, 600] },
+      ex: { hint: 'Type what each person owes. We check it adds up.', tags: ['', '', '', ''], amts: [900, 500, 500, 500] },
+      sh: { hint: 'You bought double, so you take 2 shares.', tags: ['×2', '×1', '×1', '×1'], amts: [960, 480, 480, 480] },
+      pc: { hint: 'A percent for each person, adding up to 100.', tags: ['40%', '20%', '20%', '20%'], amts: [960, 480, 480, 480] }
+    }[mode];
+    const rows = people.map(([name, initial, col], i) => ({
+      name, initial, tag: data.tags[i], amount: '₹' + data.amts[i].toLocaleString('en-IN'),
+      avatar: 'width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:2px solid #10231A;background:' + col + ';color:#10231A;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center',
+      rowStyle: 'display:flex;align-items:center;gap:12px;height:52px' + (i < 3 ? ';border-bottom:1.5px dashed #DEDCD3' : '')
+    }));
+    return { modes, rows, hint: data.hint };
+  }
+}
+</script>
+</body>
+</html>
