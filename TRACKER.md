@@ -40,7 +40,7 @@ State below was filled in on 2026-12-12 from the repo and the splityaar channel,
 | W1 | 10 Domain & web | Website + join page on Vercel | cloud | done | | | splityaar-jade.vercel.app (web/) |
 | W2 | 10 Domain & web | CNAME splityaar.pranitpatil.com at Namecheap **GATE** | pranit | todo | DNS is Pranit's | Add CNAME to Vercel | |
 | W3 | 10 Domain & web | Make repo public (README calls it open source) **GATE** | pranit | todo | GitHub refused the switch from Claude | Pranit changes visibility in GitHub settings if he wants | |
-| L1 | 11 Publish | Play internal / closed test, TestFlight | pranit | todo | Play app not created yet; TestFlight needs B8 and an IPA | Create the Play app "SplitYaar: Group Bills by UPI", upload app-release.aab to Internal testing (chrome can fill forms with Pranit present) | |
+| L1 | 11 Publish | Play internal / closed test, TestFlight | pranit | doing | Claude's Chrome upload tool caps files at 10 MB; the AAB is 61.5 MB | 2026-12-12: Play app created ("SplitYaar: Group Bills by UPI", com.pranitpatil.splityaar, en-IN, free; Pranit approved both declarations), internal testing release draft open. Pranit drags app-release.aab into the draft; then Claude finishes release notes, testers and rollout, and adds the Play App Signing SHA to Firebase. TestFlight after B8 | Play Console app 4972414561496561280 |
 | L2 | 11 Publish | Production review **GATE** | pranit | todo | | | |
 | M1 | 12 Post-launch | Reviews, ASO, crash fixes | cloud | todo | | | |
 | D2 | 5 Design | Screens as PNG in docs/design/screens/ | cloud | todo | No browser to render the canvas in the cloud | Export from the canvas, or screenshot on Mac with `open docs/design/canvas/Main.dc.html` | |
