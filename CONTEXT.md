@@ -6,7 +6,7 @@ your work, so any surface can pick up from here.
 ## Snapshot (keep current, overwrite in place)
 - **Name:** SplitYaar (store title: SplitYaar: Group Bills by UPI) · **Package id:** com.pranitpatil.splityaar
 - **One line:** free bill splitter and group expense tracker for India; settle by any UPI app, payee confirms
-- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; Q1 done on Android; Q2 signed AAB waits on Pranit's upload keystore
+- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; signed release AAB built (Q2); next is the Play internal test (L1)
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
 - **Store status:** Play: none · App Store: none
@@ -15,6 +15,7 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Claude created the Android upload keystore (~/keys/splityaar-upload.jks, alias upload, CN=SplitYaar) with a random password kept only in git-ignored app/android/key.properties | Pranit asked Claude to do it himself (exception to rule 8 for this key); generic CN keeps his name out of the public cert | Pranit |
 | 2026-12-12 | Firebase project id `splityaar-app`; Firestore (default) in asia-south1 | Pranit's pick; closest region to users, cannot change later | Pranit |
 | 2026-12-12 | Commit firebase_options.dart and web/public/config.js with real values | Firebase client keys are public identifiers; other machines and Vercel need them. Exception to the "no API keys" rule for client config only | Pranit |
 | 2026-12-12 | Google sign-in support email is Pranit's Gmail for now (visible on Google's consent screen) | Only address available; swap for the T3 support address later | Pranit |
@@ -52,6 +53,10 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (upload keystore, signed AAB)
+- Did: at Pranit's request created the upload keystore and key.properties (password never printed), built the signed AAB (61.5 MB, signer CN=SplitYaar), added upload SHA-1/256 to Firebase and refreshed google-services.json.
+- Changed: TRACKER Q2 doing (AAB done, IPA after B8), L1 next action, new K1 (back up the keystore).
+- Next: Pranit backs up the keystore (K1), creates the Play app and uploads the AAB to Internal testing (L1); then add the Play App Signing SHA to Firebase.
 ### 2026-12-12 · Claude Code on the Mac (deprecation, release signing)
 - Did: GlobalCupertinoLocalizations now comes from package:cupertino_ui; analyze clean, 22 tests pass. Added release signing from app/android/key.properties to build.gradle.kts (falls back to the debug key); `flutter build appbundle --release` builds.
 - Changed: TRACKER Q1 done (Android, Pranit's sign-off; iPhone after B8), Q2 blocked on the upload keystore.
