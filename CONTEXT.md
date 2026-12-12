@@ -6,7 +6,7 @@ your work, so any surface can pick up from here.
 ## Snapshot (keep current, overwrite in place)
 - **Name:** SplitYaar (store title: SplitYaar: Group Bills by UPI) · **Package id:** com.pranitpatil.splityaar
 - **One line:** free bill splitter and group expense tracker for India; settle by any UPI app, payee confirms
-- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); ADMIN_UIDS (B3) and CNAME (W2) left; next is the first device run (Q1)
+- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; next is the first device run (Q1)
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
 - **Store status:** Play: none · App Store: none
@@ -30,7 +30,7 @@ your work, so any surface can pick up from here.
 | 2026-12 | No pay button; UPI QR or copy ID, payee confirms | NPCI rules since 2024 | Pranit |
 
 ## Open questions (waiting on Pranit)
-- [ ] Delete the local service account key file, and add ADMIN_UIDS after your first sign-in (B3)?
+- [ ] Delete the local service account key file?
 - [ ] Finish Sign in with Apple in Xcode and the Apple key (B8)?
 - [ ] Add the splityaar.pranitpatil.com CNAME at Namecheap?
 - [ ] Make the repo public, as the README says open source? (Store listing says open source too; remove those lines if it stays private.)
@@ -56,8 +56,9 @@ your work, so any surface can pick up from here.
 - Did: created Firebase project splityaar-app, Firestore in asia-south1 (a first deploy auto-made an empty nam5 database; deleted and recreated), deployed rules and indexes, ran flutterfire for Android/iOS/web, added debug SHA-1/256, turned on Google/Apple/Anonymous in the console via Chrome, added authorized domains, filled web/public/config.js, added the iOS reversed client id URL scheme, linked Vercel at the repo root, generated the Admin SDK key.
 - Changed: TRACKER B2 done, B3 doing, Q1 unblocked, new B8 (Apple finishing).
 - Then: Pranit moved the key to his home folder; FIREBASE_SERVICE_ACCOUNT set in Production, redeployed, /api/notify answers 401 not 503.
-- Left open: ADMIN_UIDS after first sign-in; Apple Xcode setup and key (B8); release SHAs at Q2.
-- Next: Mac runs Q3 then Q1 on Android; Pranit signs in once, then ADMIN_UIDS.
+- Then: ADMIN_UIDS set to Pranit's uid (checked it exists, Google sign-in), redeployed; B3 done.
+- Left open: Apple Xcode setup and key (B8); release SHAs at Q2.
+- Next: Mac runs Q3 then Q1 on Android; Pranit checks /admin works for him.
 ### 2026-12-12 · Claude Code on the Mac (status check)
 - Did: status check only. Repo clean and up to date with origin/main.
 - Found: Flutter 3.44.2 is installed on the Mac; app/lib/firebase_options.dart is still the placeholder that throws, so B2 is not done yet.
