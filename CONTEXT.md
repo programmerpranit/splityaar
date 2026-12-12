@@ -9,12 +9,14 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), no testers yet · App Store: none
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating and production review left · App Store: none
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Play forms: Sign-in details = no restricted access (guest mode opens everything); Financial features = none; Advertising ID = no; data safety marks nothing shared, email and device IDs optional | Matches docs/store/data-safety.md and the merged release manifest (no AD_ID permission) | Claude, under Pranit's "do it" |
+| 2026-12-12 | Skip the closed test and go straight to production after internal testing | Pranit says his Play developer account predates the 12-testers/14-days rule | Pranit |
 | 2026-12-12 | Claude created the Android upload keystore (~/keys/splityaar-upload.jks, alias upload, CN=SplitYaar) with a random password kept only in git-ignored app/android/key.properties | Pranit asked Claude to do it himself (exception to rule 8 for this key); generic CN keeps his name out of the public cert | Pranit |
 | 2026-12-12 | Firebase project id `splityaar-app`; Firestore (default) in asia-south1 | Pranit's pick; closest region to users, cannot change later | Pranit |
 | 2026-12-12 | Commit firebase_options.dart and web/public/config.js with real values | Firebase client keys are public identifiers; other machines and Vercel need them. Exception to the "no API keys" rule for client config only | Pranit |
@@ -53,6 +55,11 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (Play forms and listing)
+- Did: added the Android tester list to Internal testing; filled App content (privacy policy, ads, sign-in details, target audience 18+, government, financial features, health, advertising ID, data safety); created the en-IN default store listing (text, icon, feature graphic, 3 emulator screenshots, saved as draft); set store category Finance and published contact email and website. Fixed InkCard tint contrast (023ad64).
+- Changed: TRACKER L1, L2 doing, T2 doing; screenshots committed in assets/screenshots/android-en/.
+- Left open: content rating questionnaire (agrees to IARC terms), AI-asset label on the listing, production release (rebuild as 1.0.0+2 for the InkCard fix?), send for review. Gboard and the voice IME are disabled on the emulator; re-enable when Pranit is done.
+- Next: Pranit's answers on those three, then the production release.
 ### 2026-12-12 · Claude Code on the Mac (Play app, internal release)
 - Did: created the Play app via Chrome (Pranit approved the Developer Program Policies and US export declarations); Pranit dragged the AAB in (Claude's Chrome upload caps at 10 MB); published 1 (1.0.0) to Internal testing; added the Play App Signing SHA-1/256 to Firebase; filled assetlinks.json with the Play signing and upload SHA-256.
 - Changed: TRACKER L1 doing, Q2 updated.
