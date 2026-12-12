@@ -62,13 +62,14 @@ class DefaultFirebaseOptions {
     projectId: 'splityaar-app',
     storageBucket: 'splityaar-app.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDQcX2ignwkZxa1jcopr38mcqrDPetloaE',
     appId: '1:327928703720:ios:dadb5f52f3a820383f775d',
     messagingSenderId: '327928703720',
     projectId: 'splityaar-app',
     storageBucket: 'splityaar-app.firebasestorage.app',
+    androidClientId: '327928703720-5a8u19pr5g3c079cc0cjkratvj2ira12.apps.googleusercontent.com',
+    iosClientId: '327928703720-gha7he8d95l5uc6p25vh7pbdi7gslke6.apps.googleusercontent.com',
     iosBundleId: 'com.pranitpatil.splityaar',
   );
 }
