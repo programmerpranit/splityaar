@@ -1,12 +1,11 @@
-// Firebase web settings for the join page. These values are not secret
-// (every Firebase web app ships them), but they're left blank here so the
-// repo doesn't point at anyone's project. Copy them from Firebase console >
-// Project settings > Your apps > Web app.
+// Firebase web settings for the join page (project splityaar-app). These
+// values are not secret: every Firebase web app ships them. For your own
+// project, copy them from Firebase console > Project settings > Your apps > Web app.
 window.SPLITYAAR_FIREBASE = {
-  apiKey: 'REPLACE_ME',
-  authDomain: 'REPLACE_ME.firebaseapp.com',
-  projectId: 'REPLACE_ME',
-  appId: 'REPLACE_ME',
+  apiKey: 'AIzaSyC5ayHPPynFt0ymhWQ4KXf-XUv6160R9fo',
+  authDomain: 'splityaar-app.firebaseapp.com',
+  projectId: 'splityaar-app',
+  appId: '1:327928703720:web:735ea59c41a5c7d73f775d',
 };
 // Store links, once the apps are listed.
 window.SPLITYAAR_ANDROID_URL = '';
