@@ -9,7 +9,7 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production release 1.0.0+2 draft waiting for the AAB upload and review · App Store: none
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production release 2 (1.0.0), India, ready; waiting for Pranit to send for review · App Store: none
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
@@ -59,6 +59,10 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (production release, fastlane)
+- Did: content rating (Everyone), AI label on icon and feature graphic, built AAB 1.0.0+2; Pranit uploaded it; added release notes and India; release preview clean, saved to Publishing overview. Set up fastlane (Android lanes internal/production/promote/metadata/validate; iOS beta).
+- Changed: TRACKER L2 review, new F1/F2 (service account, ASC key).
+- Left open: Pranit sends for review; F1 to make fastlane uploads work; Gboard re-enable on the emulator.
 ### 2026-12-12 · Claude Code on the Mac (Play forms and listing)
 - Did: added the Android tester list to Internal testing; filled App content (privacy policy, ads, sign-in details, target audience 18+, government, financial features, health, advertising ID, data safety); created the en-IN default store listing (text, icon, feature graphic, 3 emulator screenshots, saved as draft); set store category Finance and published contact email and website. Fixed InkCard tint contrast (023ad64).
 - Changed: TRACKER L1, L2 doing, T2 doing; screenshots committed in assets/screenshots/android-en/.
