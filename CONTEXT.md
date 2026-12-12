@@ -9,7 +9,7 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production release 2 (1.0.0), India, ready; waiting for Pranit to send for review · App Store: none
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production release 2 (1.0.0), India, ready; waiting for Pranit to send for review · App Store: TestFlight 1.0.0 (1) to the Internal group
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
@@ -60,6 +60,10 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (iOS setup, TestFlight)
+- Did: registered App ID via ASC API (Push, Sign in with Apple, Associated Domains); Xcode team WWC9B7QNNY + entitlements; AASA team id; Podfile 15.0; ASC app record 6846479580; Apple key XB979J9QPY (APNs + SIWA); Firebase Apple provider code flow via Identity Toolkit API; `fastlane ios beta` uploaded 1.0.0 (1); Internal TestFlight group with the iOS tester.
+- Fixed: d729771 had captured fastlane's temporary manual signing; restored in 98a5afd. Lesson: don't `git add -A` while a fastlane iOS lane runs.
+- Left open (Pranit): upload the APNs key in Firebase Cloud Messaging (console-only, Claude won't enter keys in web forms); back up the .p8; send the Play production release for review.
 ### 2026-12-12 ~17:20 IST · splityaar channel (app-builder thread)
 - Seen in Pranit's screenshot: admin is live at splityaar.pranitpatil.com/admin with Firebase working (6 users, 4 groups, 10 expenses), so B2, B3 and W2 are marked done.
 - Did: fixed Find a user / Find a group rows in web/public/assets/admin.css (input fills the row, Find button at its own width, stacks under 420px).
