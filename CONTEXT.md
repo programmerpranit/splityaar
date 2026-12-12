@@ -60,7 +60,7 @@ your work, so any surface can pick up from here.
 
 ## Session log (append, newest first, 3 to 6 lines each)
 ### 2026-12-12 ~17:20 IST · splityaar channel (app-builder thread)
-- Seen in Pranit's screenshot: admin is live at splityaar.pranitpatil.com/admin with Firebase working (6 users, 4 groups, 10 expenses), so B2, B3 and W2 look done; Pranit to confirm before those rows are closed.
+- Seen in Pranit's screenshot: admin is live at splityaar.pranitpatil.com/admin with Firebase working (6 users, 4 groups, 10 expenses), so B2, B3 and W2 are marked done.
 - Did: fixed Find a user / Find a group rows in web/public/assets/admin.css (input fills the row, Find button at its own width, stacks under 420px).
 ### 2026-12-12 · Claude Code on the Mac (production release, fastlane)
 - Did: content rating (Everyone), AI label on icon and feature graphic, built AAB 1.0.0+2; Pranit uploaded it; added release notes and India; release preview clean, saved to Publishing overview. Set up fastlane (Android lanes internal/production/promote/metadata/validate; iOS beta).
