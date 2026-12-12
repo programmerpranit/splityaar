@@ -55,7 +55,7 @@ your work, so any surface can pick up from here.
 ### 2026-12-12 · Claude Code on the Mac (Q3, Q1 Android)
 - Did: upgraded the Mac's Flutter to 3.50.3 (Pranit's yes; the SDK's own pubspec.lock change was stashed in ~/development/flutter). Q3: analyze 0 errors, 22 tests pass, privacy link opens. Ran the app on the Android emulator; guest sign-in works against splityaar-app.
 - Changed: TRACKER Q3 done, Q1 doing. Committed Flutter-made files: Podfile, xcconfig Pods includes, minSdk = flutter.minSdkVersion, pubspec.lock without google_fonts.
-- Left open: Google sign-in on device (Pranit's account), real phone, iPhone (B8), W2 CNAME (privacy page 404s on the custom domain until then).
+- Left open: Google sign-in on device (Pranit's account), real phone, iPhone (B8), W2 CNAME (the custom domain does not resolve yet, so the privacy link shows a browser error).
 ### 2026-12-12 · Claude Code on the Mac (B2, B3)
 - Did: created Firebase project splityaar-app, Firestore in asia-south1 (a first deploy auto-made an empty nam5 database; deleted and recreated), deployed rules and indexes, ran flutterfire for Android/iOS/web, added debug SHA-1/256, turned on Google/Apple/Anonymous in the console via Chrome, added authorized domains, filled web/public/config.js, added the iOS reversed client id URL scheme, linked Vercel at the repo root, generated the Admin SDK key.
 - Changed: TRACKER B2 done, B3 doing, Q1 unblocked, new B8 (Apple finishing).
