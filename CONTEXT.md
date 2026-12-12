@@ -6,7 +6,7 @@ your work, so any surface can pick up from here.
 ## Snapshot (keep current, overwrite in place)
 - **Name:** SplitYaar (store title: SplitYaar: Group Bills by UPI) · **Package id:** com.pranitpatil.splityaar
 - **One line:** free bill splitter and group expense tracker for India; settle by any UPI app, payee confirms
-- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; app runs on the Android emulator with guest sign-in (Q1 in progress)
+- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; Q1 done on Android; Q2 signed AAB waits on Pranit's upload keystore
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
 - **Store status:** Play: none · App Store: none
@@ -52,6 +52,11 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (deprecation, release signing)
+- Did: GlobalCupertinoLocalizations now comes from package:cupertino_ui; analyze clean, 22 tests pass. Added release signing from app/android/key.properties to build.gradle.kts (falls back to the debug key); `flutter build appbundle --release` builds.
+- Changed: TRACKER Q1 done (Android, Pranit's sign-off; iPhone after B8), Q2 blocked on the upload keystore.
+- Keystore (Pranit runs, keeps it out of the repo, backs it up): `keytool -genkeypair -v -keystore ~/keys/splityaar-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`, then app/android/key.properties with storeFile, storePassword, keyAlias=upload, keyPassword.
+- Next: Mac builds the signed AAB and adds the upload SHA to Firebase; Pranit creates the Play app and an internal test (L1).
 ### 2026-12-12 · Claude Code on the Mac (Q3, Q1 Android)
 - Did: upgraded the Mac's Flutter to 3.50.3 (Pranit's yes; the SDK's own pubspec.lock change was stashed in ~/development/flutter). Q3: analyze 0 errors, 22 tests pass, privacy link opens. Ran the app on the Android emulator; guest sign-in works against splityaar-app.
 - Changed: TRACKER Q3 done, Q1 doing. Committed Flutter-made files: Podfile, xcconfig Pods includes, minSdk = flutter.minSdkVersion, pubspec.lock without google_fonts.
