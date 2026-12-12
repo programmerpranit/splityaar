@@ -56,7 +56,7 @@ your work, so any surface can pick up from here.
 ### 2026-12-12 · Claude Code on the Mac (Play app, internal release)
 - Did: created the Play app via Chrome (Pranit approved the Developer Program Policies and US export declarations); Pranit dragged the AAB in (Claude's Chrome upload caps at 10 MB); published 1 (1.0.0) to Internal testing; added the Play App Signing SHA-1/256 to Firebase; filled assetlinks.json with the Play signing and upload SHA-256.
 - Changed: TRACKER L1 doing, Q2 updated.
-- Next: add internal testers; personal account needs a 12-tester, 14-day closed test before production (L2); store listing, content rating and data safety forms in Play Console.
+- Next: add internal testers; check whether Play asks this personal account for a 12-tester, 14-day closed test before production (L2); store listing, content rating and data safety forms in Play Console.
 ### 2026-12-12 · Claude Code on the Mac (upload keystore, signed AAB)
 - Did: at Pranit's request created the upload keystore and key.properties (password never printed), built the signed AAB (61.5 MB, signer CN=SplitYaar), added upload SHA-1/256 to Firebase and refreshed google-services.json.
 - Changed: TRACKER Q2 doing (AAB done, IPA after B8), L1 next action, new K1 (back up the keystore).
