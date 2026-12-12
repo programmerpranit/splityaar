@@ -56,18 +56,17 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
 - [ ] **cloud** A month in: read Play's search terms report and adjust title and keywords; search
       volumes were never measured before launch.
 
-## fastlane (set up 2026-12-12)
+## fastlane (set up 2026-12-12, same pattern as marathi-calendar)
 
-Config lives in `app/android/fastlane` and `app/ios/fastlane`. Install with `brew install fastlane`.
+Install: `brew install fastlane`. Keys stay outside the repo and are shared with marathi-calendar:
+Play service account `~/.android-keys/play-service-account.json`, ASC key in `~/.appstoreconnect/private_keys/`.
+Each `fastlane/.env` (gitignored; copy `.env.example`) points at them.
 
-One-time, Pranit (TRACKER F1):
-1. Google Cloud console, project splityaar-app: create a service account (no roles), add a JSON key, save it as `~/keys/splityaar-play-service-account.json` (never in the repo).
-2. Play Console > Users and permissions > Invite new users: the service account's email, app SplitYaar, permissions "Release apps to testing tracks", "Release to production…", "Manage store presence".
-3. `cd app/android && fastlane android validate` should pass.
+Android (`app/android`): `fastlane android upload [track:internal|alpha|beta|production] [status:draft|completed]`
+picks the next versionCode from Play and uploads; `metadata` pushes store text from `fastlane/metadata/android/en-IN`;
+`validate` checks access. Until the app is published once, only `status:draft` works.
+One-time (TRACKER F1): Play Console > Users and permissions > the play-publisher service account > App permissions > add SplitYaar with release rights.
 
-Android lanes (run in `app/android`): `internal`, `production` (uploads a draft; Send for review stays in Play Console), `promote` (internal to production draft), `metadata` (store text from `fastlane/metadata/android/en-IN`).
-Release notes: `fastlane/metadata/android/en-IN/changelogs/<versionCode>.txt`. Bump `version:` in `app/pubspec.yaml` before each upload.
-
-iOS (`app/ios`, after B8): `fastlane ios beta` builds and uploads to TestFlight. Needs `ASC_KEY_ID`, `ASC_ISSUER_ID` and the .p8 at `~/keys/AuthKey_<id>.p8`, plus `FASTLANE_TEAM_ID`.
+iOS (`app/ios`, after B8): `fastlane ios beta` signs via the ASC API key and uploads to TestFlight.
 
 The store text in `fastlane/metadata` mirrors `docs/store/listing.md`; change both together.

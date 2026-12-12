@@ -1,30 +1,102 @@
-# fastlane for SplitYaar (iOS). Run from app/ios once B8 (signing, team) is done:
-#   fastlane ios beta     build the IPA and upload it to TestFlight
-#
-# Auth uses an App Store Connect API key kept outside the repo:
-#   ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (default ~/keys/AuthKey_<ASC_KEY_ID>.p8)
-# Submitting for App Review stays Pranit's step in App Store Connect.
+# TestFlight uploads. Run from app/ios: `fastlane ios beta`. Same pattern as marathi-calendar.
+# Needs B8 first (DEVELOPMENT_TEAM in the Xcode project, App ID with Sign in with Apple
+# and Associated Domains in the developer portal, App Store Connect app record).
+# Setup (once): docs/store/release-checklist.md, "fastlane".
+require "fileutils"
 
 default_platform(:ios)
 
-platform :ios do
-  private_lane :asc_key do
-    key_id = ENV.fetch("ASC_KEY_ID")
-    app_store_connect_api_key(
-      key_id: key_id,
-      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
-      key_filepath: ENV["ASC_KEY_PATH"] || File.expand_path("~/keys/AuthKey_#{key_id}.p8")
-    )
-  end
+APP_DIR = File.expand_path("../..", __dir__) # app/
+IOS_DIR = File.join(APP_DIR, "ios")
+BUNDLE_ID = "com.pranitpatil.splityaar"
+PROJECT = File.join(IOS_DIR, "Runner.xcodeproj")
+IPA_DIR = File.join(APP_DIR, "build/ios/fastlane")
+# Certificate (.cer/.p12/.certSigningRequest) and profile copies go here, not in the repo.
+SIGNING_DIR = File.expand_path(ENV.fetch("SIGNING_OUTPUT_DIR", "~/.appstoreconnect/certs"))
+SIGNED_TARGETS = { "Runner" => BUNDLE_ID }.freeze
 
-  desc "Build and upload to TestFlight"
+# App Store Connect API key (.p8): ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH.
+def asc_settings
+  %w[ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH].each do |k|
+    UI.user_error!("Set #{k} (see ios/fastlane/.env.example)") if ENV[k].to_s.empty?
+  end
+  path = File.expand_path(ENV["ASC_KEY_PATH"])
+  UI.user_error!("No App Store Connect key at #{path}") unless File.exist?(path)
+  { id: ENV["ASC_KEY_ID"], issuer: ENV["ASC_ISSUER_ID"], path: path }
+end
+
+def team_id
+  pbx = File.read(File.join(PROJECT, "project.pbxproj"))
+  pbx[/DEVELOPMENT_TEAM = (\w+);/, 1] || UI.user_error!("No DEVELOPMENT_TEAM in the Xcode project (TRACKER B8)")
+end
+
+platform :ios do
+  desc "Build a signed IPA with the next build number and upload it to TestFlight"
   lane :beta do
-    api_key = asc_key
-    sh("cd ../.. && flutter build ipa --release")
+    asc = asc_settings
+    api_key = app_store_connect_api_key(key_id: asc[:id], issuer_id: asc[:issuer], key_filepath: asc[:path])
+    team = team_id
+
+    build_number = latest_testflight_build_number(api_key: api_key, app_identifier: BUNDLE_ID, initial_build_number: 0) + 1
+    UI.message("build #{build_number} -> TestFlight")
+
+    # Distribution signing through the API key: fastlane creates (or reuses) the
+    # Apple Distribution certificate in the login keychain and an App Store profile.
+    # The App ID (with its capabilities) must already exist in the developer portal.
+    FileUtils.mkdir_p(SIGNING_DIR, mode: 0o700)
+    get_certificates(api_key: api_key, development: false, output_path: SIGNING_DIR)
+    profiles = SIGNED_TARGETS.values.to_h do |id|
+      get_provisioning_profile(api_key: api_key, app_identifier: id, provisioning_name: "#{id} AppStore",
+                               output_path: SIGNING_DIR)
+      [id, lane_context[SharedValues::SIGH_NAME]]
+    end
+
+    # Writes Generated.xcconfig (version, build number) and runs pod install.
+    # Homebrew's fastlane sets GEM_HOME/GEM_PATH for its own Ruby; CocoaPods then
+    # fails to load its gems, so flutter runs without fastlane's Ruby variables.
+    clean_env = ENV.keys.grep(/\A(GEM_|RUBY|BUNDLE)/).to_h { |k| [k, nil] }
+    UI.command("flutter build ios --release --config-only --build-number=#{build_number}")
+    ok = system(clean_env, "flutter", "build", "ios", "--release", "--config-only",
+                "--build-number=#{build_number}", chdir: APP_DIR)
+    UI.user_error!("flutter build ios --config-only failed") unless ok
+
+    # Automatic signing stays for local work; Release switches to manual signing for
+    # this archive only, and project.pbxproj is restored afterwards, whatever happens.
+    pbxproj = File.join(PROJECT, "project.pbxproj")
+    backup = "#{pbxproj}.fastlane-backup"
+    FileUtils.cp(pbxproj, backup)
+    begin
+      SIGNED_TARGETS.each do |target, id|
+        update_code_signing_settings(
+          path: PROJECT,
+          use_automatic_signing: false,
+          team_id: team,
+          targets: [target],
+          build_configurations: ["Release"],
+          code_sign_identity: "Apple Distribution",
+          profile_name: profiles[id],
+        )
+      end
+
+      build_app(
+        workspace: File.join(IOS_DIR, "Runner.xcworkspace"),
+        scheme: "Runner",
+        configuration: "Release",
+        export_method: "app-store",
+        export_team_id: team,
+        export_options: { signingStyle: "manual", provisioningProfiles: profiles },
+        output_directory: IPA_DIR,
+        output_name: "Runner.ipa",
+      )
+    ensure
+      FileUtils.mv(backup, pbxproj, force: true)
+    end
+
     upload_to_testflight(
       api_key: api_key,
-      ipa: Dir[File.expand_path("../../build/ios/ipa/*.ipa", __dir__)].first,
-      skip_waiting_for_build_processing: true
+      app_identifier: BUNDLE_ID,
+      ipa: File.join(IPA_DIR, "Runner.ipa"),
+      skip_waiting_for_build_processing: true,
     )
   end
 end

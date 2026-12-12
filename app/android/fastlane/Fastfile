@@ -1,74 +1,78 @@
-# fastlane for SplitYaar (Android). Run from app/android:
-#   fastlane android internal     build the AAB and upload it to Internal testing
-#   fastlane android production   build the AAB and upload it to Production as a draft
-#   fastlane android promote      copy the latest Internal build to Production as a draft
-#   fastlane android metadata     push the store text in fastlane/metadata to Play
-#   fastlane android validate     check the service-account key works (no changes)
-#
-# Production uploads stay drafts: sending for review is Pranit's step in Play Console.
-# Release notes come from metadata/android/<locale>/changelogs/<versionCode>.txt.
-
+# Play Store uploads. Run from app/android. Same pattern as marathi-calendar.
+#   fastlane android upload                                  # next versionCode -> internal, draft
+#   fastlane android upload track:production                 # production draft (send for review in Play Console)
+#   fastlane android upload track:production status:completed  # once the app is published
+#   fastlane android metadata                                # store text from fastlane/metadata
+#   fastlane android validate                                # check the service-account key
+# Setup (once): docs/store/release-checklist.md, "fastlane".
 default_platform(:android)
 
-AAB = File.expand_path("../../build/app/outputs/bundle/release/app-release.aab", __dir__)
+APP_DIR = File.expand_path("../..", __dir__) # app/
+PACKAGE = "com.pranitpatil.splityaar"
+JSON_KEY = File.expand_path(ENV.fetch("PLAY_JSON_KEY", "~/.android-keys/play-service-account.json"))
+AAB = File.join(APP_DIR, "build/app/outputs/bundle/release/app-release.aab")
+PLAY_TRACKS = %w[internal alpha beta production].freeze # alpha = closed, beta = open testing
+
+def assert_key!
+  UI.user_error!("No Play service account key at #{JSON_KEY} (set PLAY_JSON_KEY)") unless File.exist?(JSON_KEY)
+end
 
 platform :android do
-  desc "Build the signed release AAB with Flutter"
-  private_lane :build_aab do
-    sh("cd ../.. && flutter build appbundle --release")
-  end
+  desc "Build a signed AAB with the next versionCode and upload it to a Play track"
+  desc "Options: track:internal|alpha|beta|production (default internal), status:draft|completed (default draft)"
+  lane :upload do |options|
+    track = (options[:track] || "internal").to_s
+    status = (options[:status] || ENV.fetch("PLAY_RELEASE_STATUS", "draft")).to_s
+    UI.user_error!("Unknown track #{track}; use one of #{PLAY_TRACKS.join(', ')}") unless PLAY_TRACKS.include?(track)
+    UI.user_error!("No upload key: app/android/key.properties is missing") unless File.exist?(File.join(APP_DIR, "android/key.properties"))
+    assert_key!
 
-  desc "Check the Play service-account key without changing anything"
-  lane :validate do
-    validate_play_store_json_key
-  end
+    # versionCode must beat every code on every track.
+    codes = PLAY_TRACKS.flat_map do |t|
+      google_play_track_version_codes(track: t, package_name: PACKAGE, json_key: JSON_KEY)
+    rescue StandardError
+      []
+    end
+    build_number = (codes.map(&:to_i).max || 0) + 1
+    UI.message("versionCode #{build_number} -> #{track} (#{status})")
 
-  desc "Build and upload to Internal testing"
-  lane :internal do
-    build_aab
+    Dir.chdir(APP_DIR) do
+      sh("flutter", "build", "appbundle", "--release", "--build-number=#{build_number}")
+    end
+
+    # Until the app is published once, Play accepts only status "draft":
+    # roll it out (or send for review) in Play Console.
+    # Release notes: fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt, if present.
     upload_to_play_store(
-      track: "internal",
+      package_name: PACKAGE,
+      json_key: JSON_KEY,
+      track: track,
+      release_status: status,
       aab: AAB,
       skip_upload_metadata: true,
       skip_upload_images: true,
-      skip_upload_screenshots: true
-    )
-  end
-
-  desc "Build and upload to Production as a draft"
-  lane :production do
-    build_aab
-    upload_to_play_store(
-      track: "production",
-      release_status: "draft",
-      aab: AAB,
-      skip_upload_metadata: true,
-      skip_upload_images: true,
-      skip_upload_screenshots: true
-    )
-  end
-
-  desc "Promote the latest Internal build to Production as a draft"
-  lane :promote do
-    upload_to_play_store(
-      track: "internal",
-      track_promote_to: "production",
-      track_promote_release_status: "draft",
-      skip_upload_changelogs: false,
-      skip_upload_metadata: true,
-      skip_upload_images: true,
-      skip_upload_screenshots: true
+      skip_upload_screenshots: true,
     )
   end
 
   desc "Upload store text (title, descriptions) from fastlane/metadata"
   lane :metadata do
+    assert_key!
     upload_to_play_store(
+      package_name: PACKAGE,
+      json_key: JSON_KEY,
       skip_upload_apk: true,
       skip_upload_aab: true,
       skip_upload_changelogs: true,
       skip_upload_images: true,
-      skip_upload_screenshots: true
+      skip_upload_screenshots: true,
     )
+  end
+
+  desc "Check the Play service-account key can reach this app (no changes)"
+  lane :validate do
+    assert_key!
+    codes = google_play_track_version_codes(track: "internal", package_name: PACKAGE, json_key: JSON_KEY)
+    UI.success("Play API OK; internal versionCodes: #{codes.join(', ')}")
   end
 end
