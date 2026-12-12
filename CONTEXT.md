@@ -15,6 +15,7 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Store listings and screenshots in English only; no hi-IN or mr-IN listings | Pranit: not interested in Hindi and Marathi | Pranit |
 | 2026-12-12 | One Apple key (XB979J9QPY) for APNs and Sign in with Apple; Firebase Apple provider client id = bundle id (iOS only, no web Apple sign-in) | Fewer keys to back up; code flow requires a client id | Claude, Pranit asked Claude to do the iOS setup |
 | 2026-12-12 | fastlane for releases: Android lanes internal/production/promote/metadata; production uploads stay drafts; keys live in ~/keys outside the repo | Pranit asked for fastlane; sending for review stays his | Pranit |
 | 2026-12-12 | Content rating answered with user interaction = yes (shared group notes), limited to invited friends; no block/report features exist | Honest answer avoids rejection for misrepresentation; result still Everyone / All ages | Claude, Pranit approved the IARC terms |
