@@ -26,4 +26,8 @@ EVERYTHING YOU NEED, FREE
 - Export a group to CSV
 - Download your data or delete your account any time
 
+FREE AND OPEN SOURCE
+SplitYaar is free for everyone and the code is public on GitHub, so anyone can check how it works.
+
 Website: https://splityaar.pranitpatil.com
+Source code: https://github.com/programmerpranit/splityaar
