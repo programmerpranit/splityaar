@@ -9,7 +9,7 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production release 2 (1.0.0), India, ready; waiting for Pranit to send for review · App Store: TestFlight 1.0.0 (1) to the Internal group
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production 2 (1.0.0), India, in Google review since 2026-12-12 · App Store: TestFlight 1.0.0 (1) to the Internal group
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
