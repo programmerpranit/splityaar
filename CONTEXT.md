@@ -6,7 +6,7 @@ your work, so any surface can pick up from here.
 ## Snapshot (keep current, overwrite in place)
 - **Name:** SplitYaar (store title: SplitYaar: Group Bills by UPI) · **Package id:** com.pranitpatil.splityaar
 - **One line:** free bill splitter and group expense tracker for India; settle by any UPI app, payee confirms
-- **Stage:** 8 Build done; store docs, icon and feature graphic ready for review; waiting on Firebase setup (see TRACKER.md)
+- **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel service account (B3) and CNAME (W2) in progress; next is the first device run (Q1)
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
 - **Store status:** Play: none · App Store: none
@@ -15,6 +15,10 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Firebase project id `splityaar-app`; Firestore (default) in asia-south1 | Pranit's pick; closest region to users, cannot change later | Pranit |
+| 2026-12-12 | Commit firebase_options.dart and web/public/config.js with real values | Firebase client keys are public identifiers; other machines and Vercel need them. Exception to the "no API keys" rule for client config only | Pranit |
+| 2026-12-12 | Google sign-in support email is Pranit's Gmail for now (visible on Google's consent screen) | Only address available; swap for the T3 support address later | Pranit |
+| 2026-12-12 | Commits on the Mac go unsigned (`git -c commit.gpgsign=false`) until a signing key is set | Signing is on in git config with no key | Pranit |
 | 2026-12-12 | Fonts ship inside the app (google_fonts removed); Google Fonts taken out of the privacy policy | Privacy and offline first launch | Pranit ("Yes, bundle the fonts") |
 | 2026-12-12 | Icon: yellow stamp ring with a rupee sign on ink green; feature graphic on paper with the stamp | Matches the "rupee note print" design | Claude picked, open for Pranit's review (A2) |
 | 2026-12-12 | Privacy policy and delete-account page on the website; privacy link in the app's Profile | Both stores need them | Claude |
@@ -26,7 +30,8 @@ your work, so any surface can pick up from here.
 | 2026-12 | No pay button; UPI QR or copy ID, payee confirms | NPCI rules since 2024 | Pranit |
 
 ## Open questions (waiting on Pranit)
-- [ ] Create the Firebase project and paste FIREBASE_SERVICE_ACCOUNT and ADMIN_UIDS in Vercel?
+- [ ] Run the `vercel env add FIREBASE_SERVICE_ACCOUNT` command in TRACKER B3, delete the key file, and add ADMIN_UIDS after your first sign-in?
+- [ ] Finish Sign in with Apple in Xcode and the Apple key (B8)?
 - [ ] Add the splityaar.pranitpatil.com CNAME at Namecheap?
 - [ ] Make the repo public, as the README says open source? (Store listing says open source too; remove those lines if it stays private.)
 - [ ] Which support email goes on the stores, privacy policy and delete-account page? (T3)
@@ -43,9 +48,15 @@ your work, so any surface can pick up from here.
 | Privacy policy / account deletion (live once W2 CNAME exists) | https://splityaar.pranitpatil.com/privacy, /delete-account | web/public/ |
 | App-building workflow | https://claude.ai/artifact/77nVLoNdUxq8yLAcNHbw15 | docs/WORKFLOW.md |
 | Website (Vercel) | https://splityaar-jade.vercel.app | web/ |
-| Firebase / Play Console / App Store Connect | (Pranit only) | |
+| Firebase console (project splityaar-app) | https://console.firebase.google.com/project/splityaar-app/overview | app/lib/firebase_options.dart, web/public/config.js |
+| Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 · Claude Code on the Mac (B2, B3)
+- Did: created Firebase project splityaar-app, Firestore in asia-south1 (a first deploy auto-made an empty nam5 database; deleted and recreated), deployed rules and indexes, ran flutterfire for Android/iOS/web, added debug SHA-1/256, turned on Google/Apple/Anonymous in the console via Chrome, added authorized domains, filled web/public/config.js, added the iOS reversed client id URL scheme, linked Vercel at the repo root, generated the Admin SDK key.
+- Changed: TRACKER B2 done, B3 doing, Q1 unblocked, new B8 (Apple finishing).
+- Left open: FIREBASE_SERVICE_ACCOUNT not set yet (key is in ~/Downloads, which this terminal can't read); ADMIN_UIDS after first sign-in; Apple Xcode setup and key (B8); release SHAs at Q2.
+- Next: Pranit runs the B3 command; Mac runs Q3 then Q1 on Android.
 ### 2026-12-12 · Claude Code on the Mac (status check)
 - Did: status check only. Repo clean and up to date with origin/main.
 - Found: Flutter 3.44.2 is installed on the Mac; app/lib/firebase_options.dart is still the placeholder that throws, so B2 is not done yet.
