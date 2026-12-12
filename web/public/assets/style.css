@@ -73,3 +73,19 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
 .doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 2px dashed var(--dash); }
 .doc th { font: 600 11px/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
 .doc .card { overflow-x: auto; }
+section { margin-top: 8px; }
+ul.ticks { padding-left: 20px; }
+ul.ticks li { margin: 8px 0; }
+details.faq { border-bottom: 2px dashed var(--dash); padding: 10px 0; }
+details.faq summary { font-weight: 700; cursor: pointer; }
+details.faq p { margin: 8px 0 2px; color: var(--muted); }
+footer p { margin: 6px 0; }
+.tool .toolrow { display: flex; gap: 8px; align-items: center; }
+.tool .toolrow input { flex: 1 1 0; min-width: 0; margin: 4px 0; }
+.tool .toolrow.rent input:nth-child(2) { flex: 0 0 76px; }
+.tool .toolrow.two > * { flex: 1 1 0; }
+.tool .check { display: flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
+.tool .check input { width: auto; margin: 0; }
+.tool .field { display: block; margin: 6px 0; }
+.tool .btn.small { margin: 8px 0; }
+.tool .btn.ghost:not(.small) { margin-top: 14px; }

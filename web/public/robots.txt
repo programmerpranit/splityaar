@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /j/
+Disallow: /join
+
+Sitemap: https://splityaar.pranitpatil.com/sitemap.xml

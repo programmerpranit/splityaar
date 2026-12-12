@@ -44,6 +44,7 @@ your work, so any surface can pick up from here.
 - [ ] Make the repo public, as the README says open source? (Store listing says open source too; remove those lines if it stays private.)
 - [ ] Which support email goes on the stores, privacy policy and delete-account page? (T3)
 - [ ] Do the icon and feature graphic work for you? (A2)
+- [ ] Paste the GitHub About text (S2) and verify Search Console (S3)?
 
 ## Links
 | What | Where | Copy in repo |
@@ -60,6 +61,9 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 ~23:00 IST · splityaar channel (app-builder thread)
+- Did (Pranit: "do some SEO for split yaar. add repo description n all to the github"): home page rewritten for search (FAQ, structured data, link previews), new /trip-expense-calculator, /rent-split-calculator, /splitwise-alternative, robots.txt, sitemap.xml, og.png; README links the tools. Notes in docs/store/seo.md.
+- Left open: GitHub refused About/topics changes, text for Pranit in docs/store/seo.md (S2); Search Console (S3); repo still private, so "open source" claims and topics wait on W3.
 ### 2026-12-12 · Claude Code on the Mac (iOS setup, TestFlight)
 - Did: registered App ID via ASC API (Push, Sign in with Apple, Associated Domains); Xcode team WWC9B7QNNY + entitlements; AASA team id; Podfile 15.0; ASC app record 6846479580; Apple key XB979J9QPY (APNs + SIWA); Firebase Apple provider code flow via Identity Toolkit API; `fastlane ios beta` uploaded 1.0.0 (1); Internal TestFlight group with the iOS tester.
 - Fixed: d729771 had captured fastlane's temporary manual signing; restored in 98a5afd. Lesson: don't `git add -A` while a fastlane iOS lane runs.

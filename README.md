@@ -6,7 +6,7 @@ SplitYaar is a free, open-source **bill splitter and group expense tracker** for
 
 No daily limits. No paywall. No ads in groups. Works in English, हिन्दी and मराठी.
 
-Website: [splityaar.pranitpatil.com](https://splityaar.pranitpatil.com) · Android and iOS app built with Flutter and Firebase.
+Website: [splityaar.pranitpatil.com](https://splityaar.pranitpatil.com) · Free tools: [trip expense calculator](https://splityaar.pranitpatil.com/trip-expense-calculator), [rent split calculator](https://splityaar.pranitpatil.com/rent-split-calculator) · Android and iOS app built with Flutter and Firebase.
 
 ## What's in the MVP
 

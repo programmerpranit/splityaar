@@ -55,7 +55,7 @@ export function simplifyDebts(net) {
   return out;
 }
 
-function proportional(amount, weights) {
+export function proportional(amount, weights) {
   const entries = Object.entries(weights);
   const sum = entries.reduce((a, [, w]) => a + w, 0);
   if (sum === 0) return {};

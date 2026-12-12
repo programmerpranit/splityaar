@@ -54,5 +54,10 @@ State below was filled in on 2026-12-12 from the repo and the splityaar channel,
 | F2 | 11 Publish | fastlane: TestFlight via the shared ASC API key | mac | done | | 2026-12-12: `fastlane ios beta` built, signed (Apple Distribution via API key) and uploaded 1.0.0 (1) to App Store Connect | app/ios/fastlane |
 | K1 | 11 Publish | Back up signing keys to Drive folder "SplitYaar - signing keys" | pranit | done | | 2026-12-12: splityaar-upload.jks, key.properties, AuthKey_XB979J9QPY.p8 uploaded. Shared with marathi-calendar and already in its Drive folder: iOS distribution cert Q378JWFJDA (.cer/.p12, used by fastlane for SplitYaar too), ASC API key 252MC2FFZB, play-service-account.json | https://drive.google.com/drive/folders/1a--GDbEGXghxIuffhpTd9Z_FA8BHL-H6 |
 | N3 | 3 Name | Official trademark search for "SplitYaar" on IP India (only QuickCompany was checked) | pranit | todo | | Search class 9 and 36 on the IP India public search | |
+| S1 | 10 Domain & web | Web SEO: meta and link previews, structured data, FAQ, sitemap, robots, trip and rent calculators, Splitwise alternative page | cloud | done | | | web/public/, docs/store/seo.md |
+| S2 | 10 Domain & web | GitHub About: description, website, topics **GATE** | pranit | todo | GitHub refused settings changes from Claude's session | Paste the text in docs/store/seo.md into the repo's About box | |
+| S3 | 10 Domain & web | Google Search Console: verify pranitpatil.com Domain property (TXT at Namecheap), submit sitemap **GATE** | pranit | todo | DNS is Pranit's | Follow docs/store/seo.md "Left for Pranit" | |
+| S4 | 10 Domain & web | Link SplitYaar from pranitpatil.com (projects, footer, a Notes write-up) | cloud | todo | Needs Pranit's yes (his public portfolio) | Ask, then add in the portfolio repo | |
+| S5 | 10 Domain & web | More SEO pages: electricity bill split, PG/hostel, trip pages, Hindi/Marathi versions | cloud | todo | | Build when Search Console shows impressions | web/public/ |
 
 Add rows as work appears; never delete a row, mark it `done` or `dropped` with a reason.
