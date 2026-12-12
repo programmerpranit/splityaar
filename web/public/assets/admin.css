@@ -2,8 +2,14 @@ body.admin { max-width: 880px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
 .stat { margin: 0; }
 .stat .big { font-size: 34px; }
-.searchrow { display: flex; gap: 8px; }
-.searchrow input { flex: 1; }
+.searchrow { display: flex; gap: 10px; align-items: center; }
+/* The shared .btn and input rules are width: 100%, which let the button eat the row. */
+.searchrow input { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; }
+.searchrow .btn { flex: 0 0 auto; width: auto; margin: 0 0 4px; padding: 12px 28px; }
+@media (max-width: 420px) {
+  .searchrow { flex-direction: column; align-items: stretch; }
+  .searchrow .btn { width: 100%; }
+}
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
 .btn.small { font-size: 13px; padding: 4px 10px; min-height: 0; vertical-align: middle; }
