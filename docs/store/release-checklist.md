@@ -6,10 +6,10 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
 
 ## Before the first build
 
-- [ ] **pranit** Create the Firebase project, add Android and iOS apps, run
+- [x] **pranit** Create the Firebase project, add Android and iOS apps, run
       `cd app && flutterfire configure`, deploy rules with `firebase deploy --only firestore:rules`,
-      fill `web/public/config.js` (B2). Pick region asia-south1 and put it in the privacy policy.
-- [ ] **pranit** Vercel env vars `FIREBASE_SERVICE_ACCOUNT` and `ADMIN_UIDS` (B3).
+      fill `web/public/config.js` (B2, done 2026-12-12 on the Mac: project splityaar-app). Pick region asia-south1 and put it in the privacy policy.
+- [x] **pranit** Vercel env vars `FIREBASE_SERVICE_ACCOUNT` and `ADMIN_UIDS` (B3, done 2026-12-12).
 - [ ] **pranit** Apple: Sign in with Apple key in Firebase so account deletion can revoke it (README).
 - [ ] **cloud** App Check (B4), after B2.
 - [x] **cloud** Bundle the fonts so the app doesn't fetch Google Fonts at runtime (B6, done 2026-12-12; Mac checks it in Q3).
@@ -25,7 +25,7 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
 
 ## Device QA and builds (mac)
 
-- [ ] `cd app && flutter pub get && flutter analyze && flutter test`
+- [x] `cd app && flutter pub get && flutter analyze && flutter test` (2026-12-12, Flutter 3.50.3)
 - [ ] `flutter run` on an Android phone and an iPhone; go through docs/design screens (Q1).
 - [ ] Settle up end to end with two real UPI apps; check the QR amount and payee confirm.
 - [ ] Push: add an expense on one phone, see the notification on the other.
