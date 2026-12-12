@@ -4,7 +4,10 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.pranitpatil.splityaar",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_YOUR_RELEASE_SHA256"]
+      "sha256_cert_fingerprints": [
+        "CB:64:93:57:56:D9:E4:D1:68:07:7D:43:99:D4:17:AA:3D:47:4F:C3:76:48:1D:95:13:28:D2:97:10:01:34:F5",
+        "F1:1B:62:C3:22:C0:DF:BB:15:2D:49:E8:92:01:F3:01:80:AC:36:44:95:EB:38:6F:F1:E8:39:47:96:AE:6B:58"
+      ]
     }
   }
 ]
