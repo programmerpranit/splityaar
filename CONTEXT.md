@@ -15,6 +15,7 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | Fonts ship inside the app (google_fonts removed); Google Fonts taken out of the privacy policy | Privacy and offline first launch | Pranit ("Yes, bundle the fonts") |
 | 2026-12-12 | Icon: yellow stamp ring with a rupee sign on ink green; feature graphic on paper with the stamp | Matches the "rupee note print" design | Claude picked, open for Pranit's review (A2) |
 | 2026-12-12 | Privacy policy and delete-account page on the website; privacy link in the app's Profile | Both stores need them | Claude |
 | 2026-12-12 | PRD and design canvas renamed to SplitYaar and exported into docs/ | One name everywhere | Claude |
@@ -45,6 +46,9 @@ your work, so any surface can pick up from here.
 | Firebase / Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-12 ~14:55 IST · splityaar channel (app-builder thread)
+- Did: bundled Schibsted Grotesk, Mukta and IBM Plex Mono in app/assets/fonts with OFL.txt, removed google_fonts, Mukta now the fallback for Devanagari on English screens, stamp text uses IBM Plex Mono. Removed Google Fonts from the privacy policy; added web/scripts/build-privacy.py to rebuild /privacy from the markdown.
+- Left open: not compiled here; pubspec.lock still lists google_fonts until `flutter pub get` on the Mac (Q3).
 ### 2026-12-12 ~14:10 IST · splityaar channel (app-builder thread)
 - Did: renamed PRD and design canvas to SplitYaar and exported both, plus idea, audience, naming and stack notes, into docs/. Wrote docs/store/ (listing EN/HI/MR + App Store, privacy policy, data safety, release checklist). Added /privacy and /delete-account pages and a favicon to the website, and a privacy link in Profile. Made the icon (written into Android and iOS icon sets) and the Play feature graphic.
 - Changed: TRACKER P1, D1 done; T1, A2 review; new rows D2, T3, B6, B7, Q3, N3.

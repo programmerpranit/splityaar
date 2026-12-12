@@ -1,8 +1,18 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The "rupee note print" look from the SplitYaar design: paper and ink,
 /// ₹200-note yellow for the main action, and a rupee-note tint per group.
+/// Bundled font families (see pubspec.yaml). Nothing is fetched at runtime.
+class Fonts {
+  static const sans = 'SchibstedGrotesk';
+  static const devanagari = 'Mukta';
+  static const mono = 'IBMPlexMono';
+
+  /// Mukta fills in Devanagari (language names, member names) on English
+  /// screens, since Schibsted Grotesk has Latin only.
+  static const fallback = [devanagari];
+}
+
 class Brand {
   static const paper = Color(0xFFF4F3EE);
   static const ink = Color(0xFF10231A);
@@ -47,7 +57,9 @@ const memberColors = [
 ];
 
 TextStyle monoLabel({double size = 10, Color color = Brand.muted}) =>
-    GoogleFonts.ibmPlexMono(
+    TextStyle(
+      fontFamily: Fonts.mono,
+      fontFamilyFallback: Fonts.fallback,
       fontSize: size,
       fontWeight: FontWeight.w600,
       letterSpacing: size * 0.08,
@@ -55,7 +67,9 @@ TextStyle monoLabel({double size = 10, Color color = Brand.muted}) =>
     );
 
 TextStyle bigNumber({double size = 50, Color color = Brand.ink}) =>
-    GoogleFonts.schibstedGrotesk(
+    TextStyle(
+      fontFamily: Fonts.sans,
+      fontFamilyFallback: Fonts.fallback,
       fontSize: size,
       fontWeight: FontWeight.w900,
       letterSpacing: -size * 0.035,
@@ -67,13 +81,17 @@ TextStyle bigNumber({double size = 50, Color color = Brand.ink}) =>
 ThemeData buildTheme(Locale locale) {
   // Mukta covers Devanagari for Hindi and Marathi.
   final devanagari = locale.languageCode == 'hi' || locale.languageCode == 'mr';
-  final base = devanagari
-      ? GoogleFonts.muktaTextTheme()
-      : GoogleFonts.schibstedGroteskTextTheme();
+  final base = ThemeData(
+    useMaterial3: true,
+    fontFamily: devanagari ? Fonts.devanagari : Fonts.sans,
+    fontFamilyFallback: devanagari ? const [Fonts.sans] : Fonts.fallback,
+  ).textTheme;
   final text = base.apply(bodyColor: Brand.ink, displayColor: Brand.ink);
   const border = BorderSide(color: Brand.ink, width: 2);
   return ThemeData(
     useMaterial3: true,
+    fontFamily: devanagari ? Fonts.devanagari : Fonts.sans,
+    fontFamilyFallback: devanagari ? const [Fonts.sans] : Fonts.fallback,
     scaffoldBackgroundColor: Brand.paper,
     colorScheme: ColorScheme.fromSeed(
       seedColor: Brand.yellow,

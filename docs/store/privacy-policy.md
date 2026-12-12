@@ -44,8 +44,6 @@ Guests ("Continue as guest") get an anonymous account with no email.
     Vercel Web Analytics and Speed Insights on the website, which count page views without cookies.
   - Frankfurter (api.frankfurter.dev), a free exchange-rate service, gets the two currency codes and
     your IP address when you add an expense in another currency.
-  - Google Fonts serves the app's fonts, which means Google gets your IP address when the app
-    downloads a font.
   - When you send a reminder by WhatsApp or SMS, your phone opens that app with a message you can
     edit. SplitYaar sends nothing itself.
 - **No one else.** We don't sell or share personal data for advertising.

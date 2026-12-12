@@ -12,7 +12,7 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
 - [ ] **pranit** Vercel env vars `FIREBASE_SERVICE_ACCOUNT` and `ADMIN_UIDS` (B3).
 - [ ] **pranit** Apple: Sign in with Apple key in Firebase so account deletion can revoke it (README).
 - [ ] **cloud** App Check (B4), after B2.
-- [ ] **cloud** Bundle the fonts so the app doesn't fetch Google Fonts at runtime (B6).
+- [x] **cloud** Bundle the fonts so the app doesn't fetch Google Fonts at runtime (B6, done 2026-12-12; Mac checks it in Q3).
 
 ## Web and links
 

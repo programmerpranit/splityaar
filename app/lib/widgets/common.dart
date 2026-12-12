@@ -264,7 +264,7 @@ class _SealPainter extends CustomPainter {
               color: color,
               fontSize: r * 0.2,
               fontWeight: FontWeight.w700,
-              fontFamily: 'monospace'),
+              fontFamily: Fonts.mono),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
