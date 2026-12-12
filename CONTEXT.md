@@ -15,6 +15,7 @@ your work, so any surface can pick up from here.
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-12 | App Store: English only, India only, Free; keywords without competitor names; no open-source lines while the repo is private | Match Play; Apple rejects competitor keywords and dead links (2.3.7) | Claude, Pranit asked Claude to run the App Store work |
 | 2026-12-12 | iOS app is iPhone only (TARGETED_DEVICE_FAMILY 1) and portrait only | No iPad screenshots or iPad review; same as marathi-calendar; can't drop iPad after first release | Claude, Pranit asked Claude to run the App Store work |
 | 2026-12-12 | Store listings and screenshots in English only; no hi-IN or mr-IN listings | Pranit: not interested in Hindi and Marathi | Pranit |
 | 2026-12-12 | One Apple key (XB979J9QPY) for APNs and Sign in with Apple; Firebase Apple provider client id = bundle id (iOS only, no web Apple sign-in) | Fewer keys to back up; code flow requires a client id | Claude, Pranit asked Claude to do the iOS setup |
