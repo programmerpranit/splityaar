@@ -99,7 +99,9 @@ class InkCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: color,
+          // Cards sit on paper. Blend translucent tints onto it so the solid
+          // ink shadow underneath never shows through the card.
+          color: color.a < 1 ? Color.alphaBlend(color, Brand.paper) : color,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: Brand.ink, width: 2),
           boxShadow: shadow
