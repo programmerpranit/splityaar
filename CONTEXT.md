@@ -9,7 +9,7 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production 2 (1.0.0), India, in Google review since 2026-12-12 · App Store: TestFlight 1.0.0 (1) to the Internal group
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production 2 (1.0.0), India, in Google review since 2026-12-12 · App Store: 1.0.0 (2) ready for review, waiting on Pranit's Add for Review
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
@@ -64,6 +64,10 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-13 · Claude Code on the Mac (App Store listing)
+- Did: iPhone-only portrait build 1.0.0 (2) to TestFlight; App Store text, age rating, review info via fastlane `ios metadata` (new lane); App Privacy, price Free, India only in ASC; 3 iOS screenshots from a seeded guest on the iPhone 17 Pro Max simulator (app/tool/store_screenshots.dart); build attached.
+- Learned: Device Hub replaces Simulator.app; it can't take shifted or pasted text from computer use, so seed data in code instead of typing.
+- Left open (Pranit): Add for Review and Submit in App Store Connect.
 ### 2026-12-12 ~23:00 IST · splityaar channel (app-builder thread)
 - Did (Pranit: "do some SEO for split yaar. add repo description n all to the github"): home page rewritten for search (FAQ, structured data, link previews), new /trip-expense-calculator, /rent-split-calculator, /splitwise-alternative, robots.txt, sitemap.xml, og.png; README links the tools. Notes in docs/store/seo.md.
 - Left open: GitHub refused About/topics changes, text for Pranit in docs/store/seo.md (S2); Search Console (S3); repo still private, so "open source" claims and topics wait on W3.

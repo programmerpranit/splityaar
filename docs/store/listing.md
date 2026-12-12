@@ -116,7 +116,7 @@ SplitYaar हे भारतासाठी बनवलेले मोफत 
 
 ## App Store (India storefront)
 
-English only (Pranit, 2026-12-12). The App Store text lives in `app/ios/fastlane/metadata/` and goes up with `fastlane ios metadata`; change both together. iPhone only, so screenshots are 6.9" (1320 x 2868) only.
+English only (Pranit, 2026-12-12). The App Store text lives in `app/ios/fastlane/metadata/` and goes up with `fastlane ios metadata`; change both together. iPhone only, so screenshots are 6.9" (1320 x 2868) only: `assets/screenshots/ios-en/`, captured from `flutter run -t tool/store_screenshots.dart` on the iPhone 17 Pro Max simulator.
 
 | Field | Limit | Value |
 |---|---|---|
