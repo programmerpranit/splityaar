@@ -105,16 +105,27 @@ platform :ios do
     asc = asc_settings
     api_key = app_store_connect_api_key(key_id: asc[:id], issuer_id: asc[:issuer], key_filepath: asc[:path])
     version = File.read(File.join(APP_DIR, "pubspec.yaml"))[/^version:\s*([\d.]+)/, 1]
-    shots = File.join(__dir__, "screenshots")
+    fl = File.join(IOS_DIR, "fastlane")
+    shots = File.join(fl, "screenshots")
+    # App Review contact: names, email and notes from review_information/; the phone
+    # number is personal, so it comes from ASC_REVIEW_PHONE in the gitignored .env.
+    # Without it the review contact is left for the App Store Connect page.
+    review = nil
+    unless ENV["ASC_REVIEW_PHONE"].to_s.empty?
+      ri = File.join(fl, "review_information")
+      review = %w[first_name last_name email_address notes].to_h { |k| [k.to_sym, File.read(File.join(ri, "#{k}.txt")).strip] }
+      review[:phone_number] = ENV["ASC_REVIEW_PHONE"]
+    end
     upload_to_app_store(
+      app_review_information: review,
       api_key: api_key,
       app_identifier: BUNDLE_ID,
       app_version: version,
-      metadata_path: File.join(__dir__, "metadata"),
+      metadata_path: File.join(fl, "metadata"),
       screenshots_path: shots,
       skip_screenshots: Dir.glob(File.join(shots, "**", "*.png")).empty?,
       overwrite_screenshots: true,
-      app_rating_config_path: File.join(__dir__, "app_rating_config.json"),
+      app_rating_config_path: File.join(fl, "app_rating_config.json"),
       skip_binary_upload: true,
       submit_for_review: false,
       run_precheck_before_submit: false,
