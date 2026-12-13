@@ -9,12 +9,13 @@ your work, so any surface can pick up from here.
 - **Stage:** 8 Build done; Firebase project splityaar-app set up (B2); Vercel secrets set (B3); CNAME (W2) left; 1.0.0 published to Play internal testing (L1); next: testers, then a closed test
 - **Stack:** Flutter + Riverpod · Firebase Firestore/Auth (Spark) · web, push and admin on Vercel Hobby · splityaar.pranitpatil.com
 - **Repo:** github.com/programmerpranit/splityaar (private) · default branch `main`
-- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production 2 (1.0.0), India, in Google review since 2026-12-12 · App Store: 1.0.0 (2) in Apple review since 2026-12-13
+- **Store status:** Play: internal testing, 1 (1.0.0), Android tester list added; app content, data safety, listing draft and store settings filled; content rating done; production 2 (1.0.0), India, in Google review since 2026-12-12 · App Store: 1.0.0 answered Apple's 2.1 questions; build 3 with report and block, waiting on Pranit's device recording
 - **Version:** 1.0.0+1
 
 ## Decisions (append, newest first; never rewrite history)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-13 | Report (group, expense, member) and block (hide a joined member's name and content on this phone) | Apple 2.1/1.2: apps with user content need reporting and blocking; reports in Firestore reports/, read only in the console | Pranit ("yes please build") |
 | 2026-12-12 | App Store: English only, India only, Free; keywords without competitor names; no open-source lines while the repo is private | Match Play; Apple rejects competitor keywords and dead links (2.3.7) | Claude, Pranit asked Claude to run the App Store work |
 | 2026-12-12 | iOS app is iPhone only (TARGETED_DEVICE_FAMILY 1) and portrait only | No iPad screenshots or iPad review; same as marathi-calendar; can't drop iPad after first release | Claude, Pranit asked Claude to run the App Store work |
 | 2026-12-12 | Store listings and screenshots in English only; no hi-IN or mr-IN listings | Pranit: not interested in Hindi and Marathi | Pranit |
@@ -64,6 +65,9 @@ your work, so any surface can pick up from here.
 | Play Console / App Store Connect | (Pranit only) | |
 
 ## Session log (append, newest first, 3 to 6 lines each)
+### 2026-12-13 · Claude Code on the Mac (App Review 2.1)
+- Apple asked for a device recording and app details. Built report and block, rules deployed (21/21 rules tests), blocking unit test, privacy policy and checklist updated, iOS 1.0.0 (3) uploaded, review notes now carry the answers.
+- Next (Pranit): record on a real iPhone with build 3, reply in ASC, resubmit. Android gets report and block in the next Play release.
 ### 2026-12-13 · Claude Code on the Mac (App Store listing)
 - Did: iPhone-only portrait build 1.0.0 (2) to TestFlight; App Store text, age rating, review info via fastlane `ios metadata` (new lane); App Privacy, price Free, India only in ASC; 3 iOS screenshots from a seeded guest on the iPhone 17 Pro Max simulator (app/tool/store_screenshots.dart); build attached.
 - Learned: Device Hub replaces Simulator.app; it can't take shifted or pasted text from computer use, so seed data in code instead of typing.

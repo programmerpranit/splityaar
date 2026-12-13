@@ -1,1 +1,13 @@
-SplitYaar records shared expenses between friends and shows who owes whom. It does not send, receive or hold money. To settle, it shows the payee's standard UPI QR code or copies their UPI ID so the user can pay in their own UPI app; the payee then confirms in SplitYaar. You can try every feature with "Continue as guest" on the first screen. Groups are private: only people invited by link can see a group's names, notes and amounts.
+PURPOSE AND AUDIENCE: SplitYaar is a free bill splitter for adults in India who share costs with flatmates, trip groups and colleagues. Users record shared expenses; the app works out who owes whom in as few payments as possible. It never moves money: to settle, it shows the payee's standard UPI QR code or UPI ID so the payer pays in their own UPI app, and the payee confirms receipt in SplitYaar.
+
+ACCESS: No credentials needed. On the first screen tap "Try without an account" (guest), or sign in with Apple or Google. Create a group (New group), add members by name, add expenses (Add expense), then use Settle up. Profile > Delete my account deletes the account and its data.
+
+USER CONTENT, REPORTING AND BLOCKING: Group names, expense titles and notes are visible only to members of that private, invite-only group. Report: flag icon on any expense, "Report this group" in group settings (sliders icon), or tap a member in group settings > Report. Block: tap a member who has joined > Block; their name, expense titles, notes and activity are hidden from the blocker. Reports go to the developer, who reviews them within 24 hours and removes offending content or users.
+
+EXTERNAL SERVICES: Firebase Authentication (Apple, Google, anonymous sign-in), Cloud Firestore (data sync), Firebase Cloud Messaging (push reminders), Frankfurter API (currency exchange rates; no user data sent), Vercel (website, privacy policy, invite-link page). No AI services, payment processors, ads or analytics SDKs.
+
+REGIONS: Available in India only. The app works the same everywhere; UPI settlement is specific to India.
+
+REGULATED INDUSTRY: Not applicable. SplitYaar does not hold, send or receive money, offer credit or provide banking. It records expenses and links to the user's own UPI app.
+
+IN-APP PURCHASE: None. Free, no purchases, subscriptions or ads.
