@@ -13,6 +13,9 @@ import 'models.dart';
 /// each maps to one API call on a custom server. Methods that return void
 /// are fire-and-forget: they must update the local view at once and sync
 /// later, because people add expenses on trips with no signal.
+/// Why someone reports content. Keys of the 'reason_*' strings.
+const reportReasons = ['offensive', 'harassment', 'spam', 'fraud', 'other'];
+
 abstract interface class Repository {
   // ---------- reads (live, local first) ----------
   Stream<List<Group>> watchMyGroups(String uid);
@@ -69,6 +72,18 @@ abstract interface class Repository {
       String uid, String byName);
   void remind(
       String groupId, Member to, int amountPaise, String uid, String byName);
+
+  // ---------- safety ----------
+  /// Sends a report about a group, an expense or a member to the developer
+  /// for review. [reason] is one of [reportReasons].
+  Future<void> report({
+    required String uid,
+    required String groupId,
+    String? expenseId,
+    String? memberId,
+    required String reason,
+    String note,
+  });
 
   // ---------- your data ----------
   Future<Map<String, dynamic>> exportMyData(AppUser user);

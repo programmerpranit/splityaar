@@ -215,5 +215,21 @@ service cloud.firestore {
     }
     // pushLimits/ (rate limits for the function) has no rule, so the app
     // can't touch it.
+
+    // ---------- reports ----------
+    // A member reports their group, an expense in it, or another member.
+    // Nobody can read reports from the app; the developer reviews them in
+    // the Firebase console (docs/store/release-checklist.md, "Reports").
+    match /reports/{rid} {
+      allow create: if request.resource.data.groupId is string
+        && isMember(request.resource.data.groupId)
+        && request.resource.data.byUid == uid()
+        && request.resource.data.keys().hasOnly(
+             ['byUid', 'groupId', 'expenseId', 'memberId', 'reason', 'note', 'at', 'status'])
+        && request.resource.data.reason in ['offensive', 'harassment', 'spam', 'fraud', 'other']
+        && shortText(request.resource.data.note, 500)
+        && nearNow(request.resource.data.at)
+        && request.resource.data.status == 'open';
+    }
   }
 }

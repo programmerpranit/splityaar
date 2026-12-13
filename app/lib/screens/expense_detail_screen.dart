@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../data/providers.dart';
 import '../l10n/strings.dart';
 import '../widgets/common.dart';
+import '../widgets/safety.dart';
 import 'expense_editor_screen.dart';
 
 class ExpenseDetailScreen extends ConsumerWidget {
@@ -76,6 +77,12 @@ class ExpenseDetailScreen extends ConsumerWidget {
                 icon: const Icon(Icons.delete_outline),
                 onPressed: delete),
           ],
+          IconButton(
+            tooltip: s.t('report'),
+            icon: const Icon(Icons.flag_outlined),
+            onPressed: () => showReportSheet(context, ref,
+                groupId: groupId, expenseId: exp.id),
+          ),
         ],
       ),
       body: ListView(

@@ -342,6 +342,28 @@ class FirestoreRepository implements Repository {
     };
   }
 
+  /// Reports go to a collection only the developer can read (Firebase
+  /// console); see docs/store/release-checklist.md, "Reports".
+  @override
+  Future<void> report({
+    required String uid,
+    required String groupId,
+    String? expenseId,
+    String? memberId,
+    required String reason,
+    String note = '',
+  }) =>
+      db.collection('reports').doc(newId()).set({
+        'byUid': uid,
+        'groupId': groupId,
+        'expenseId': ?expenseId,
+        'memberId': ?memberId,
+        'reason': reason,
+        'note': note.trim(),
+        'at': _now,
+        'status': 'open',
+      });
+
   /// Takes you out of every group before the account itself is deleted.
   /// Your member row stays so everyone else's balances still add up, but
   /// it is renamed and loses its UPI ID, and your activity entries are

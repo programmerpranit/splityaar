@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/balances.dart';
+import '../l10n/strings.dart';
 import 'auth.dart';
 import 'models.dart';
 import 'repository.dart';
@@ -65,6 +66,25 @@ class DefaultUpiNotifier extends Notifier<String> {
 final defaultUpiProvider =
     NotifierProvider<DefaultUpiNotifier, String>(DefaultUpiNotifier.new);
 
+/// People this person has blocked, by uid, kept on this phone. Their names,
+/// expense titles and notes are hidden in every group (balances still count
+/// their expenses, so the numbers stay right). Unblock from group settings.
+class BlockedNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() =>
+      (ref.read(prefsProvider).getStringList('blockedUids') ?? const []).toSet();
+
+  void setBlocked(String uid, bool blocked) {
+    final next = {...state};
+    blocked ? next.add(uid) : next.remove(uid);
+    ref.read(prefsProvider).setStringList('blockedUids', next.toList());
+    state = next;
+  }
+}
+
+final blockedProvider =
+    NotifierProvider<BlockedNotifier, Set<String>>(BlockedNotifier.new);
+
 final myGroupsProvider = StreamProvider.family<List<Group>, String>(
     (ref, uid) => ref.watch(repoProvider).watchMyGroups(uid));
 
@@ -91,6 +111,7 @@ class GroupView {
     required this.expenses,
     required this.settlements,
     required this.uid,
+    this.blocked = const {},
   })  : live = expenses.where((e) => !e.deleted).toList(),
         net = netBalances(
           memberIds: members.map((m) => m.id),
@@ -105,6 +126,9 @@ class GroupView {
   final List<Expense> live;
   final List<Settlement> settlements;
   final String uid;
+
+  /// Uids this person has blocked; see [blockedProvider].
+  final Set<String> blocked;
   final Map<String, int> net;
   final List<Transfer> transfers;
 
@@ -173,11 +197,29 @@ final groupViewProvider =
   }
   final group = g.value;
   if (group == null) return const AsyncValue.data(null);
+  final blocked = ref.watch(blockedProvider);
+  final strings = S(ref.watch(localeProvider));
   return AsyncValue.data(GroupView(
     group: group,
-    members: m.value!,
-    expenses: e.value!,
+    members: [
+      for (final x in m.value!)
+        x.uid != null && blocked.contains(x.uid)
+            ? Member(
+                id: x.id,
+                name: strings.t('blockedMember'),
+                uid: x.uid,
+                joinedAt: x.joinedAt,
+                left: x.left)
+            : x,
+    ],
+    expenses: [
+      for (final x in e.value!)
+        blocked.contains(x.createdBy)
+            ? x.copyWith(title: strings.t('hiddenBlocked'), note: '')
+            : x,
+    ],
     settlements: s.value!,
     uid: key.uid,
+    blocked: blocked,
   ));
 });

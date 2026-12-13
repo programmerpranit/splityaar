@@ -11,6 +11,7 @@ import '../data/models.dart';
 import '../data/providers.dart';
 import '../l10n/strings.dart';
 import '../widgets/common.dart';
+import '../widgets/safety.dart';
 
 /// Builds a CSV of a group's expenses, one row per expense.
 String expensesCsv(GroupView v) {
@@ -279,6 +280,11 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
             },
           ),
           const SizedBox(height: 12),
+          TextButton.icon(
+            icon: const Icon(Icons.flag_outlined),
+            label: Text(s.t('reportGroup')),
+            onPressed: () => showReportSheet(context, ref, groupId: g.id),
+          ),
           if (v.me != null)
             TextButton.icon(
               style: TextButton.styleFrom(foregroundColor: Brand.red),
@@ -292,15 +298,23 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
   }
 
   Widget _memberRow(GroupView v, Member m, S s) {
-    final status = m.left
-        ? s.t('leftGroup')
-        : m.uid == null
+    final status = m.uid != null && v.blocked.contains(m.uid)
+        ? s.t('blocked')
+        : m.left
+            ? s.t('leftGroup')
+            : m.uid == null
             ? s.t('notJoined')
             : (m.upiId?.isNotEmpty ?? false)
                 ? m.upiId!
                 : '';
     final net = v.net[m.id] ?? 0;
-    return SizedBox(
+    final isMe = m.uid != null && m.uid == v.uid;
+    // Tap someone else to report them, or to block someone who has joined.
+    return InkWell(
+      onTap: isMe
+          ? null
+          : () => showMemberSafetySheet(context, ref, v.group.id, m),
+      child: SizedBox(
       height: 56,
       child: Row(
         children: [
@@ -334,6 +348,7 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                           : Brand.muted)),
         ],
       ),
+    ),
     );
   }
 }

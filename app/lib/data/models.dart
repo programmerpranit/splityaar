@@ -209,6 +209,8 @@ class Expense {
 
   Expense copyWith({
     String? id,
+    String? title,
+    String? note,
     int? date,
     bool? deleted,
     bool? repeatMonthly,
@@ -220,7 +222,7 @@ class Expense {
   }) =>
       Expense(
         id: id ?? this.id,
-        title: title,
+        title: title ?? this.title,
         amountPaise: amountPaise,
         date: date ?? this.date,
         paidBy: paidBy,
@@ -230,7 +232,7 @@ class Expense {
         currency: currency,
         originalAmount: originalAmount,
         rate: rate,
-        note: note,
+        note: note ?? this.note,
         repeatMonthly: repeatMonthly ?? this.repeatMonthly,
         recurringOf: recurringOf ?? this.recurringOf,
         createdBy: createdBy ?? this.createdBy,

@@ -228,3 +228,19 @@ test('expenses and payments stay in shape', async () => {
     status: 'claimed', claimedBy: 'asha', createdAt: now(), resolvedBy: null, resolvedAt: null,
   }));
 });
+
+test('members can report; nobody reads reports from the app', async () => {
+  await createGroup();
+  const report = (by, extra = {}) => ({
+    byUid: by, groupId: 'g1', expenseId: 'e1', reason: 'offensive', note: 'rude title',
+    at: now(), status: 'open', ...extra,
+  });
+  const asha = db('asha');
+  await assertSucceeds(setDoc(doc(asha, 'reports/r1'), report('asha')));
+  await assertFails(getDoc(doc(asha, 'reports/r1')));
+  await assertFails(updateDoc(doc(asha, 'reports/r1'), { status: 'closed' }));
+  await assertFails(setDoc(doc(db('eve'), 'reports/r2'), report('eve')));
+  await assertFails(setDoc(doc(asha, 'reports/r3'), report('bala')));
+  await assertFails(setDoc(doc(asha, 'reports/r4'), report('asha', { reason: 'meh' })));
+  await assertFails(setDoc(doc(asha, 'reports/r5'), report('asha', { note: 'x'.repeat(501) })));
+});

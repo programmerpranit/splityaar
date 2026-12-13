@@ -66,7 +66,11 @@ class ActivityScreen extends ConsumerWidget {
               for (final x in v?.settlements ?? const <Settlement>[]) {
                 if (x.id == a.ref) st = x;
               }
-              final who = a.byUid == uid ? s.t('you') : a.byName;
+              final who = a.byUid == uid
+                  ? s.t('you')
+                  : (v?.blocked.contains(a.byUid) ?? false)
+                      ? s.t('blockedMember')
+                      : a.byName;
               Widget? trailing;
               if (a.kind == 'expense_deleted' &&
                   exp != null &&
