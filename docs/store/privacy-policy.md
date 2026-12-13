@@ -28,6 +28,8 @@ Contact: dev.pranitpatil@gmail.com.
 | Groups, members, expenses, notes, settlements | You and your group members | The app's main job: working out who owes whom |
 | Device push token, app language, platform (Android/iOS) | Your phone | To send reminders and "you got paid" alerts in your language |
 | Account id | Created by Firebase | To link your data to you |
+| Reports you send (reason, optional details, the group, expense or member reported) | You | So we can review content that breaks the rules and remove it or the person responsible; only we can read reports |
+| People you block | You | Kept only on your phone, to hide their names and content from you |
 
 Guests ("Continue as guest") get an anonymous account with no email.
 

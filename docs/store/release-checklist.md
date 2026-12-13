@@ -50,6 +50,12 @@ Each line maps to a TRACKER row where one exists. Tick here and update TRACKER i
 
 ## After launch
 
+- [ ] **pranit** **Reports (every day, act within 24 hours; App Review guideline 1.2).** Firebase
+      console → Firestore → `reports`, filter `status == open`. Each report has the reporter's uid,
+      `groupId`, and `expenseId` or `memberId`, a `reason` and a `note`. To act: delete or edit the
+      offending expense or member name under `groups/<groupId>/...`, remove an abusive uid from that
+      group's `memberUids`, or disable the account in Firebase Authentication. Then set the report's
+      `status` to `closed`. Reports can't be read from the app.
 - [ ] **pranit** Turn on Vercel Analytics and Speed Insights in the dashboard if not already on.
 - [ ] **pranit** Before about 1,000 daily users: move Firebase to Blaze with a budget alert (B7;
       see docs/decisions/0001-stack.md).
